@@ -1,0 +1,191 @@
+# Local research stack for stream-flood-rag-kg.
+#
+# Status: authored and STATICALLY validated only. Docker was unavailable
+# in the audit VM, so this file has not been executed there; a clean
+# `docker compose up` on a Docker-capable machine is still required
+# before any deployment claim is made (see DATA_AUDIT.md).
+#
+# Secrets: copy .env.example to .env and fill it locally. No real
+# credential is committed here; required secrets use ${VAR:? ...} so
+# Compose fails fast instead of starting with a guessed password.
+# Ports bind to 127.0.0.1 only (local research use).
+#
+# Source ingestion remains gated (FFWC registration, NASA Earthdata
+# authorization, ReliefWeb approved appname). The ingestion/consumer
+# services are therefore profile-gated placeholders that exit with an
+# explicit gated message; they do not claim to ingest anything.
+
+name: stream-flood-rag-kg
+
+services:
+  kafka:
+    # Single-node KRaft (broker + controller), no ZooKeeper.
+    image: apache/kafka:3.9.0
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      # KRaft cluster id (not a secret). Override in .env for any
+      # non-throwaway deployment; changing it requires wiping kafka_data.
+      CLUSTER_ID: ${KAFKA_CLUSTER_ID:-MkU3OEVBNTcwNTJENDM2Qk}
+    ports:
+      - "127.0.0.1:${KAFKA_HOST_PORT:-9092}:9092"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "localhost:9092", "--list"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+    networks:
+      - backend
+
+  postgres:
+    # PostgreSQL 16 + PostGIS + pgvector (see docker/postgres/Dockerfile).
+    build:
+      context: .
+      dockerfile: docker/postgres/Dockerfile
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-flood_rag}
+      POSTGRES_USER: ${POSTGRES_USER:-flood_rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-flood_rag} -d $${POSTGRES_DB:-flood_rag}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      - backend
+
+  neo4j:
+    image: neo4j:5-community
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD in .env (see .env.example)}
+      NEO4J_PLUGINS: '["apoc"]'
+    ports:
+      - "127.0.0.1:${NEO4J_HTTP_HOST_PORT:-7474}:7474"
+      - "127.0.0.1:${NEO4J_BOLT_HOST_PORT:-7687}:7687"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:7474/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    networks:
+      - backend
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    environment:
+      DASHBOARD_LIVE_MAX_AGE_SECONDS: ${DASHBOARD_LIVE_MAX_AGE_SECONDS:-10800}
+      DASHBOARD_LIVE_MAX_INGESTION_LAG_SECONDS: ${DASHBOARD_LIVE_MAX_INGESTION_LAG_SECONDS:-3600}
+      DASHBOARD_MAX_CLOCK_SKEW_SECONDS: ${DASHBOARD_MAX_CLOCK_SKEW_SECONDS:-300}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-flood_rag}
+      POSTGRES_USER: ${POSTGRES_USER:-flood_rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:?Set NEO4J_PASSWORD in .env (see .env.example)}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    ports:
+      - "127.0.0.1:${DASHBOARD_HOST_PORT:-8501}:8501"
+    depends_on:
+      postgres:
+        condition: service_started
+      neo4j:
+        condition: service_started
+      kafka:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 30s
+    networks:
+      - backend
+
+  # Profile-gated workers. Source access is gated (DATA_AUDIT.md), so
+  # these intentionally exit non-zero with an explicit message instead
+  # of pretending to ingest. Rewire `command` to the real producer /
+  # consumer entry points once access and those modules are verified.
+  ingestion:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["workers"]
+    restart: "no"
+    command: ["python", "-c", "import sys; print('Ingestion is gated: FFWC registration, NASA Earthdata authorization, and ReliefWeb appname are unresolved (DATA_AUDIT.md). Nothing was ingested.'); sys.exit(2)"]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      FFWC_API_BASE_URL: ${FFWC_API_BASE_URL:-}
+      FFWC_API_KEY: ${FFWC_API_KEY:-}
+      NASA_EARTHDATA_USERNAME: ${NASA_EARTHDATA_USERNAME:-}
+      RELIEFWEB_APPNAME: ${RELIEFWEB_APPNAME:-}
+    depends_on:
+      kafka:
+        condition: service_healthy
+    networks:
+      - backend
+
+  consumer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["workers"]
+    restart: "no"
+    command: ["python", "-c", "import sys; print('Consumer is gated: no verified source ingestion exists yet (DATA_AUDIT.md). Nothing was consumed.'); sys.exit(2)"]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-flood_rag}
+      POSTGRES_USER: ${POSTGRES_USER:-flood_rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:?Set NEO4J_PASSWORD in .env (see .env.example)}
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend
+
+volumes:
+  kafka_data:
+  postgres_data:
+  neo4j_data:
+  neo4j_logs:
+
+networks:
+  backend:
+    driver: bridge

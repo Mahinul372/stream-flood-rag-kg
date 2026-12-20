@@ -1,0 +1,95 @@
+version: 2
+models:
+  - name: stations
+    description: Station reference; coordinates nullable and unseeded until verified.
+    columns:
+      - name: station_id
+        tests: [unique, not_null]
+      - name: station_name
+        tests: [not_null]
+      - name: latitude
+        tests:
+          - within_range: {min_value: -90, max_value: 90}
+      - name: longitude
+        tests:
+          - within_range: {min_value: -180, max_value: 180}
+      - name: source_id
+        tests: [not_null]
+  - name: danger_level_history
+    description: Dated danger levels; snapshot rows are never label-grade.
+    columns:
+      - name: station_id
+        tests:
+          - not_null
+          - relationships: {to: ref('stations'), field: station_id}
+      - name: danger_level_m
+        tests: [not_null]
+      - name: datum
+        tests:
+          - accepted_values: {values: ['mMSL', 'mPWD', 'unknown']}
+      - name: evidence_ref
+        tests: [not_null]
+  - name: river_observations
+    columns:
+      - name: source_record_id
+        tests: [not_null]
+      - name: station_id
+        tests:
+          - not_null
+          - relationships: {to: ref('stations'), field: station_id}
+      - name: observed_at
+        tests: [not_null]
+      - name: datum
+        tests:
+          - accepted_values: {values: ['mMSL', 'mPWD', 'unknown']}
+      - name: quality_flag
+        tests:
+          - accepted_values:
+              values: ['ok', 'missing_at_source', 'suspect', 'datum_unverified', 'timezone_unverified', 'quarantined']
+      - name: ingestion_mode
+        tests:
+          - accepted_values:
+              values: ['live', 'delayed', 'historical_replay', 'historical_backfill', 'synthetic_test', 'unknown']
+  - name: rainfall_observations
+    columns:
+      - name: source_record_id
+        tests: [not_null]
+      - name: product_short_name
+        tests: [not_null]
+      - name: run
+        tests:
+          - accepted_values: {values: ['Early', 'Late', 'Final', 'unknown']}
+      - name: product_version
+        tests: [not_null]
+      - name: accumulation_mm
+        tests: [non_negative]
+      - name: rate_mm_per_hr
+        tests: [non_negative]
+      - name: completeness_fraction
+        tests:
+          - within_range: {min_value: 0, max_value: 1}
+      - name: centroid_latitude
+        tests:
+          - within_range: {min_value: -90, max_value: 90}
+      - name: centroid_longitude
+        tests:
+          - within_range: {min_value: -180, max_value: 180}
+      - name: matching_method
+        tests:
+          - accepted_values:
+              values: ['containing_cell', 'neighbourhood_3x3_mean', 'upstream_basin_areal', 'station_point', 'unmatched_grid']
+  - name: flood_reports
+    columns:
+      - name: external_report_id
+        tests: [not_null]
+      - name: title
+        tests: [not_null]
+      - name: source_org
+        tests: [not_null]
+      - name: jamuna_relevance
+        tests:
+          - accepted_values: {values: ['unassessed', 'relevant', 'not_relevant']}
+      - name: body_storage_rights
+        tests:
+          - accepted_values:
+              values: ['private_research_only', 'redistribution_permitted', 'metadata_only']

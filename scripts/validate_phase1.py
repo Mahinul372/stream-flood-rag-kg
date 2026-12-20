@@ -97,7 +97,7 @@ def validate() -> list[str]:
         "Jamuna River Basin",
         "Phase 1 data audit complete",
         "conditional go",
-        "does **not** yet contain",
+        "does **not** yet contain verified FFWC ingestion",
         "Historical replay will always be labelled as replay",
     ]:
         if phrase not in readme:

@@ -1,0 +1,33 @@
+# Runtime dependencies. Bounds are conservative (current major only);
+# nothing here was install-tested in the audit VM, where the full stack
+# packages were absent. Pin exact versions after the first verified
+# install on a Docker-capable machine.
+#
+# Python 3.12 (see Dockerfile).
+
+# Kafka client
+confluent-kafka>=2.6,<3
+
+# PostgreSQL / PostGIS / pgvector clients
+psycopg[binary]>=3.2,<4
+pgvector>=0.3,<1
+
+# Warehouse transformations
+dbt-core>=1.8,<2
+dbt-postgres>=1.8,<2
+
+# Knowledge graph
+neo4j>=5.26,<6
+
+# Dashboard
+streamlit>=1.40,<2
+pandas>=2.2,<3
+
+# Prediction experiment (gated; library only, no model claim)
+scikit-learn>=1.5,<2
+numpy>=1.26,<3
+
+# HTTP clients / config (source access itself remains gated)
+requests>=2.32,<3
+python-dotenv>=1.0,<2
+PyYAML>=6.0,<7

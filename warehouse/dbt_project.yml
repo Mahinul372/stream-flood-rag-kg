@@ -1,0 +1,31 @@
+name: stream_flood_rag_kg_warehouse
+version: "0.1.0"
+config-version: 2
+
+profile: stream_flood_rag_kg
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Placeholder; must match gold.document_chunks.embedding vector(384) and
+  # the embedding model actually selected. Changing it is a migration.
+  embedding_dimension: 384
+
+models:
+  stream_flood_rag_kg_warehouse:
+    bronze:
+      +materialized: view
+      +schema: bronze
+    silver:
+      # Incremental merge into the migration-created tables so the DDL
+      # constraints in migrations/003_silver.sql remain authoritative.
+      +materialized: incremental
+      +schema: silver
+      +on_schema_change: fail
+    gold:
+      +materialized: view
+      +schema: gold

@@ -1,0 +1,85 @@
+"""Hybrid Graph-RAG contracts (corpus-gated; see README.md)."""
+
+from .answer import (
+    INSUFFICIENT_EVIDENCE_TEXT,
+    Answer,
+    AnswerGenerator,
+    Citation,
+    ExtractiveAnswerComposer,
+    validate_citations,
+)
+from .benchmark import (
+    BenchmarkItem,
+    BenchmarkResult,
+    ItemResult,
+    QuestionType,
+    answer_is_correct,
+    evaluate_configurations,
+    evaluate_retriever,
+    normalize_answer,
+    validate_benchmark,
+)
+from .configurations import (
+    HybridRetriever,
+    RetrievalConfig,
+    build_all_configurations,
+    build_retriever,
+    merge_evidence,
+)
+from .embeddings import (
+    DeterministicTestEmbedder,
+    Embedder,
+    cosine_similarity,
+    lexical_overlap_score,
+    tokenize,
+    validate_embeddings,
+)
+from .evidence import Evidence, RetrievalQuery, SourceKind
+from .retrievers import (
+    GraphEdge,
+    GraphNode,
+    InMemoryGraphRetriever,
+    InMemorySqlEvidenceRetriever,
+    InMemoryVectorRetriever,
+    Retriever,
+    StructuredRecord,
+)
+
+__all__ = [
+    "INSUFFICIENT_EVIDENCE_TEXT",
+    "Answer",
+    "AnswerGenerator",
+    "BenchmarkItem",
+    "BenchmarkResult",
+    "Citation",
+    "DeterministicTestEmbedder",
+    "Embedder",
+    "Evidence",
+    "ExtractiveAnswerComposer",
+    "GraphEdge",
+    "GraphNode",
+    "HybridRetriever",
+    "InMemoryGraphRetriever",
+    "InMemorySqlEvidenceRetriever",
+    "InMemoryVectorRetriever",
+    "ItemResult",
+    "QuestionType",
+    "RetrievalConfig",
+    "RetrievalQuery",
+    "Retriever",
+    "SourceKind",
+    "StructuredRecord",
+    "answer_is_correct",
+    "build_all_configurations",
+    "build_retriever",
+    "cosine_similarity",
+    "evaluate_configurations",
+    "evaluate_retriever",
+    "lexical_overlap_score",
+    "merge_evidence",
+    "normalize_answer",
+    "tokenize",
+    "validate_benchmark",
+    "validate_citations",
+    "validate_embeddings",
+]

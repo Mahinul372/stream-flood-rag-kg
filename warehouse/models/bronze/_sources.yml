@@ -1,0 +1,58 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: >
+      Raw payloads written by producers. No FFWC endpoint/payload schema is
+      assumed (registration-gated); generic *_raw columns are populated by a
+      parser written only after the registered schema is obtained.
+      Freshness checks are intentionally absent: source cadence is unverified.
+    schema: bronze
+    tables:
+      - name: sources
+      - name: ingestion_batches
+      - name: river_observations_raw
+      - name: rainfall_raw
+      - name: flood_reports_raw
+      - name: station_snapshots_raw
+  - name: gold_app
+    description: Application-written gold tables (chunking/embedding, prediction, RAG evaluation).
+    schema: gold
+    tables:
+      - name: document_chunks
+        columns:
+          - name: chunk_id
+            tests: [unique, not_null]
+          - name: report_id
+            tests:
+              - not_null
+              - relationships:
+                  to: ref('flood_reports')
+                  field: report_id
+          - name: chunk_index
+            tests: [non_negative]
+      - name: prediction_runs
+        columns:
+          - name: run_id
+            tests: [unique, not_null]
+          - name: data_mode
+            tests:
+              - accepted_values:
+                  values: ['live', 'delayed', 'historical_replay', 'historical_backfill', 'synthetic_test']
+      - name: predictions
+        columns:
+          - name: prediction_id
+            tests: [unique, not_null]
+          - name: probability_danger_exceeded
+            tests:
+              - within_range: {min_value: 0, max_value: 1}
+      - name: rag_evaluation_results
+        columns:
+          - name: result_id
+            tests: [unique, not_null]
+          - name: factual_accuracy_score
+            tests:
+              - within_range: {min_value: 0, max_value: 1}
+          - name: citation_support_score
+            tests:
+              - within_range: {min_value: 0, max_value: 1}

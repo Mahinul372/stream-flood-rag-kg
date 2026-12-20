@@ -1,0 +1,41 @@
+version: 2
+models:
+  - name: station_latest_observation
+    columns:
+      - name: station_id
+        tests: [unique, not_null]
+      - name: ingestion_mode
+        tests:
+          - accepted_values:
+              values: ['live', 'delayed', 'historical_replay', 'historical_backfill', 'unknown']
+  - name: station_daily_summary
+    columns:
+      - name: station_id
+        tests:
+          - not_null
+          - relationships: {to: ref('stations'), field: station_id}
+      - name: summary_date
+        tests: [not_null]
+      - name: observation_count
+        tests: [non_negative]
+      - name: missing_count
+        tests: [non_negative]
+      - name: rainfall_accumulation_mm
+        tests: [non_negative]
+  - name: feature_ready_station_observations
+    description: Leakage-guarded features; 24h label only on exact t+24h observation.
+    columns:
+      - name: observation_id
+        tests: [unique, not_null]
+      - name: station_id
+        tests:
+          - not_null
+          - relationships: {to: ref('stations'), field: station_id}
+      - name: issue_at
+        tests: [not_null]
+      - name: rainfall_1d_mm
+        tests: [non_negative]
+      - name: rainfall_3d_mm
+        tests: [non_negative]
+      - name: rainfall_7d_mm
+        tests: [non_negative]

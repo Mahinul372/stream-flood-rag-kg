@@ -1,0 +1,36 @@
+version: 2
+models:
+  - name: stg_river_observations
+    description: Accepted bronze river rows; missing markers already NULL.
+    columns:
+      - name: bronze_record_id
+        tests: [unique, not_null]
+      - name: ingestion_mode
+        tests:
+          - accepted_values:
+              values: ['live', 'delayed', 'historical_replay', 'historical_backfill', 'synthetic_test', 'unknown']
+      - name: datum
+        tests:
+          - accepted_values: {values: ['mMSL', 'mPWD', 'unknown']}
+  - name: stg_rainfall
+    columns:
+      - name: bronze_record_id
+        tests: [unique, not_null]
+      - name: run
+        tests:
+          - accepted_values: {values: ['Early', 'Late', 'Final', 'unknown']}
+      - name: accumulation_mm
+        tests: [non_negative]
+      - name: rate_mm_per_hr
+        tests: [non_negative]
+  - name: stg_flood_reports
+    columns:
+      - name: bronze_record_id
+        tests: [unique, not_null]
+  - name: stg_station_snapshots
+    columns:
+      - name: bronze_record_id
+        tests: [unique, not_null]
+      - name: datum
+        tests:
+          - accepted_values: {values: ['mMSL', 'mPWD', 'unknown']}
