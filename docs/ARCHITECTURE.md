@@ -63,9 +63,10 @@ prediction runs/predictions and RAG evaluation tables. Detail:
 Next-water-day bankfull and QMED exceedance at non-tidal stations.
 Features use only information available by issue time; labels come
 from the following water day against the threshold in force;
-evaluation is chronological and station-aware with
-persistence/climatology baselines. Results land at the marked
-placeholder in `REPORT.md` once supplied.
+evaluation is chronological and station-aware against
+persistence/upstream baselines, with gradient boosting and
+converged logistic regression. Primary test AP is 0.987
+(gradient boosting) and 0.960 (logistic); see `REPORT.md`.
 
 ## Evidence layer
 
@@ -74,8 +75,9 @@ Severn reports are chunked with citation metadata; the Neo4j graph
 links stations, flood areas, warnings and thresholds from
 provenanced records only. Vector, vector+SQL, vector+KG and Hybrid
 Graph-RAG configurations are compared on one fixed question set;
-uncited answers are suppressed as insufficient evidence. Results
-land at the marked placeholder in `REPORT.md` once supplied.
+uncited or weakly grounded answers are suppressed as
+insufficient evidence. On the 40-question benchmark, full
+hybrid accuracy is 0.925; see `REPORT.md`.
 
 ## Honesty rules
 

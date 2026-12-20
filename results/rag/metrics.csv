@@ -1,5 +1,5 @@
 config,label,benchmark_items,top_k,retrieval_precision,retrieval_recall,citation_correctness,answer_accuracy,multi_hop_accuracy,mean_latency_ms
-A_vector,A vector,28,5,0.1071,0.5357,0.1071,0.5357,0.0,0.434
-B_vector_sql,B vector+SQL,28,5,0.15,0.7143,0.15,0.75,0.2,1.475
-C_vector_graph,C vector+graph,28,5,0.1786,0.6964,0.1786,0.7143,0.6,3.059
-D_full_hybrid,D full hybrid,28,5,0.2071,0.8393,0.2071,0.8571,0.6,4.292
+A_vector,A vector,40,5,0.085,0.425,0.26,0.625,0.0,2.788
+B_vector_sql,B vector+SQL,40,5,0.11,0.5375,0.285,0.725,0.0,23.413
+C_vector_graph,C vector+graph,40,5,0.19,0.6375,0.365,0.825,0.7778,11.448
+D_full_hybrid,D full hybrid,40,5,0.21,0.7375,0.385,0.925,0.7778,15.41

@@ -37,10 +37,12 @@ class SeedTests(unittest.TestCase):
         for node in self.seed["nodes"]:
             labels[node["label"]] = labels.get(node["label"], 0) + 1
         self.assertEqual(9, labels["RiverStation"])
-        self.assertEqual(17, labels["FloodArea"])
+        self.assertEqual(64, labels["FloodArea"])
+        self.assertEqual(9, labels["Location"])
         self.assertEqual(3, labels["WarningLevel"])
         self.assertGreaterEqual(labels["FloodReport"], 20)
-        self.assertGreaterEqual(len(self.seed["edges"]), 100)
+        self.assertEqual(112, len(self.seed["nodes"]))
+        self.assertEqual(227, len(self.seed["edges"]))
 
     def test_every_edge_has_provenance(self) -> None:
         for edge in self.seed["edges"]:
@@ -76,6 +78,73 @@ class SeedTests(unittest.TestCase):
             ["031FWFSE340", "031FWFSE350", "031FWFSE360", "031FWFSE370"],
             [a["flood_area_id"] for a in areas])
         self.assertTrue(all(a["method"] for a in areas))
+
+    def test_historic_flood_warnings_aggregates_consistent(self) -> None:
+        aggregates = json.loads(
+            (ROOT / "corpus" / "historic_flood_warnings_aggregates.json")
+            .read_text(encoding="utf-8"))
+        self.assertEqual(85993, aggregates["global"]["messages"])
+        self.assertEqual(
+            85993, sum(aggregates["global"]["by_year"].values()))
+        subset = aggregates["severn_subset"]
+        self.assertEqual(1368, subset["messages"])
+        self.assertEqual(64, len(subset["per_area"]))
+        self.assertEqual(1368, sum(a["messages"]
+                                   for a in subset["per_area"]))
+        self.assertEqual(26, sum(
+            a["normalized_severity_incl_updates"]["severe_flood_warning"]
+            for a in subset["per_area"]))
+        self.assertEqual(
+            ["031FWFSE300", "031FWFSE440", "031FWFSE515",
+             "031FWFSE535", "031FWFSE545"], subset["codes_absent"])
+        self.assertIn("Open Government Licence",
+                      aggregates["licence"]["name"])
+        # Graph flood-area historic counts match the aggregates file.
+        by_code = {a["code"]: a["messages"] for a in subset["per_area"]}
+        for node in self.seed["nodes"]:
+            if node["label"] == "FloodArea":
+                props = node["properties"]
+                self.assertEqual(by_code[props["flood_area_id"]],
+                                 props["historic_messages"])
+                self.assertIn("environment.data.gov.uk",
+                              props["coordinate_evidence"])
+
+    def test_historic_warning_level_and_event_counts(self) -> None:
+        severe = self.graph.get(NodeLabel.WARNING_LEVEL,
+                                "severe-flood-warning")
+        self.assertEqual(26, severe.properties[
+            "historic_severn_subset_messages"])
+        self.assertEqual(499, severe.properties[
+            "historic_global_messages"])
+        dennis = self.graph.get(NodeLabel.FLOOD_EVENT,
+                                "event-2020-02-dennis-severn")
+        self.assertEqual(98, dennis.properties[
+            "historic_severn_subset_messages"])
+        july_2007 = self.graph.get(NodeLabel.FLOOD_EVENT,
+                                   "event-2007-07-severn")
+        self.assertEqual(0, july_2007.properties[
+            "historic_severn_subset_messages"])
+        historic_docs = [
+            e for e in self.seed["edges"]
+            if e["rel_type"] == "DOCUMENTS_EVENT"
+            and e["start_key"] == "report:ea-historic-flood-warnings"]
+        self.assertEqual(
+            {"event:event-2020-02-dennis-severn",
+             "event:event-2024-01-henk-severn",
+             "event:event-2024-11-12-severn"},
+            {e["end_key"] for e in historic_docs})
+        self.assertTrue(all(e["properties"].get("method")
+                            for e in historic_docs))
+
+    def test_multi_county_flood_area_locations(self) -> None:
+        located = {(e["start_key"], e["end_key"])
+                   for e in self.seed["edges"]
+                   if e["rel_type"] == "LOCATED_IN"}
+        # River Severn in Shropshire lists three counties.
+        for county in ("shropshire", "telford-and-wrekin",
+                       "worcestershire"):
+            self.assertIn(("floodarea:031WAF103", f"location:{county}"),
+                          located)
 
     def test_seed_csv_views_exist(self) -> None:
         nodes = (ROOT / "knowledge_graph" / "nodes.csv").read_text(

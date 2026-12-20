@@ -70,21 +70,39 @@ inventory: `data_source_inventory.csv`. Audit detail:
 label days 1990-10-01 to 2025-06-29; chronological split train
 <2015-10-01, validation 2015-2019, test >=2019-10-01, 14-day event
 embargo. Test positives: primary 229, bankfull 216, QMED 94, Q05 653.
-Test pooled average precision (ML logistic / persistence / upstream):
-primary 0.868/0.812/0.673, bankfull 0.875/0.780/0.558, QMED
-0.740/0.670/0.701, Q05 0.906/0.919/0.909 (ML does not beat
-persistence on Q05). QMED validation had zero positives, so its
+Test pooled average precision (gradient boosting / logistic /
+persistence / upstream): primary 0.987/0.960/0.812/0.673, bankfull
+0.986/0.966/0.780/0.558, QMED 0.981/0.941/0.670/0.701, Q05
+0.965/0.934/0.919/0.909. Correction: the previously reported logistic
+primary AP 0.868 was an unconverged-solver artefact; the converged
+logistic model gives 0.960 (see `results/prediction/README.md`).
+Primary calibration on test: gradient boosting Brier 0.0034, ECE
+0.0026; logistic raw Brier 0.0171, ECE 0.0236, improved by
+validation-fit Platt scaling to Brier 0.0060, ECE 0.0032.
+Event-blocked primary test: gradient boosting detects 16/16 events,
+logistic and persistence 15/16. Station-held-out ranking transfers
+(primary AP within 0.03 of pooled) but operating thresholds do not
+(Saxons Lode/Haw Bridge logistic recall 0.278/0.311), and QMED at
+held Haw Bridge collapses (gradient boosting AP 0.068, below
+persistence 0.905). QMED validation had zero positives, so its
 threshold is a fixed 0.5 fallback. See `results/prediction/`.
 
 ## RAG results
 
 **RAG results (2026-12-20):** 21-document official corpus manifest,
-64-node/120-edge graph seed, 28-question verified benchmark
-(5 multi-hop, 2 insufficient-evidence), top-k=5, extractive cited
-answers. Answer accuracy: vector 0.536, vector+SQL 0.750,
-vector+graph 0.714, full hybrid 0.857; hybrid recall 0.839,
-multi-hop 0.600. Both insufficient-evidence questions fail in all
-configurations. See `results/rag/`.
+45 evidence chunks, 79 structured facts, 112-node/227-edge graph
+seed, 40-question verified benchmark (9 multi-hop,
+8 insufficient-evidence), top-k=5, extractive cited answers.
+Answer accuracy: vector 0.625, vector+SQL 0.725, vector+graph
+0.825, full hybrid 0.925; hybrid precision 0.210, recall 0.738,
+citation correctness 0.385, multi-hop 0.778, mean latency 15.41 ms
+(shared-VM timing, not a serving claim). A generic lexical grounding
+gate now refuses 7 of 8 insufficient-evidence questions in every
+configuration; the remaining unsupported-attribute case still passes
+and is answered wrongly. Historic Flood Warnings aggregates (July
+2026 edition, OGL) cover 1,368 messages across 59 of the 64 current
+River Severn flood-area codes; rows are messages, not events.
+See `results/rag/` and `corpus/`.
 
 ## Verification
 
@@ -93,16 +111,19 @@ configurations. See `results/rag/`.
   artifacts, cross-component contracts, Phase 1 artifacts.
 - Static validators: `scripts/validate_phase1.py`,
   `scripts/validate_static.py`.
+- Dashboard rendering verified headlessly (Streamlit AppTest +
+  server health, 16/16 checks; `scripts/smoke_dashboard.py --server`).
 - **Unverified:** Docker builds, Compose service integration, Kafka
-  broker behaviour, PostgreSQL migration/dbt execution, Neo4j load,
-  Streamlit serving against live data. Docker is unavailable in the
-  VM; these need a Docker-capable machine and recorded results.
+  broker behaviour, PostgreSQL migration/dbt execution and Neo4j
+  load. Docker is unavailable in the VM; these need a
+  Docker-capable machine following
+  `docs/DOCKER_INTEGRATION_RUNBOOK.md`, with recorded results.
 
 ## Limitations
 
-- Thresholds are audited here for Bewdley (bankfull/QMED/Q05) and Haw
-  Bridge (bankfull); other stations need checked NRFA records before
-  labelling.
+- Prediction thresholds do not transfer across stations without
+  station-local validation, and QMED does not transfer to a held-out
+  downstream station (see station-held-out results).
 - Raw NRFA data cannot be redistributed, so exact reproduction from
   this repository alone is limited to derived values plus citations;
   raw inputs must be re-obtained from NRFA under its terms.

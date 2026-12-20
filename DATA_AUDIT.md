@@ -38,10 +38,11 @@ because Docker is unavailable in the VM.
 6. **Prediction task:** next-water-day bankfull/QMED exceedance at
    non-tidal stations, features restricted to information available
    by issue time, chronological (station-aware) evaluation only.
-7. **Service integration is unverified.** Kafka,
-   PostgreSQL/PostGIS/pgvector, dbt, Neo4j, Streamlit and Docker are
-   statically validated; Docker is unavailable in the VM, so no
-   end-to-end run is claimed.
+7. **Full-stack service integration is unverified.** Kafka,
+   PostgreSQL/PostGIS/pgvector, dbt, Neo4j and Docker are statically
+   validated; Docker is unavailable in the VM, so no end-to-end run
+   is claimed. Dashboard rendering alone is verified headlessly
+   (Streamlit AppTest + server health, 16/16 checks).
 
 ## 1. EA real-time flood monitoring
 
@@ -109,6 +110,12 @@ because Docker is unavailable in the VM.
 
 - **Coverage (audited):** Historic Flood Warnings 2006–2026, Open
   Government Licence, across the 64 Severn flood areas (exact riverOrSea=River Severn).
+  The ZIP served 2026-12-20 was the July 2026 edition (85,993 message
+  rows, 2006-01-31 to 2026-06-25); derived aggregates only are stored
+  (`corpus/historic_flood_warnings_aggregates.json`): 1,368 messages
+  for 59 of the 64 current codes (26 severe, 1,029 warning, 313 alert
+  including pre-2010 Flood Watch, 166 updates). Rows are messages,
+  not distinct events, and retired codes understate earlier decades.
 - **Use:** warning evidence corpus for the knowledge graph and Hybrid
   Graph-RAG: flood area, severity, issue/publication timestamps and
   text, with citations preserved per record.
@@ -159,10 +166,21 @@ because Docker is unavailable in the VM.
 label days 1990-10-01 to 2025-06-29; chronological split train
 <2015-10-01, validation 2015-2019, test >=2019-10-01, 14-day event
 embargo. Test positives: primary 229, bankfull 216, QMED 94, Q05 653.
-Test pooled average precision (ML logistic / persistence / upstream):
-primary 0.868/0.812/0.673, bankfull 0.875/0.780/0.558, QMED
-0.740/0.670/0.701, Q05 0.906/0.919/0.909 (ML does not beat
-persistence on Q05). QMED validation had zero positives, so its
+Test pooled average precision (gradient boosting / logistic /
+persistence / upstream): primary 0.987/0.960/0.812/0.673, bankfull
+0.986/0.966/0.780/0.558, QMED 0.981/0.941/0.670/0.701, Q05
+0.965/0.934/0.919/0.909. Correction: the previously reported logistic
+primary AP 0.868 was an unconverged-solver artefact; the converged
+logistic model gives 0.960 (see `results/prediction/README.md`).
+Primary calibration on test: gradient boosting Brier 0.0034, ECE
+0.0026; logistic raw Brier 0.0171, ECE 0.0236, improved by
+validation-fit Platt scaling to Brier 0.0060, ECE 0.0032.
+Event-blocked primary test: gradient boosting detects 16/16 events,
+logistic and persistence 15/16. Station-held-out ranking transfers
+(primary AP within 0.03 of pooled) but operating thresholds do not
+(Saxons Lode/Haw Bridge logistic recall 0.278/0.311), and QMED at
+held Haw Bridge collapses (gradient boosting AP 0.068, below
+persistence 0.905). QMED validation had zero positives, so its
 threshold is a fixed 0.5 fallback. See `results/prediction/`.
 
 ## 7. Evidence / RAG design
@@ -177,12 +195,19 @@ threshold is a fixed 0.5 fallback. See `results/prediction/`.
   concepts as nodes; relationships only from provenanced records.
 
 **RAG results (2026-12-20):** 21-document official corpus manifest,
-64-node/120-edge graph seed, 28-question verified benchmark
-(5 multi-hop, 2 insufficient-evidence), top-k=5, extractive cited
-answers. Answer accuracy: vector 0.536, vector+SQL 0.750,
-vector+graph 0.714, full hybrid 0.857; hybrid recall 0.839,
-multi-hop 0.600. Both insufficient-evidence questions fail in all
-configurations. See `results/rag/`.
+45 evidence chunks, 79 structured facts, 112-node/227-edge graph
+seed, 40-question verified benchmark (9 multi-hop,
+8 insufficient-evidence), top-k=5, extractive cited answers.
+Answer accuracy: vector 0.625, vector+SQL 0.725, vector+graph
+0.825, full hybrid 0.925; hybrid precision 0.210, recall 0.738,
+citation correctness 0.385, multi-hop 0.778, mean latency 15.41 ms
+(shared-VM timing, not a serving claim). A generic lexical grounding
+gate now refuses 7 of 8 insufficient-evidence questions in every
+configuration; the remaining unsupported-attribute case still passes
+and is answered wrongly. Historic Flood Warnings aggregates (July
+2026 edition, OGL) cover 1,368 messages across 59 of the 64 current
+River Severn flood-area codes; rows are messages, not events.
+See `results/rag/` and `corpus/`.
 
 ## 8. Stack and verification
 
@@ -193,11 +218,13 @@ Neo4j knowledge graph; Streamlit dashboard with Severn defaults
 (Bewdley, Montford to Haw Bridge) and freshness-honest labelling;
 Docker Compose for the full stack.
 
-**Unverified:** service integration. Docker is unavailable in the
-VM, so Compose, migrations, dbt and the dashboard have been
-statically validated and unit-tested only. A clean run on a
-Docker-capable machine, with results recorded, is required before
-any deployment or live-data claim.
+Dashboard rendering is verified headlessly (Streamlit AppTest +
+server health, 16/16 checks). **Unverified:** full-stack service
+integration. Docker is unavailable in the VM, so Compose,
+migrations and dbt have been statically validated and unit-tested
+only. A clean run on a Docker-capable machine following
+`docs/DOCKER_INTEGRATION_RUNBOOK.md`, with results recorded, is
+required before any deployment or live-data claim.
 
 ## 9. Risks and open checks
 
@@ -207,7 +234,7 @@ any deployment or live-data claim.
 | Water-day definition/timezone per source | To record at ingest | Store convention from source metadata; confirm before label construction |
 | IMERG value for Severn features | Not yet validated | Small-subset validation against EA gauges/NRFA catchment rainfall; ablation only |
 | Full-stack integration | Unverified (no Docker in VM) | Run Compose + migrations + dbt on a Docker-capable machine and record results |
-| Prediction/RAG metrics | Pending result records | Coordinator inserts evaluated metrics at the marked placeholders |
+| Prediction/RAG metrics | Recorded 2026-12-20 | See `results/prediction/` and `results/rag/`; expand benchmark/calibration monitoring as new data arrives |
 
 ## 10. Source inventory
 

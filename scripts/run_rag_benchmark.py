@@ -48,7 +48,8 @@ def chart_svg(rows: list[dict]) -> str:
         "<title>River Severn RAG benchmark by configuration</title>",
         f'<rect width="{width}" height="{height}" fill="white"/>',
         f'<text x="{width/2}" y="28" text-anchor="middle" font-family="sans-serif" '
-        'font-size="17" font-weight="bold">River Severn RAG benchmark (28 questions, top-k=5)</text>',
+        f'font-size="17" font-weight="bold">River Severn RAG benchmark '
+        f'({rows[0]["benchmark_items"]} questions, top-k=5)</text>',
     ]
     for tick in (0, 0.25, 0.5, 0.75, 1.0):
         y = top + plot_h * (1 - tick)
@@ -133,7 +134,8 @@ def main() -> None:
             answer = composer.compose(item.question, evidence)
             samples.append({
                 "item_id": item.item_id, "question": item.question,
-                "answer": answer.text,
+                "answer": answer.text, "sufficient": answer.sufficient,
+                "refusal_reason": answer.refusal_reason,
                 "citations": [{"label": c.label, "evidence_id": c.evidence_id,
                                "source_kind": c.source_kind, "title": c.title,
                                "url": c.url} for c in answer.citations],
@@ -149,7 +151,11 @@ def main() -> None:
             1 for i in items if i.question_type.value == "insufficient_evidence"),
         "top_k": TOP_K,
         "composer": {"type": "extractive", "min_score": MIN_SCORE,
-                     "max_evidence": TOP_K},
+                     "max_evidence": TOP_K, "require_grounding": True,
+                     "min_coverage": composer.min_coverage,
+                     "grounding_gate": "future/live intent, named-entity "
+                     "and identifier grounding, content-token coverage "
+                     "(rag.answer.insufficient_evidence_reason)"},
         "vector_model": "sparse BM25 over official-document snippets "
                         "(lexical, not semantic embeddings)",
         "answer_scoring": "key-phrase containment in the extractive answer; "
@@ -157,20 +163,29 @@ def main() -> None:
         "configurations": rows,
         "sample_answers_full_hybrid": samples,
         "limitations": [
-            "28 hand-authored questions over a 21-document snippet corpus; "
-            "not a generalisation estimate.",
+            f"{len(items)} hand-authored questions over a 21-document "
+            "snippet corpus; not a generalisation estimate.",
             "Modality separation by design: structured station/flood-area "
             "facts exist only in the SQL pool and relationship facts only "
             "as graph edge evidence, so B/C/D gains partly measure "
             "coverage, not ranking quality alone.",
             "BM25 is lexical; paraphrase/semantic retrieval is untested. "
             "No LLM synthesis: answers are verbatim excerpts with citations.",
-            "Both insufficient-evidence questions fail in every "
-            "configuration: the extractive composer has no out-of-scope / "
-            "future-forecast refusal gate beyond a score threshold.",
+            "Insufficient-evidence refusal is a lexical grounding gate "
+            "(future/live intent, named-entity and identifier grounding, "
+            "content-token coverage), not semantic entailment: 7 of 8 "
+            "insufficient-evidence items are refused in every "
+            "configuration, but severn-40 (an unsupported evacuation "
+            "count for a well-documented storm) still passes the gate "
+            "and is answered wrongly in every configuration.",
             "Retrieval precision is low because top-k=5 is always filled "
-            "and gold sets are small (usually one evidence id).",
-            "Latency is in-memory Python on this VM; not a serving claim.",
+            "and gold sets are small (usually one evidence id); "
+            "precision/recall for empty-gold insufficient-evidence items "
+            "score 1 only when nothing is retrieved, so they depress "
+            "both means even when refusal is correct. Citation "
+            "correctness counts a refusal on an empty-gold item as 1 "
+            "and a refusal on an answerable item as 0.",
+            "Latency is in-memory Python on this shared VM with large run-to-run variance; not a serving claim.",
         ],
     }
     (out / "metrics.json").write_text(
@@ -192,7 +207,9 @@ def main() -> None:
     lines = [
         "# River Severn RAG benchmark results",
         "",
-        f"{len(items)} verified questions (5 multi-hop, 2 insufficient-evidence), "
+        f"{len(items)} verified questions "
+        f"({payload['multi_hop_items']} multi-hop, "
+        f"{payload['insufficient_evidence_items']} insufficient-evidence), "
         f"top-k={TOP_K}, extractive cited answers, key-phrase scoring. "
         "Vector = sparse BM25 over official-document snippets (lexical, "
         "not semantic embeddings).",

@@ -66,6 +66,15 @@
       }
     },
     {
+      "key": "location:telford-and-wrekin",
+      "label": "Location",
+      "properties": {
+        "location_id": "telford-and-wrekin",
+        "location_name": "Telford and Wrekin",
+        "admin_level": "county"
+      }
+    },
+    {
       "key": "location:severn-rbd-england",
       "label": "Location",
       "properties": {
@@ -298,7 +307,17 @@
         "flood_area_name": "River Severn at Shrawardine, Montford Bridge and Mytton",
         "county": "Shropshire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.72559,
+        "longitude": -2.87002,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE190",
+        "historic_messages": 21,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 21,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2011-02-06",
+        "historic_last_message_date": "2024-12-08",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE190"
       }
     },
@@ -310,7 +329,17 @@
         "flood_area_name": "River Severn at Shrewsbury",
         "county": "Shropshire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.71383,
+        "longitude": -2.76053,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE200",
+        "historic_messages": 25,
+        "historic_severe_messages": 3,
+        "historic_warning_messages": 22,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 5,
+        "historic_first_message_date": "2011-02-06",
+        "historic_last_message_date": "2025-11-16",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE200"
       }
     },
@@ -322,7 +351,17 @@
         "flood_area_name": "River Severn at Frankwell, Shrewsbury",
         "county": "Shropshire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.71095,
+        "longitude": -2.75791,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE210",
+        "historic_messages": 3,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 3,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2023-01-05",
+        "historic_last_message_date": "2023-10-20",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE210"
       }
     },
@@ -334,7 +373,17 @@
         "flood_area_name": "River Severn at Buildwas",
         "county": "Shropshire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.63585,
+        "longitude": -2.54058,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE240",
+        "historic_messages": 3,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 3,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2020-02-24",
+        "historic_last_message_date": "2022-02-21",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE240"
       }
     },
@@ -346,7 +395,17 @@
         "flood_area_name": "River Severn at Bridgnorth",
         "county": "Shropshire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.53449,
+        "longitude": -2.41435,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE290",
+        "historic_messages": 26,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 26,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2011-02-08",
+        "historic_last_message_date": "2025-11-16",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE290"
       }
     },
@@ -358,7 +417,17 @@
         "flood_area_name": "River Severn at Wellmeadow Estate, Bridgnorth",
         "county": "Shropshire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.5298,
+        "longitude": -2.41401,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE300",
+        "historic_messages": 0,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 0,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": null,
+        "historic_last_message_date": null,
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE300"
       }
     },
@@ -370,7 +439,17 @@
         "flood_area_name": "River Severn at Northwood, Bewdley",
         "county": "Worcestershire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.39321,
+        "longitude": -2.32878,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE340",
+        "historic_messages": 15,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 15,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 1,
+        "historic_first_message_date": "2011-02-08",
+        "historic_last_message_date": "2024-12-09",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE340"
       }
     },
@@ -382,7 +461,17 @@
         "flood_area_name": "River Severn at Bewdley, Blackstone and Stourport",
         "county": "Worcestershire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.33271,
+        "longitude": -2.2771,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE350",
+        "historic_messages": 14,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 14,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 3,
+        "historic_first_message_date": "2014-02-08",
+        "historic_last_message_date": "2024-12-09",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE350"
       }
     },
@@ -394,7 +483,17 @@
         "flood_area_name": "River Severn at Severnside, Bewdley",
         "county": "Worcestershire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.37482,
+        "longitude": -2.31301,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE360",
+        "historic_messages": 2,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 2,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2023-01-13",
+        "historic_last_message_date": "2023-10-20",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE360"
       }
     },
@@ -406,7 +505,17 @@
         "flood_area_name": "River Severn at Wribbenhall, Bewdley",
         "county": "Worcestershire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.37618,
+        "longitude": -2.31198,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE370",
+        "historic_messages": 22,
+        "historic_severe_messages": 1,
+        "historic_warning_messages": 21,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 10,
+        "historic_first_message_date": "2020-02-16",
+        "historic_last_message_date": "2024-12-07",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE370"
       }
     },
@@ -418,7 +527,17 @@
         "flood_area_name": "River Severn in North Worcester",
         "county": "Worcestershire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.20997,
+        "longitude": -2.23918,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE430",
+        "historic_messages": 24,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 24,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2012-11-25",
+        "historic_last_message_date": "2026-02-08",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE430"
       }
     },
@@ -430,7 +549,17 @@
         "flood_area_name": "River Severn at Hylton Road, Worcester",
         "county": "Worcestershire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.19393,
+        "longitude": -2.23341,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE440",
+        "historic_messages": 0,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 0,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": null,
+        "historic_last_message_date": null,
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE440"
       }
     },
@@ -442,7 +571,17 @@
         "flood_area_name": "River Severn in South Worcester",
         "county": "Worcestershire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.18092,
+        "longitude": -2.22459,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE450",
+        "historic_messages": 31,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 31,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 4,
+        "historic_first_message_date": "2012-11-25",
+        "historic_last_message_date": "2026-02-06",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE450"
       }
     },
@@ -454,7 +593,17 @@
         "flood_area_name": "R Severn - Hanley Castle, Rectory Rd & Saxons Lode",
         "county": "Worcestershire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 52.0562,
+        "longitude": -2.21454,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE480",
+        "historic_messages": 28,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 28,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2012-11-24",
+        "historic_last_message_date": "2026-02-06",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE480"
       }
     },
@@ -466,7 +615,17 @@
         "flood_area_name": "River Severn at Chaceley and Haw Bridge",
         "county": "Gloucestershire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 51.9567,
+        "longitude": -2.22099,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE530",
+        "historic_messages": 30,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 30,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2012-11-25",
+        "historic_last_message_date": "2025-12-19",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE530"
       }
     },
@@ -478,7 +637,17 @@
         "flood_area_name": "River Severn at Deerhurst",
         "county": "Gloucestershire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 51.96755,
+        "longitude": -2.18759,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE545",
+        "historic_messages": 0,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 0,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": null,
+        "historic_last_message_date": null,
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE545"
       }
     },
@@ -490,8 +659,1052 @@
         "flood_area_name": "River Severn at Apperley and The Leigh",
         "county": "Gloucestershire",
         "river_or_sea": "River Severn",
-        "ea_area_name": "West Midlands",
+        "latitude": 51.93953,
+        "longitude": -2.19669,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE550",
+        "historic_messages": 48,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 48,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 6,
+        "historic_first_message_date": "2012-04-30",
+        "historic_last_message_date": "2026-03-01",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
         "evidence_ref": "floodarea:031FWFSE550"
+      }
+    },
+    {
+      "key": "floodarea:031FWBSE570",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWBSE570",
+        "flood_area_name": "River Severn at Sandhurst and Maisemore",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.89378,
+        "longitude": -2.25333,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE570",
+        "historic_messages": 52,
+        "historic_severe_messages": 1,
+        "historic_warning_messages": 51,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 9,
+        "historic_first_message_date": "2012-11-26",
+        "historic_last_message_date": "2026-02-23",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWBSE570"
+      }
+    },
+    {
+      "key": "floodarea:031FWBSE590",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWBSE590",
+        "flood_area_name": "River Severn at Gloucester",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.87063,
+        "longitude": -2.24891,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE590",
+        "historic_messages": 9,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 9,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 1,
+        "historic_first_message_date": "2012-11-26",
+        "historic_last_message_date": "2024-02-11",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWBSE590"
+      }
+    },
+    {
+      "key": "floodarea:031FWBSE600",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWBSE600",
+        "flood_area_name": "River Severn at Alney Island, Gloucester",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.87218,
+        "longitude": -2.2597,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE600",
+        "historic_messages": 5,
+        "historic_severe_messages": 1,
+        "historic_warning_messages": 4,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 1,
+        "historic_first_message_date": "2014-02-13",
+        "historic_last_message_date": "2024-01-04",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWBSE600"
+      }
+    },
+    {
+      "key": "floodarea:031FWBSE610",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWBSE610",
+        "flood_area_name": "River Severn at Hempsted",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.85586,
+        "longitude": -2.27226,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE610",
+        "historic_messages": 14,
+        "historic_severe_messages": 1,
+        "historic_warning_messages": 13,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 3,
+        "historic_first_message_date": "2012-11-26",
+        "historic_last_message_date": "2024-02-10",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWBSE610"
+      }
+    },
+    {
+      "key": "floodarea:031FWBSE620",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWBSE620",
+        "flood_area_name": "River Severn at Minsterworth and Stonebench",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.84758,
+        "longitude": -2.3348,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE620",
+        "historic_messages": 21,
+        "historic_severe_messages": 3,
+        "historic_warning_messages": 18,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 4,
+        "historic_first_message_date": "2014-01-02",
+        "historic_last_message_date": "2024-10-18",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWBSE620"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE180",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE180",
+        "flood_area_name": "River Severn at Pentre",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.75071,
+        "longitude": -2.94215,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE180",
+        "historic_messages": 20,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 20,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2011-02-06",
+        "historic_last_message_date": "2025-11-15",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE180"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE220",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE220",
+        "flood_area_name": "River Severn at the Showground and The Quarry, Shrewsbury",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.71575,
+        "longitude": -2.76337,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE220",
+        "historic_messages": 53,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 53,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 10,
+        "historic_first_message_date": "2011-02-06",
+        "historic_last_message_date": "2025-12-10",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE220"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE230",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE230",
+        "flood_area_name": "River Severn at Coleham Head, Shrewsbury",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.70773,
+        "longitude": -2.74419,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE230",
+        "historic_messages": 2,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 2,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 1,
+        "historic_first_message_date": "2023-01-13",
+        "historic_last_message_date": "2023-01-13",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE230"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE250",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE250",
+        "flood_area_name": "River Severn at Ironbridge and Jackfield",
+        "county": "Shropshire, Telford and Wrekin",
+        "river_or_sea": "River Severn",
+        "latitude": 52.62102,
+        "longitude": -2.45658,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE250",
+        "historic_messages": 30,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 30,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 5,
+        "historic_first_message_date": "2011-02-07",
+        "historic_last_message_date": "2025-11-16",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE250"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE260",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE260",
+        "flood_area_name": "River Severn at the Wharfage, Ironbridge",
+        "county": "Telford and Wrekin",
+        "river_or_sea": "River Severn",
+        "latitude": 52.62892,
+        "longitude": -2.48956,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE260",
+        "historic_messages": 13,
+        "historic_severe_messages": 4,
+        "historic_warning_messages": 9,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 5,
+        "historic_first_message_date": "2020-02-18",
+        "historic_last_message_date": "2024-12-09",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE260"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE270",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE270",
+        "flood_area_name": "River Severn at Sutton Wharf",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.60761,
+        "longitude": -2.4293,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE270",
+        "historic_messages": 7,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 7,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2014-02-11",
+        "historic_last_message_date": "2024-01-03",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE270"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE280",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE280",
+        "flood_area_name": "River Severn at Fort Pendlestone and Severn Hall",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.55133,
+        "longitude": -2.40851,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE280",
+        "historic_messages": 10,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 10,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2014-02-10",
+        "historic_last_message_date": "2024-12-09",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE280"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE310",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE310",
+        "flood_area_name": "River Severn at Quatford",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.51459,
+        "longitude": -2.39137,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE310",
+        "historic_messages": 30,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 30,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 4,
+        "historic_first_message_date": "2011-02-08",
+        "historic_last_message_date": "2025-11-16",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE310"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE320",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE320",
+        "flood_area_name": "River Severn at Hampton Loade and Highley",
+        "county": "Shropshire, Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.44014,
+        "longitude": -2.36585,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE320",
+        "historic_messages": 29,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 29,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 4,
+        "historic_first_message_date": "2011-02-08",
+        "historic_last_message_date": "2025-11-16",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE320"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE330",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE330",
+        "flood_area_name": "River Severn at Upper Arley",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.41619,
+        "longitude": -2.34447,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE330",
+        "historic_messages": 15,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 15,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2011-02-08",
+        "historic_last_message_date": "2024-12-09",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE330"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE380",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE380",
+        "flood_area_name": "River Severn at Severn Bank Park",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.35489,
+        "longitude": -2.31193,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE380",
+        "historic_messages": 5,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 5,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2011-02-08",
+        "historic_last_message_date": "2020-02-26",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE380"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE390",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE390",
+        "flood_area_name": "River Severn Sandy Lane and Severnside, Stourport",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.32627,
+        "longitude": -2.26762,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE390",
+        "historic_messages": 21,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 21,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2011-02-08",
+        "historic_last_message_date": "2025-11-17",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE390"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE400",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE400",
+        "flood_area_name": "River Severn at Larford, Riverlands and Holt Fleet",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.27049,
+        "longitude": -2.26556,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE400",
+        "historic_messages": 20,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 20,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 1,
+        "historic_first_message_date": "2011-02-08",
+        "historic_last_message_date": "2024-12-09",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE400"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE410",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE410",
+        "flood_area_name": "River Severn at Hawford Wood and Bevere",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.23807,
+        "longitude": -2.23878,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE410",
+        "historic_messages": 23,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 23,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2011-02-08",
+        "historic_last_message_date": "2026-02-08",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE410"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE435",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE435",
+        "flood_area_name": "River Severn at Pitchcroft, North Worcester",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.20012,
+        "longitude": -2.23335,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE435",
+        "historic_messages": 29,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 29,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 4,
+        "historic_first_message_date": "2013-12-25",
+        "historic_last_message_date": "2026-02-06",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE435"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE465",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE465",
+        "flood_area_name": "River Severn at Court Meadow, Kempsey and Callow End",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.14844,
+        "longitude": -2.22818,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE465",
+        "historic_messages": 47,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 47,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 6,
+        "historic_first_message_date": "2012-04-30",
+        "historic_last_message_date": "2026-02-13",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE465"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE470",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE470",
+        "flood_area_name": "River Severn at Clifton and Severn Stoke",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.10933,
+        "longitude": -2.22762,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE470",
+        "historic_messages": 29,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 29,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2012-04-30",
+        "historic_last_message_date": "2026-02-07",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE470"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE475",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE475",
+        "flood_area_name": "River Severn at Hanley Road, Upton upon Severn",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.06701,
+        "longitude": -2.22287,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE475",
+        "historic_messages": 33,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 33,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 1,
+        "historic_first_message_date": "2012-11-24",
+        "historic_last_message_date": "2026-02-06",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE475"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE485",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE485",
+        "flood_area_name": "River Severn at Waterside, Upton upon Severn",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.06377,
+        "longitude": -2.21626,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE485",
+        "historic_messages": 3,
+        "historic_severe_messages": 1,
+        "historic_warning_messages": 2,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2020-02-17",
+        "historic_last_message_date": "2023-10-21",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE485"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE490",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE490",
+        "flood_area_name": "River Severn at East Waterside, Upton upon Severn",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.06599,
+        "longitude": -2.21221,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE490",
+        "historic_messages": 28,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 28,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2012-11-25",
+        "historic_last_message_date": "2026-02-07",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE490"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE495",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE495",
+        "flood_area_name": "River Severn at Dunns Lane, Upton upon Severn",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.06353,
+        "longitude": -2.21405,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE495",
+        "historic_messages": 13,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 13,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 1,
+        "historic_first_message_date": "2012-11-26",
+        "historic_last_message_date": "2024-11-25",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE495"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE500",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE500",
+        "flood_area_name": "River Severn at Uckinghall",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.04039,
+        "longitude": -2.1952,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE500",
+        "historic_messages": 1,
+        "historic_severe_messages": 1,
+        "historic_warning_messages": 0,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2020-02-17",
+        "historic_last_message_date": "2020-02-17",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE500"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE505",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE505",
+        "flood_area_name": "River Severn at New Street and Backfields Lane, Upton upon Severn",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.06255,
+        "longitude": -2.21936,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE505",
+        "historic_messages": 4,
+        "historic_severe_messages": 1,
+        "historic_warning_messages": 3,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2020-02-17",
+        "historic_last_message_date": "2023-10-21",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE505"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE510",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE510",
+        "flood_area_name": "River Severn at Bushley",
+        "county": "Gloucestershire, Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.00775,
+        "longitude": -2.17786,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE510",
+        "historic_messages": 15,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 15,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2012-12-23",
+        "historic_last_message_date": "2025-01-07",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE510"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE515",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE515",
+        "flood_area_name": "River Severn at Ryall",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.06327,
+        "longitude": -2.20347,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE515",
+        "historic_messages": 0,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 0,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": null,
+        "historic_last_message_date": null,
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE515"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE520",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE520",
+        "flood_area_name": "River Severn at Tewkesbury",
+        "county": "Gloucestershire, Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.99171,
+        "longitude": -2.14531,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE520",
+        "historic_messages": 17,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 17,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 1,
+        "historic_first_message_date": "2012-11-25",
+        "historic_last_message_date": "2025-01-07",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE520"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE525",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE525",
+        "flood_area_name": "River Severn at Severn Ham, Tewkesbury",
+        "county": "Gloucestershire, Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.9939,
+        "longitude": -2.16923,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE525",
+        "historic_messages": 59,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 59,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 8,
+        "historic_first_message_date": "2012-07-08",
+        "historic_last_message_date": "2026-02-28",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE525"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE535",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE535",
+        "flood_area_name": "River Severn at Upton upon Severn",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.05962,
+        "longitude": -2.21178,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE535",
+        "historic_messages": 0,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 0,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": null,
+        "historic_last_message_date": null,
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE535"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE540",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE540",
+        "flood_area_name": "River Severn at Abbots Court, Deerhurst",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.96677,
+        "longitude": -2.19367,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE540",
+        "historic_messages": 32,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 32,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2012-04-30",
+        "historic_last_message_date": "2025-12-19",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE540"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE560",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE560",
+        "flood_area_name": "River Severn at Ashleworth",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.92776,
+        "longitude": -2.25724,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE560",
+        "historic_messages": 9,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 9,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2019-10-27",
+        "historic_last_message_date": "2024-02-10",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE560"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE580",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE580",
+        "flood_area_name": "River Severn at Twigworth and Longford",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.88596,
+        "longitude": -2.23584,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE580",
+        "historic_messages": 10,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 10,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2012-11-27",
+        "historic_last_message_date": "2024-02-10",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWFSE580"
+      }
+    },
+    {
+      "key": "floodarea:031FWTSE630",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWTSE630",
+        "flood_area_name": "Tidal Severn from Elmore to Rodley",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.82049,
+        "longitude": -2.35489,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE630",
+        "historic_messages": 15,
+        "historic_severe_messages": 3,
+        "historic_warning_messages": 12,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2014-01-02",
+        "historic_last_message_date": "2024-10-18",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWTSE630"
+      }
+    },
+    {
+      "key": "floodarea:031FWTSE640",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWTSE640",
+        "flood_area_name": "Epney on the Severn Estuary",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.79671,
+        "longitude": -2.33036,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE640",
+        "historic_messages": 5,
+        "historic_severe_messages": 1,
+        "historic_warning_messages": 4,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 1,
+        "historic_first_message_date": "2014-01-02",
+        "historic_last_message_date": "2022-02-18",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWTSE640"
+      }
+    },
+    {
+      "key": "floodarea:031FWTSE650",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWTSE650",
+        "flood_area_name": "Severn Estuary at Frampton, Upper Framilode & Saul",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.7781,
+        "longitude": -2.36546,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE650",
+        "historic_messages": 5,
+        "historic_severe_messages": 1,
+        "historic_warning_messages": 4,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 1,
+        "historic_first_message_date": "2014-01-02",
+        "historic_last_message_date": "2022-02-18",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWTSE650"
+      }
+    },
+    {
+      "key": "floodarea:031FWTSE660",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWTSE660",
+        "flood_area_name": "Framilode and Priding on the Severn Estuary",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.79245,
+        "longitude": -2.37406,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE660",
+        "historic_messages": 7,
+        "historic_severe_messages": 1,
+        "historic_warning_messages": 6,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2014-01-02",
+        "historic_last_message_date": "2022-02-18",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWTSE660"
+      }
+    },
+    {
+      "key": "floodarea:031FWTSE670",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWTSE670",
+        "flood_area_name": "Arlingham on the Severn Estuary",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.79699,
+        "longitude": -2.42488,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE670",
+        "historic_messages": 2,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 2,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 1,
+        "historic_first_message_date": "2014-01-02",
+        "historic_last_message_date": "2014-01-02",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWTSE670"
+      }
+    },
+    {
+      "key": "floodarea:031FWTSE680",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWTSE680",
+        "flood_area_name": "Westbury, Broadoak and Newnham on the Severn Estuary",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.82195,
+        "longitude": -2.41894,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE680",
+        "historic_messages": 15,
+        "historic_severe_messages": 3,
+        "historic_warning_messages": 12,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 2,
+        "historic_first_message_date": "2014-01-02",
+        "historic_last_message_date": "2024-03-12",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWTSE680"
+      }
+    },
+    {
+      "key": "floodarea:031FWTSE690",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWTSE690",
+        "flood_area_name": "Slimbridge on the Severn Estuary",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.73875,
+        "longitude": -2.39635,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE690",
+        "historic_messages": 2,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 2,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2014-01-02",
+        "historic_last_message_date": "2014-01-02",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWTSE690"
+      }
+    },
+    {
+      "key": "floodarea:031FWTSE700",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWTSE700",
+        "flood_area_name": "Purton on the Severn Estuary",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.73813,
+        "longitude": -2.44594,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE700",
+        "historic_messages": 2,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 2,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2014-01-02",
+        "historic_last_message_date": "2014-01-02",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWTSE700"
+      }
+    },
+    {
+      "key": "floodarea:031FWTSE710",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWTSE710",
+        "flood_area_name": "Sharpness and Lydney Harbour on the Severn Estuary",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 51.71315,
+        "longitude": -2.50278,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE710",
+        "historic_messages": 2,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 2,
+        "historic_alert_messages_incl_watch": 0,
+        "historic_update_messages": 0,
+        "historic_first_message_date": "2014-01-02",
+        "historic_last_message_date": "2014-01-02",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031FWTSE710"
+      }
+    },
+    {
+      "key": "floodarea:031WAF103",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031WAF103",
+        "flood_area_name": "River Severn in Shropshire",
+        "county": "Shropshire, Telford and Wrekin, Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.68705,
+        "longitude": -2.6954,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF103",
+        "historic_messages": 191,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 0,
+        "historic_alert_messages_incl_watch": 191,
+        "historic_update_messages": 25,
+        "historic_first_message_date": "2006-03-27",
+        "historic_last_message_date": "2026-03-13",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031WAF103"
+      }
+    },
+    {
+      "key": "floodarea:031WAF108",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031WAF108",
+        "flood_area_name": "River Severn in Worcestershire",
+        "county": "Gloucestershire, Shropshire, Worcestershire",
+        "river_or_sea": "River Severn",
+        "latitude": 52.17335,
+        "longitude": -2.23989,
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF108",
+        "historic_messages": 122,
+        "historic_severe_messages": 0,
+        "historic_warning_messages": 0,
+        "historic_alert_messages_incl_watch": 122,
+        "historic_update_messages": 12,
+        "historic_first_message_date": "2006-11-26",
+        "historic_last_message_date": "2026-02-28",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "evidence_ref": "floodarea:031WAF108"
       }
     },
     {
@@ -503,7 +1716,7 @@
         "source_org": "Environment Agency",
         "url": "https://www.data.gov.uk/dataset/d4fb2591-f4dd-4e7f-9aaf-49af94437b36/historic-flood-warnings2",
         "published_at": "2026-04-01",
-        "rights": "Open Government Licence (dataset metadata use constraint); attribution: Environment Agency copyright and/or database right 2026. Metadata/snippets only in this corpus; the ZIP itself is not redistributed here.",
+        "rights": "Open Government Licence (dataset metadata use constraint); attribution: Environment Agency copyright and/or database right 2026. Metadata/snippets and derived aggregates only in this corpus; the ZIP itself is not redistributed here.",
         "severn_relevance": "relevant",
         "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
         "relevance_evidence": "doc:ea-historic-flood-warnings:1",
@@ -838,7 +2051,11 @@
         "event_name": "October/November 2000 River Severn floods",
         "started_at": "2000-10-01T00:00:00+00:00",
         "ended_at": "2000-11-30T23:59:59+00:00",
-        "evidence_ref": "ea-recorded-flood-outlines-guidance"
+        "evidence_ref": "ea-recorded-flood-outlines-guidance",
+        "historic_severn_subset_messages": null,
+        "historic_severn_subset_distinct_codes": null,
+        "historic_coverage_note": "before Historic Flood Warnings coverage (from 26 January 2006); no historic warning count claimed",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json"
       }
     },
     {
@@ -849,7 +2066,11 @@
         "event_name": "July 2007 River Severn flooding (station records)",
         "started_at": "2007-07-22T00:00:00+00:00",
         "ended_at": "2007-07-23T23:59:59+00:00",
-        "evidence_ref": "ea-api:stageScale maxOnRecord 2007-07-22/23"
+        "evidence_ref": "ea-api:stageScale maxOnRecord 2007-07-22/23",
+        "historic_severn_subset_messages": 0,
+        "historic_severn_subset_distinct_codes": 0,
+        "historic_coverage_note": "Historic Flood Warnings current-code subset messages with DATE in the event window; messages, not distinct events",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json"
       }
     },
     {
@@ -860,7 +2081,11 @@
         "event_name": "February 2020 Storm Dennis River Severn flooding",
         "started_at": "2020-02-15T00:00:00+00:00",
         "ended_at": "2020-02-29T23:59:59+00:00",
-        "evidence_ref": "metoffice-storm-dennis-2020"
+        "evidence_ref": "metoffice-storm-dennis-2020",
+        "historic_severn_subset_messages": 98,
+        "historic_severn_subset_distinct_codes": 44,
+        "historic_coverage_note": "Historic Flood Warnings current-code subset messages with DATE in the event window; messages, not distinct events",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json"
       }
     },
     {
@@ -871,7 +2096,11 @@
         "event_name": "January 2024 Storm Henk River Severn flooding",
         "started_at": "2024-01-02T00:00:00+00:00",
         "ended_at": "2024-01-07T23:59:59+00:00",
-        "evidence_ref": "metoffice-storm-henk-2024"
+        "evidence_ref": "metoffice-storm-henk-2024",
+        "historic_severn_subset_messages": 31,
+        "historic_severn_subset_distinct_codes": 23,
+        "historic_coverage_note": "Historic Flood Warnings current-code subset messages with DATE in the event window; messages, not distinct events",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json"
       }
     },
     {
@@ -882,7 +2111,11 @@
         "event_name": "November-December 2024 River Severn high levels",
         "started_at": "2024-11-28T00:00:00+00:00",
         "ended_at": "2024-12-13T23:59:59+00:00",
-        "evidence_ref": "ffc-fgs-2024-11-28"
+        "evidence_ref": "ffc-fgs-2024-11-28",
+        "historic_severn_subset_messages": 31,
+        "historic_severn_subset_distinct_codes": 30,
+        "historic_coverage_note": "Historic Flood Warnings current-code subset messages with DATE in the event window; messages, not distinct events",
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json"
       }
     },
     {
@@ -892,7 +2125,10 @@
         "warning_level_id": "severe-flood-warning",
         "warning_level_name": "Severe Flood Warning",
         "meaning": "Severe flooding. Danger to life.",
-        "evidence_ref": "warninglevel:severe-flood-warning"
+        "evidence_ref": "warninglevel:severe-flood-warning",
+        "historic_severn_subset_messages": 26,
+        "historic_global_messages": 499,
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json"
       }
     },
     {
@@ -902,7 +2138,10 @@
         "warning_level_id": "flood-warning",
         "warning_level_name": "Flood Warning",
         "meaning": "Flooding is expected. Immediate action required.",
-        "evidence_ref": "warninglevel:flood-warning"
+        "evidence_ref": "warninglevel:flood-warning",
+        "historic_severn_subset_messages": 1029,
+        "historic_global_messages": 22591,
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json"
       }
     },
     {
@@ -912,7 +2151,10 @@
         "warning_level_id": "flood-alert",
         "warning_level_name": "Flood Alert",
         "meaning": "Flooding is possible. Be prepared.",
-        "evidence_ref": "warninglevel:flood-alert"
+        "evidence_ref": "warninglevel:flood-alert",
+        "historic_severn_subset_messages": 313,
+        "historic_global_messages": 62903,
+        "historic_evidence_ref": "corpus/historic_flood_warnings_aggregates.json"
       }
     }
   ],
@@ -2053,6 +3295,1242 @@
       }
     },
     {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWBSE570",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE570",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWBSE570",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE570",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWBSE590",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE590",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWBSE590",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE590",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWBSE600",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE600",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWBSE600",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE600",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWBSE610",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE610",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWBSE610",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE610",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWBSE620",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE620",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWBSE620",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE620",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE180",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE180",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE180",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE180",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE220",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE220",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE220",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE220",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE230",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE230",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE230",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE230",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE250",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE250",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE250",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE250",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE250",
+      "end_key": "location:telford-and-wrekin",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE250",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE260",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE260",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE260",
+      "end_key": "location:telford-and-wrekin",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE260",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE270",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE270",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE270",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE270",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE280",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE280",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE280",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE280",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE310",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE310",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE310",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE310",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE320",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE320",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE320",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE320",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE320",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE320",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE330",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE330",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE330",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE330",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE380",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE380",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE380",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE380",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE390",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE390",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE390",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE390",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE400",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE400",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE400",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE400",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE410",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE410",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE410",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE410",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE435",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE435",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE435",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE435",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE465",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE465",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE465",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE465",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE470",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE470",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE470",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE470",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE475",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE475",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE475",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE475",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE485",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE485",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE485",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE485",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE490",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE490",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE490",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE490",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE495",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE495",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE495",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE495",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE500",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE500",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE500",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE500",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE505",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE505",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE505",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE505",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE510",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE510",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE510",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE510",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE510",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE510",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE515",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE515",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE515",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE515",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE520",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE520",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE520",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE520",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE520",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE520",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE525",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE525",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE525",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE525",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE525",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE525",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE535",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE535",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE535",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE535",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE540",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE540",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE540",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE540",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE560",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE560",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE560",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE560",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE580",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE580",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE580",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE580",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWTSE630",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE630",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWTSE630",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE630",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWTSE640",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE640",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWTSE640",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE640",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWTSE650",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE650",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWTSE650",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE650",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWTSE660",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE660",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWTSE660",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE660",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWTSE670",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE670",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWTSE670",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE670",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWTSE680",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE680",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWTSE680",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE680",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWTSE690",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE690",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWTSE690",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE690",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWTSE700",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE700",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWTSE700",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE700",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWTSE710",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE710",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWTSE710",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE710",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031WAF103",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF103",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031WAF103",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF103",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031WAF103",
+      "end_key": "location:telford-and-wrekin",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF103",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031WAF103",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF103",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031WAF108",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF108",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031WAF108",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF108",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031WAF108",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF108",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031WAF108",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF108",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
       "rel_type": "DOCUMENTS_EVENT",
       "start_key": "report:ea-recorded-flood-outlines-guidance",
       "end_key": "event:event-2000-10-severn",
@@ -2459,6 +4937,72 @@
         "ingestion_mode": "historical_backfill"
       },
       "properties": {}
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ea-historic-flood-warnings",
+      "end_key": "event:event-2020-02-dennis-severn",
+      "provenance": {
+        "source_id": "ea-historic-flood-warnings",
+        "source_timestamp": "2020-02-15T00:00:00+00:00",
+        "evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "98 Historic Flood Warnings messages for 44 current River Severn flood-area codes with DATE in 2020-02-15..2020-02-29; messages are not distinct flood events",
+        "historic_messages": 98,
+        "historic_distinct_codes": 44
+      }
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ea-historic-flood-warnings",
+      "end_key": "event:event-2024-01-henk-severn",
+      "provenance": {
+        "source_id": "ea-historic-flood-warnings",
+        "source_timestamp": "2024-01-02T00:00:00+00:00",
+        "evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "31 Historic Flood Warnings messages for 23 current River Severn flood-area codes with DATE in 2024-01-02..2024-01-07; messages are not distinct flood events",
+        "historic_messages": 31,
+        "historic_distinct_codes": 23
+      }
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ea-historic-flood-warnings",
+      "end_key": "event:event-2024-11-12-severn",
+      "provenance": {
+        "source_id": "ea-historic-flood-warnings",
+        "source_timestamp": "2024-11-28T00:00:00+00:00",
+        "evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "31 Historic Flood Warnings messages for 30 current River Severn flood-area codes with DATE in 2024-11-28..2024-12-13; messages are not distinct flood events",
+        "historic_messages": 31,
+        "historic_distinct_codes": 30
+      }
+    },
+    {
+      "rel_type": "MENTIONS_LOCATION",
+      "start_key": "report:ea-historic-flood-warnings",
+      "end_key": "location:west-midlands",
+      "provenance": {
+        "source_id": "ea-historic-flood-warnings",
+        "source_timestamp": "2026-07-02T00:00:00+00:00",
+        "evidence_ref": "corpus/historic_flood_warnings_aggregates.json",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "EA operational AREA values for the 1,368-message River Severn subset are West Midlands - West (898), MID - West (440) and West Midlands (30), as published over time"
+      }
     },
     {
       "rel_type": "DEFINED_IN",

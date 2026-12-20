@@ -14,7 +14,11 @@ full text is redistributed by default, even where the Open Government
 Licence would permit reuse with attribution; each manifest record
 carries its own ``rights`` field.  Snippets are short paraphrases of
 official summaries (with brief quoted phrases where marked), written
-for retrieval, not reproductions of the documents.
+for retrieval, not reproductions of the documents.  The Historic Flood
+Warnings ZIP was downloaded once to /tmp on 2026-12-20 to compute the
+derived aggregates embedded below (OGL v3.0, EA attribution in
+``corpus/historic_flood_warnings_aggregates.json``); the ZIP, ODS and
+raw warning rows are not redistributed here.
 
 Usage:
     python3 scripts/build_corpus.py            # offline, deterministic
@@ -65,15 +69,27 @@ DOCUMENTS = [
             "Landing page at retrieval listed warnings issued since the flood "
             "warning system went live on 26 January 2006 to the end of "
             "September 2026 (an earlier quarterly snapshot ran to June 2026). "
-            "Updated quarterly; Approval for Access product AfA435."
+            "Updated quarterly; Approval for Access product AfA435. The ZIP "
+            "served by download_url on 2026-12-20 was the July 2026 edition "
+            "(documentation: to end June 2026); aggregates in this corpus "
+            "are for that downloaded edition only."
         ),
-        "rights": "Open Government Licence (dataset metadata use constraint); attribution: Environment Agency copyright and/or database right 2026. Metadata/snippets only in this corpus; the ZIP itself is not redistributed here.",
+        "rights": "Open Government Licence (dataset metadata use constraint); attribution: Environment Agency copyright and/or database right 2026. Metadata/snippets and derived aggregates only in this corpus; the ZIP itself is not redistributed here.",
+        "downloaded_edition": "July 2026 (202607 Historic Flood Warnings - EA Only.ods; documentation to end June 2026)",
+        "download_retrieved": "2026-12-20",
+        "download_bytes": 3628573,
+        "download_sha256": "4ffd560a948b3fb2d1026d928208f2a79ba991c0f82852112f83b1bca93a0dda",
+        "aggregate_file": "corpus/historic_flood_warnings_aggregates.json",
         "licence_url": OGL_URL,
         "sample_sha256": "ce1cf475f90dbdfd639d9a1e9e28e38b27e7c7a5e67ec80fb005e8113b4f5d22",
         "snippets": [
             "Historic Flood Warnings (EA product AfA435) lists Severe Flood Warnings, Flood Warnings and Flood Alerts issued since the flood warning system went live on 26 January 2006; the retrieved landing page ran to the end of September 2026 and is updated quarterly.",
             "The EA uses three flood warning codes: Severe Flood Warning means severe flooding and danger to life; Flood Warning means flooding is expected and immediate action is required; Flood Alert means flooding is possible and people should be prepared.",
             "Historic Flood Warnings covers warnings issued by the Environment Agency for flooding from rivers and the sea, and for a limited number of locations groundwater flooding; the 'warning no longer in force' value is not present in the historic data.",
+            "The downloaded July 2026 Historic Flood Warnings edition (to end June 2026) has one sheet, tblAllData, with fields DATE, AREA, CODE, WARNING / ALERT AREA NAME and TYPE; it contains 85,993 message rows dated 31 January 2006 to 25 June 2026.",
+            "For the 64 current EA flood areas with riverOrSea exactly River Severn, Historic Flood Warnings contains 1,368 messages for 59 codes from 27 March 2006 to 13 March 2026: 26 severe flood warning, 1,029 flood warning and 313 flood alert (including pre-2010 Flood Watch) messages, including 166 updates.",
+            "Severe flood warning messages in that River Severn subset total 26 including 3 updates, clustered on 2 and 31 January 2014, February 2020 and 17 to 21 February 2022; the largest area totals are River Severn in Shropshire (191 alert messages) and River Severn in Worcestershire (122).",
+            "Historic Flood Warnings rows are messages, not distinct flood events: updates, case variants of TYPE, pre-2010 Flood Watch naming and retired target-area codes all occur, so a name search for Severn gives 2,363 rows and 118 codes including estuary and Welsh reaches, unlike the 64-code current-area subset.",
         ],
     },
     {
@@ -502,30 +518,267 @@ STATIONS = [dict(zip(STATION_KEYS, row)) for row in STATIONS]
 # Buildwas -> Bridgnorth -> Bewdley -> Worcester -> Saxons Lode ->
 # Mythe Bridge -> Haw Bridge.
 
-# EA flood areas snapshot (county queries Shropshire/Worcestershire/
-# Gloucestershire, riverOrSea contains River Severn), subset associated
-# with the nine stations / named towns.  Association is name/town
-# matching (derived), not an EA-published station link.
+# EA flood areas snapshot: all 64 areas with riverOrSea exactly
+# "River Severn" in data/sample/ea_severn_flood_areas.json (EA
+# flood-monitoring API snapshot 2026-12-20, OGL v3.0), with label,
+# county string and coordinates as published.  The first 17 keep their
+# curated station association (name/town matching, derived, not an
+# EA-published station link); the remaining 47 have no station
+# association asserted.  County strings may list several counties.
 FLOOD_AREAS = [
-    # code, label, county, associated station refs
-    ("031FWFSE190", "River Severn at Shrawardine, Montford Bridge and Mytton", "Shropshire", ["2005"]),
-    ("031FWFSE200", "River Severn at Shrewsbury", "Shropshire", ["2077"]),
-    ("031FWFSE210", "River Severn at Frankwell, Shrewsbury", "Shropshire", ["2077"]),
-    ("031FWFSE240", "River Severn at Buildwas", "Shropshire", ["2134"]),
-    ("031FWFSE290", "River Severn at Bridgnorth", "Shropshire", ["2180"]),
-    ("031FWFSE300", "River Severn at Wellmeadow Estate, Bridgnorth", "Shropshire", ["2180"]),
-    ("031FWFSE340", "River Severn at Northwood, Bewdley", "Worcestershire", ["2001"]),
-    ("031FWFSE350", "River Severn at Bewdley, Blackstone and Stourport", "Worcestershire", ["2001"]),
-    ("031FWFSE360", "River Severn at Severnside, Bewdley", "Worcestershire", ["2001"]),
-    ("031FWFSE370", "River Severn at Wribbenhall, Bewdley", "Worcestershire", ["2001"]),
-    ("031FWFSE430", "River Severn in North Worcester", "Worcestershire", ["2642"]),
-    ("031FWFSE440", "River Severn at Hylton Road, Worcester", "Worcestershire", ["2642"]),
-    ("031FWFSE450", "River Severn in South Worcester", "Worcestershire", ["2642"]),
-    ("031FWFSE480", "R Severn - Hanley Castle, Rectory Rd & Saxons Lode", "Worcestershire", ["2032"]),
-    ("031FWFSE530", "River Severn at Chaceley and Haw Bridge", "Gloucestershire", ["2057"]),
-    ("031FWFSE545", "River Severn at Deerhurst", "Gloucestershire", ["2057"]),
-    ("031FWFSE550", "River Severn at Apperley and The Leigh", "Gloucestershire", ["2057"]),
+    # code, label, county, associated station refs, latitude, longitude
+    ('031FWFSE190', 'River Severn at Shrawardine, Montford Bridge and Mytton', 'Shropshire', ['2005'], 52.72559, -2.87002),
+    ('031FWFSE200', 'River Severn at Shrewsbury', 'Shropshire', ['2077'], 52.71383, -2.76053),
+    ('031FWFSE210', 'River Severn at Frankwell, Shrewsbury', 'Shropshire', ['2077'], 52.71095, -2.75791),
+    ('031FWFSE240', 'River Severn at Buildwas', 'Shropshire', ['2134'], 52.63585, -2.54058),
+    ('031FWFSE290', 'River Severn at Bridgnorth', 'Shropshire', ['2180'], 52.53449, -2.41435),
+    ('031FWFSE300', 'River Severn at Wellmeadow Estate, Bridgnorth', 'Shropshire', ['2180'], 52.5298, -2.41401),
+    ('031FWFSE340', 'River Severn at Northwood, Bewdley', 'Worcestershire', ['2001'], 52.39321, -2.32878),
+    ('031FWFSE350', 'River Severn at Bewdley, Blackstone and Stourport', 'Worcestershire', ['2001'], 52.33271, -2.2771),
+    ('031FWFSE360', 'River Severn at Severnside, Bewdley', 'Worcestershire', ['2001'], 52.37482, -2.31301),
+    ('031FWFSE370', 'River Severn at Wribbenhall, Bewdley', 'Worcestershire', ['2001'], 52.37618, -2.31198),
+    ('031FWFSE430', 'River Severn in North Worcester', 'Worcestershire', ['2642'], 52.20997, -2.23918),
+    ('031FWFSE440', 'River Severn at Hylton Road, Worcester', 'Worcestershire', ['2642'], 52.19393, -2.23341),
+    ('031FWFSE450', 'River Severn in South Worcester', 'Worcestershire', ['2642'], 52.18092, -2.22459),
+    ('031FWFSE480', 'R Severn - Hanley Castle, Rectory Rd & Saxons Lode', 'Worcestershire', ['2032'], 52.0562, -2.21454),
+    ('031FWFSE530', 'River Severn at Chaceley and Haw Bridge', 'Gloucestershire', ['2057'], 51.9567, -2.22099),
+    ('031FWFSE545', 'River Severn at Deerhurst', 'Gloucestershire', ['2057'], 51.96755, -2.18759),
+    ('031FWFSE550', 'River Severn at Apperley and The Leigh', 'Gloucestershire', ['2057'], 51.93953, -2.19669),
+    ('031FWBSE570', 'River Severn at Sandhurst and Maisemore', 'Gloucestershire', [], 51.89378, -2.25333),
+    ('031FWBSE590', 'River Severn at Gloucester', 'Gloucestershire', [], 51.87063, -2.24891),
+    ('031FWBSE600', 'River Severn at Alney Island, Gloucester', 'Gloucestershire', [], 51.87218, -2.2597),
+    ('031FWBSE610', 'River Severn at Hempsted', 'Gloucestershire', [], 51.85586, -2.27226),
+    ('031FWBSE620', 'River Severn at Minsterworth and Stonebench', 'Gloucestershire', [], 51.84758, -2.3348),
+    ('031FWFSE180', 'River Severn at Pentre', 'Shropshire', [], 52.75071, -2.94215),
+    ('031FWFSE220', 'River Severn at the Showground and The Quarry, Shrewsbury', 'Shropshire', [], 52.71575, -2.76337),
+    ('031FWFSE230', 'River Severn at Coleham Head, Shrewsbury', 'Shropshire', [], 52.70773, -2.74419),
+    ('031FWFSE250', 'River Severn at Ironbridge and Jackfield', 'Shropshire, Telford and Wrekin', [], 52.62102, -2.45658),
+    ('031FWFSE260', 'River Severn at the Wharfage, Ironbridge', 'Telford and Wrekin', [], 52.62892, -2.48956),
+    ('031FWFSE270', 'River Severn at Sutton Wharf', 'Shropshire', [], 52.60761, -2.4293),
+    ('031FWFSE280', 'River Severn at Fort Pendlestone and Severn Hall', 'Shropshire', [], 52.55133, -2.40851),
+    ('031FWFSE310', 'River Severn at Quatford', 'Shropshire', [], 52.51459, -2.39137),
+    ('031FWFSE320', 'River Severn at Hampton Loade and Highley', 'Shropshire, Worcestershire', [], 52.44014, -2.36585),
+    ('031FWFSE330', 'River Severn at Upper Arley', 'Worcestershire', [], 52.41619, -2.34447),
+    ('031FWFSE380', 'River Severn at Severn Bank Park', 'Worcestershire', [], 52.35489, -2.31193),
+    ('031FWFSE390', 'River Severn Sandy Lane and Severnside, Stourport', 'Worcestershire', [], 52.32627, -2.26762),
+    ('031FWFSE400', 'River Severn at Larford, Riverlands and Holt Fleet', 'Worcestershire', [], 52.27049, -2.26556),
+    ('031FWFSE410', 'River Severn at Hawford Wood and Bevere', 'Worcestershire', [], 52.23807, -2.23878),
+    ('031FWFSE435', 'River Severn at Pitchcroft, North Worcester', 'Worcestershire', [], 52.20012, -2.23335),
+    ('031FWFSE465', 'River Severn at Court Meadow, Kempsey and Callow End', 'Worcestershire', [], 52.14844, -2.22818),
+    ('031FWFSE470', 'River Severn at Clifton and Severn Stoke', 'Worcestershire', [], 52.10933, -2.22762),
+    ('031FWFSE475', 'River Severn at Hanley Road, Upton upon Severn', 'Worcestershire', [], 52.06701, -2.22287),
+    ('031FWFSE485', 'River Severn at Waterside, Upton upon Severn', 'Worcestershire', [], 52.06377, -2.21626),
+    ('031FWFSE490', 'River Severn at East Waterside, Upton upon Severn', 'Worcestershire', [], 52.06599, -2.21221),
+    ('031FWFSE495', 'River Severn at Dunns Lane, Upton upon Severn', 'Worcestershire', [], 52.06353, -2.21405),
+    ('031FWFSE500', 'River Severn at Uckinghall', 'Worcestershire', [], 52.04039, -2.1952),
+    ('031FWFSE505', 'River Severn at New Street and Backfields Lane, Upton upon Severn', 'Worcestershire', [], 52.06255, -2.21936),
+    ('031FWFSE510', 'River Severn at Bushley', 'Gloucestershire, Worcestershire', [], 52.00775, -2.17786),
+    ('031FWFSE515', 'River Severn at Ryall', 'Worcestershire', [], 52.06327, -2.20347),
+    ('031FWFSE520', 'River Severn at Tewkesbury', 'Gloucestershire, Worcestershire', [], 51.99171, -2.14531),
+    ('031FWFSE525', 'River Severn at Severn Ham, Tewkesbury', 'Gloucestershire, Worcestershire', [], 51.9939, -2.16923),
+    ('031FWFSE535', 'River Severn at Upton upon Severn', 'Worcestershire', [], 52.05962, -2.21178),
+    ('031FWFSE540', 'River Severn at Abbots Court, Deerhurst', 'Gloucestershire', [], 51.96677, -2.19367),
+    ('031FWFSE560', 'River Severn at Ashleworth', 'Gloucestershire', [], 51.92776, -2.25724),
+    ('031FWFSE580', 'River Severn at Twigworth and Longford', 'Gloucestershire', [], 51.88596, -2.23584),
+    ('031FWTSE630', 'Tidal Severn from Elmore to Rodley', 'Gloucestershire', [], 51.82049, -2.35489),
+    ('031FWTSE640', 'Epney on the Severn Estuary', 'Gloucestershire', [], 51.79671, -2.33036),
+    ('031FWTSE650', 'Severn Estuary at Frampton, Upper Framilode & Saul', 'Gloucestershire', [], 51.7781, -2.36546),
+    ('031FWTSE660', 'Framilode and Priding on the Severn Estuary', 'Gloucestershire', [], 51.79245, -2.37406),
+    ('031FWTSE670', 'Arlingham on the Severn Estuary', 'Gloucestershire', [], 51.79699, -2.42488),
+    ('031FWTSE680', 'Westbury, Broadoak and Newnham on the Severn Estuary', 'Gloucestershire', [], 51.82195, -2.41894),
+    ('031FWTSE690', 'Slimbridge on the Severn Estuary', 'Gloucestershire', [], 51.73875, -2.39635),
+    ('031FWTSE700', 'Purton on the Severn Estuary', 'Gloucestershire', [], 51.73813, -2.44594),
+    ('031FWTSE710', 'Sharpness and Lydney Harbour on the Severn Estuary', 'Gloucestershire', [], 51.71315, -2.50278),
+    ('031WAF103', 'River Severn in Shropshire', 'Shropshire, Telford and Wrekin, Worcestershire', [], 52.68705, -2.6954),
+    ('031WAF108', 'River Severn in Worcestershire', 'Gloucestershire, Shropshire, Worcestershire', [], 52.17335, -2.23989),
 ]
+
+# --------------------------------------------------------------------------
+# Historic Flood Warnings derived aggregates (July 2026 edition,
+# downloaded 2026-12-20 to /tmp only; OGL v3.0, EA attribution in the
+# generated corpus/historic_flood_warnings_aggregates.json).  Rows are
+# warning *messages*, not distinct flood events.  Normalized severity
+# folds TYPE case variants and Update prefixes; Flood Watch is the
+# pre-2010 name for Flood Alert.  Severn subset = CODE in the 64
+# current EA flood areas above; broader name match (area name contains
+# "Severn") additionally includes retired codes, Welsh reaches and
+# Severn Estuary areas, and is reported only as a caveat.
+# --------------------------------------------------------------------------
+HISTORIC_PER_AREA = {
+    # code: (messages, severe, warning, alert_incl_watch, updates,
+    #        first_message_date, last_message_date)  # severity incl. updates
+    '031FWBSE570': (52, 1, 51, 0, 9, '2012-11-26', '2026-02-23'),
+    '031FWBSE590': (9, 0, 9, 0, 1, '2012-11-26', '2024-02-11'),
+    '031FWBSE600': (5, 1, 4, 0, 1, '2014-02-13', '2024-01-04'),
+    '031FWBSE610': (14, 1, 13, 0, 3, '2012-11-26', '2024-02-10'),
+    '031FWBSE620': (21, 3, 18, 0, 4, '2014-01-02', '2024-10-18'),
+    '031FWFSE180': (20, 0, 20, 0, 0, '2011-02-06', '2025-11-15'),
+    '031FWFSE190': (21, 0, 21, 0, 2, '2011-02-06', '2024-12-08'),
+    '031FWFSE200': (25, 3, 22, 0, 5, '2011-02-06', '2025-11-16'),
+    '031FWFSE210': (3, 0, 3, 0, 0, '2023-01-05', '2023-10-20'),
+    '031FWFSE220': (53, 0, 53, 0, 10, '2011-02-06', '2025-12-10'),
+    '031FWFSE230': (2, 0, 2, 0, 1, '2023-01-13', '2023-01-13'),
+    '031FWFSE240': (3, 0, 3, 0, 0, '2020-02-24', '2022-02-21'),
+    '031FWFSE250': (30, 0, 30, 0, 5, '2011-02-07', '2025-11-16'),
+    '031FWFSE260': (13, 4, 9, 0, 5, '2020-02-18', '2024-12-09'),
+    '031FWFSE270': (7, 0, 7, 0, 0, '2014-02-11', '2024-01-03'),
+    '031FWFSE280': (10, 0, 10, 0, 0, '2014-02-10', '2024-12-09'),
+    '031FWFSE290': (26, 0, 26, 0, 2, '2011-02-08', '2025-11-16'),
+    '031FWFSE300': (0, 0, 0, 0, 0, None, None),
+    '031FWFSE310': (30, 0, 30, 0, 4, '2011-02-08', '2025-11-16'),
+    '031FWFSE320': (29, 0, 29, 0, 4, '2011-02-08', '2025-11-16'),
+    '031FWFSE330': (15, 0, 15, 0, 0, '2011-02-08', '2024-12-09'),
+    '031FWFSE340': (15, 0, 15, 0, 1, '2011-02-08', '2024-12-09'),
+    '031FWFSE350': (14, 0, 14, 0, 3, '2014-02-08', '2024-12-09'),
+    '031FWFSE360': (2, 0, 2, 0, 0, '2023-01-13', '2023-10-20'),
+    '031FWFSE370': (22, 1, 21, 0, 10, '2020-02-16', '2024-12-07'),
+    '031FWFSE380': (5, 0, 5, 0, 0, '2011-02-08', '2020-02-26'),
+    '031FWFSE390': (21, 0, 21, 0, 2, '2011-02-08', '2025-11-17'),
+    '031FWFSE400': (20, 0, 20, 0, 1, '2011-02-08', '2024-12-09'),
+    '031FWFSE410': (23, 0, 23, 0, 2, '2011-02-08', '2026-02-08'),
+    '031FWFSE430': (24, 0, 24, 0, 2, '2012-11-25', '2026-02-08'),
+    '031FWFSE435': (29, 0, 29, 0, 4, '2013-12-25', '2026-02-06'),
+    '031FWFSE440': (0, 0, 0, 0, 0, None, None),
+    '031FWFSE450': (31, 0, 31, 0, 4, '2012-11-25', '2026-02-06'),
+    '031FWFSE465': (47, 0, 47, 0, 6, '2012-04-30', '2026-02-13'),
+    '031FWFSE470': (29, 0, 29, 0, 2, '2012-04-30', '2026-02-07'),
+    '031FWFSE475': (33, 0, 33, 0, 1, '2012-11-24', '2026-02-06'),
+    '031FWFSE480': (28, 0, 28, 0, 2, '2012-11-24', '2026-02-06'),
+    '031FWFSE485': (3, 1, 2, 0, 0, '2020-02-17', '2023-10-21'),
+    '031FWFSE490': (28, 0, 28, 0, 2, '2012-11-25', '2026-02-07'),
+    '031FWFSE495': (13, 0, 13, 0, 1, '2012-11-26', '2024-11-25'),
+    '031FWFSE500': (1, 1, 0, 0, 0, '2020-02-17', '2020-02-17'),
+    '031FWFSE505': (4, 1, 3, 0, 0, '2020-02-17', '2023-10-21'),
+    '031FWFSE510': (15, 0, 15, 0, 0, '2012-12-23', '2025-01-07'),
+    '031FWFSE515': (0, 0, 0, 0, 0, None, None),
+    '031FWFSE520': (17, 0, 17, 0, 1, '2012-11-25', '2025-01-07'),
+    '031FWFSE525': (59, 0, 59, 0, 8, '2012-07-08', '2026-02-28'),
+    '031FWFSE530': (30, 0, 30, 0, 2, '2012-11-25', '2025-12-19'),
+    '031FWFSE535': (0, 0, 0, 0, 0, None, None),
+    '031FWFSE540': (32, 0, 32, 0, 2, '2012-04-30', '2025-12-19'),
+    '031FWFSE545': (0, 0, 0, 0, 0, None, None),
+    '031FWFSE550': (48, 0, 48, 0, 6, '2012-04-30', '2026-03-01'),
+    '031FWFSE560': (9, 0, 9, 0, 0, '2019-10-27', '2024-02-10'),
+    '031FWFSE580': (10, 0, 10, 0, 2, '2012-11-27', '2024-02-10'),
+    '031FWTSE630': (15, 3, 12, 0, 2, '2014-01-02', '2024-10-18'),
+    '031FWTSE640': (5, 1, 4, 0, 1, '2014-01-02', '2022-02-18'),
+    '031FWTSE650': (5, 1, 4, 0, 1, '2014-01-02', '2022-02-18'),
+    '031FWTSE660': (7, 1, 6, 0, 2, '2014-01-02', '2022-02-18'),
+    '031FWTSE670': (2, 0, 2, 0, 1, '2014-01-02', '2014-01-02'),
+    '031FWTSE680': (15, 3, 12, 0, 2, '2014-01-02', '2024-03-12'),
+    '031FWTSE690': (2, 0, 2, 0, 0, '2014-01-02', '2014-01-02'),
+    '031FWTSE700': (2, 0, 2, 0, 0, '2014-01-02', '2014-01-02'),
+    '031FWTSE710': (2, 0, 2, 0, 0, '2014-01-02', '2014-01-02'),
+    '031WAF103': (191, 0, 0, 191, 25, '2006-03-27', '2026-03-13'),
+    '031WAF108': (122, 0, 0, 122, 12, '2006-11-26', '2026-02-28'),
+}
+HISTORIC_SUMMARIES = {
+    "global": {
+        "messages": 85993, "distinct_codes": 4553,
+        "distinct_area_names": 5301, "distinct_ea_operational_areas": 59,
+        "date_min": "2006-01-31", "date_max": "2026-06-25",
+        "update_messages": 7617,
+        "raw_type_counts": {"Flood Alert": 43325, "Flood Warning": 19597,
+                             "Flood Watch": 11032, "Flood alert": 3011,
+                             "Flood warning": 923, "Severe Flood Warning": 485,
+                             "Severe flood warning": 3,
+                             "Update Flood Alert": 5535,
+                             "Update Flood Warning": 2071,
+                             "Update Severe Flood Warning": 11},
+        "normalized_severity_incl_updates": {
+            "flood_alert_incl_flood_watch": 62903, "flood_warning": 22591,
+            "severe_flood_warning": 499},
+        "by_year": {"2006": 2244, "2007": 4006, "2008": 3896, "2009": 2273,
+                     "2010": 1892, "2011": 1267, "2012": 5859, "2013": 3758,
+                     "2014": 5353, "2015": 3702, "2016": 3974, "2017": 2554,
+                     "2018": 3270, "2019": 5616, "2020": 6761, "2021": 4266,
+                     "2022": 3195, "2023": 6361, "2024": 9297, "2025": 4250,
+                     "2026": 2199},
+    },
+    "severn_subset": {
+        "messages": 1368, "distinct_codes": 59,
+        "date_min": "2006-03-27", "date_max": "2026-03-13",
+        "update_messages": 166,
+        "codes_absent": ["031FWFSE300", "031FWFSE440", "031FWFSE515",
+                         "031FWFSE535", "031FWFSE545"],
+        "raw_type_counts": {"Flood Alert": 170, "Flood Warning": 857,
+                             "Flood Watch": 90, "Flood alert": 16,
+                             "Flood warning": 46, "Severe Flood Warning": 23,
+                             "Update Flood Alert": 37,
+                             "Update Flood Warning": 126,
+                             "Update Severe Flood Warning": 3},
+        "normalized_severity_incl_updates": {
+            "flood_alert_incl_flood_watch": 313, "flood_warning": 1029,
+            "severe_flood_warning": 26},
+        "ea_operational_areas": {"MID - West": 440, "West Midlands": 30,
+                                  "West Midlands - West": 898},
+        "by_year": {"2006": 15, "2007": 42, "2008": 20, "2009": 7,
+                     "2010": 6, "2011": 21, "2012": 74, "2013": 58,
+                     "2014": 118, "2015": 26, "2016": 50, "2017": 11,
+                     "2018": 28, "2019": 110, "2020": 187, "2021": 79,
+                     "2022": 83, "2023": 156, "2024": 188, "2025": 59,
+                     "2026": 30},
+    },
+    "broader_name_match": {
+        "messages": 2363, "distinct_codes": 118,
+        "date_min": "2006-03-27", "date_max": "2026-04-04",
+        "update_messages": 259,
+        "raw_type_counts": {"Flood Alert": 684, "Flood Warning": 1085,
+                             "Flood Watch": 216, "Flood alert": 40,
+                             "Flood warning": 46, "Severe Flood Warning": 33,
+                             "Update Flood Alert": 128,
+                             "Update Flood Warning": 128,
+                             "Update Severe Flood Warning": 3},
+        "normalized_severity_incl_updates": {
+            "flood_alert_incl_flood_watch": 1068, "flood_warning": 1259,
+            "severe_flood_warning": 36},
+        "ea_operational_areas": {"MID - Lower Severn": 97, "MID - West": 798,
+                                  "SW - North Wessex": 122, "Wessex": 2,
+                                  "Wessex - North": 105, "West Midlands": 40,
+                                  "West Midlands - West": 1199},
+        "by_year": {"2006": 56, "2007": 143, "2008": 118, "2009": 48,
+                     "2010": 28, "2011": 33, "2012": 115, "2013": 93,
+                     "2014": 182, "2015": 83, "2016": 107, "2017": 36,
+                     "2018": 70, "2019": 160, "2020": 258, "2021": 115,
+                     "2022": 120, "2023": 214, "2024": 253, "2025": 89,
+                     "2026": 42},
+    },
+}
+# Severe messages (incl. updates) in the Severn subset, grouped by
+# calendar date and code; every group has exactly one message.
+HISTORIC_SEVERE_BY_DATE_CODE = [
+    ("2014-01-02", "031FWBSE620"), ("2014-01-02", "031FWTSE630"),
+    ("2014-01-02", "031FWTSE680"), ("2014-01-31", "031FWBSE620"),
+    ("2014-01-31", "031FWTSE630"), ("2014-01-31", "031FWTSE680"),
+    ("2014-02-13", "031FWBSE600"), ("2020-02-17", "031FWFSE485"),
+    ("2020-02-17", "031FWFSE500"), ("2020-02-17", "031FWFSE505"),
+    ("2020-02-18", "031FWFSE260"), ("2020-02-23", "031FWFSE200"),
+    ("2020-02-24", "031FWFSE200"), ("2020-02-24", "031FWFSE260"),
+    ("2020-02-25", "031FWFSE200"), ("2020-02-26", "031FWFSE260"),
+    ("2022-02-17", "031FWBSE570"), ("2022-02-17", "031FWBSE610"),
+    ("2022-02-17", "031FWBSE620"), ("2022-02-17", "031FWTSE630"),
+    ("2022-02-17", "031FWTSE640"), ("2022-02-17", "031FWTSE650"),
+    ("2022-02-17", "031FWTSE660"), ("2022-02-17", "031FWTSE680"),
+    ("2022-02-21", "031FWFSE260"), ("2022-02-21", "031FWFSE370"),
+]
+# Graph-event windows: (event_id, start, end, subset messages,
+# subset distinct codes, subset severe incl. updates, subset updates,
+# broader name-match messages, broader distinct codes)
+HISTORIC_EVENT_WINDOWS = [
+    ("event-2007-07-severn", "2007-07-22", "2007-07-23", 0, 0, 0, 0, 1, 1),
+    ("event-2020-02-dennis-severn", "2020-02-15", "2020-02-29",
+     98, 44, 9, 28, 102, 46),
+    ("event-2024-01-henk-severn", "2024-01-02", "2024-01-07",
+     31, 23, 0, 12, 33, 25),
+    ("event-2024-11-12-severn", "2024-11-28", "2024-12-13",
+     31, 30, 0, 1, 34, 32),
+]
+WARNING_LEVEL_HISTORIC_KEYS = {
+    "severe-flood-warning": "severe_flood_warning",
+    "flood-warning": "flood_warning",
+    "flood-alert": "flood_alert_incl_flood_watch",
+}
+
 
 WARNING_LEVELS = [
     ("severe-flood-warning", "Severe Flood Warning", "Severe flooding. Danger to life."),
@@ -646,7 +899,16 @@ def structured_facts() -> list[dict]:
                 f"max on record {st['max_on_record_m']} m at {st['max_on_record_time']}."
             ),
         })
-    for code, label, county, _refs in FLOOD_AREAS:
+    for code, label, county, _refs, latitude, longitude in FLOOD_AREAS:
+        total, severe, warning, alert, updates, first, last = \
+            HISTORIC_PER_AREA[code]
+        historic_text = (
+            f" Historic Flood Warnings (July 2026 edition) has {total} "
+            f"messages for this code"
+            + (f" from {first} to {last}" if total else "")
+            + f" ({severe} severe flood warning, {warning} flood warning, "
+              f"{alert} flood alert including Flood Watch, {updates} "
+              f"updates; severity counts include updates).")
         facts.append({
             "evidence_id": f"floodarea:{code}",
             "kind": "flood_area",
@@ -656,13 +918,28 @@ def structured_facts() -> list[dict]:
             "url": flood_area_uri(code),
             "station_id": None,
             "fields": {"flood_area_id": code, "county": county,
-                       "river_or_sea": "River Severn", "ea_area": "West Midlands"},
+                       "river_or_sea": "River Severn",
+                       "latitude": str(latitude),
+                       "longitude": str(longitude),
+                       "historic_messages": str(total),
+                       "historic_severe_messages": str(severe),
+                       "historic_warning_messages": str(warning),
+                       "historic_alert_messages_incl_watch": str(alert),
+                       "historic_update_messages": str(updates),
+                       "historic_first_message_date": str(first),
+                       "historic_last_message_date": str(last)},
             "text": (
                 f"EA flood area {code} '{label}' is in {county}, river or sea "
-                f"River Severn, EA area West Midlands."
+                f"River Severn, latitude {latitude} longitude {longitude}."
+                + historic_text
             ),
         })
     for level_id, name, meaning in WARNING_LEVELS:
+        key = WARNING_LEVEL_HISTORIC_KEYS[level_id]
+        severn_count = HISTORIC_SUMMARIES["severn_subset"][
+            "normalized_severity_incl_updates"][key]
+        global_count = HISTORIC_SUMMARIES["global"][
+            "normalized_severity_incl_updates"][key]
         facts.append({
             "evidence_id": f"warninglevel:{level_id}",
             "kind": "warning_level",
@@ -671,10 +948,199 @@ def structured_facts() -> list[dict]:
             "date": "2026-11-06",
             "url": DOCUMENTS[0]["url"],
             "station_id": None,
-            "fields": {"warning_level": name, "meaning": meaning},
-            "text": f"EA flood warning code {name}: {meaning}",
+            "fields": {"warning_level": name, "meaning": meaning,
+                       "historic_severn_subset_messages": str(severn_count),
+                       "historic_global_messages": str(global_count)},
+            "text": (
+                f"EA flood warning code {name}: {meaning} Historic Flood "
+                f"Warnings July 2026 edition contains {severn_count} such "
+                f"messages for the 64 current River Severn flood areas and "
+                f"{global_count} nationally (normalized severity including "
+                f"updates; Flood Alert includes pre-2010 Flood Watch)."),
+        })
+    aggregate_facts = [
+        ("historicwarnings:dataset", "Historic Flood Warnings dataset schema",
+         {"sheet": "tblAllData", "messages": "85993",
+          "fields": "DATE, AREA, CODE, WARNING / ALERT AREA NAME, TYPE",
+          "date_min": "2006-01-31", "date_max": "2026-06-25",
+          "distinct_codes": "4553"},
+         "Historic Flood Warnings July 2026 edition sheet tblAllData has "
+         "fields DATE, AREA, CODE, WARNING / ALERT AREA NAME and TYPE, "
+         "85,993 message rows from 31 January 2006 to 25 June 2026, "
+         "4,553 distinct target-area codes; DATE timezone is not stated "
+         "in the documentation and CODE repeats across rows."),
+        ("historicwarnings:severn-subset",
+         "Historic Flood Warnings River Severn subset aggregates",
+         {"messages": "1368", "distinct_codes": "59", "area_codes": "64",
+          "severe_messages": "26", "warning_messages": "1029",
+          "alert_messages_incl_watch": "313", "update_messages": "166"},
+         "For the 64 current EA flood areas with riverOrSea exactly River "
+         "Severn, Historic Flood Warnings has 1,368 messages for 59 codes "
+         "(5 codes absent) from 27 March 2006 to 13 March 2026: 26 severe, "
+         "1,029 warning and 313 alert including Flood Watch messages, "
+         "including 166 updates; rows are messages, not distinct events."),
+        ("historicwarnings:severe-and-events",
+         "Historic Flood Warnings Severn severe and event-window aggregates",
+         {"severe_messages": "26", "severe_update_messages": "3",
+          "storm_dennis_window_messages": "98",
+          "storm_henk_window_messages": "31",
+          "nov_dec_2024_window_messages": "31",
+          "july_2007_window_subset_messages": "0"},
+         "Severn-subset severe flood warning messages total 26 including "
+         "3 updates (January 2014, February 2020, February 2022 clusters). "
+         "Event-window subset messages: Storm Dennis 15-29 February 2020 "
+         "98, Storm Henk 2-7 January 2024 31, 28 November-13 December "
+         "2024 31, and 22-23 July 2007 zero under current codes because "
+         "July 2007 severe warnings sit under retired codes."),
+    ]
+    for evidence_id, title, fields, text in aggregate_facts:
+        facts.append({
+            "evidence_id": evidence_id,
+            "kind": "historic_warning_aggregate",
+            "title": title,
+            "source": "Environment Agency Historic Flood Warnings "
+                      "(derived aggregates, OGL v3.0)",
+            "date": "2026-07-02",
+            "url": DOCUMENTS[0]["url"],
+            "station_id": None,
+            "fields": fields,
+            "text": text,
         })
     return facts
+
+
+def historic_aggregates() -> dict:
+    """Derived Historic Flood Warnings aggregates (no raw rows)."""
+    area_by_code = {code: (label, county)
+                    for code, label, county, _r, _lat, _lon in FLOOD_AREAS}
+    per_area = []
+    for code in sorted(HISTORIC_PER_AREA):
+        total, severe, warning, alert, updates, first, last = \
+            HISTORIC_PER_AREA[code]
+        label, county = area_by_code[code]
+        per_area.append({
+            "code": code, "label": label, "county": county,
+            "messages": total,
+            "normalized_severity_incl_updates": {
+                "severe_flood_warning": severe,
+                "flood_warning": warning,
+                "flood_alert_incl_flood_watch": alert},
+            "update_messages": updates,
+            "first_message_date": first, "last_message_date": last,
+        })
+    return {
+        "dataset": "Historic Flood Warnings",
+        "publisher": "Environment Agency",
+        "landing_page_url": DOCUMENTS[0]["url"],
+        "download_url": DOCUMENTS[0]["download_url"],
+        "retrieved": SNAPSHOT_DATE,
+        "download": {
+            "file_name": "Historic_Flood_Warnings.zip",
+            "bytes": DOCUMENTS[0]["download_bytes"],
+            "sha256": DOCUMENTS[0]["download_sha256"],
+            "stored": "downloaded to /tmp only for aggregate computation; "
+                      "ZIP, ODS and raw rows are not redistributed here",
+            "contents": [
+                {"file_name":
+                 "202607 Historic Flood Warnings Documentation.odt",
+                 "bytes": 275716},
+                {"file_name":
+                 "202607 Historic Flood Warnings \u2013 EA Only.ods",
+                 "bytes": 3463034}],
+            "edition": "July 2026 edition; documentation states coverage "
+                       "from 26 January 2006 to the end of June 2026",
+            "edition_note": "The corpus landing-page snapshot described a "
+                            "September 2026 update, but the ZIP served by "
+                            "the manifest download_url on 2026-12-20 was "
+                            "the July 2026 edition; all aggregates here "
+                            "are for that downloaded edition only.",
+        },
+        "licence": {
+            "name": "Open Government Licence v3.0", "url": OGL_URL,
+            "attribution": "Environment Agency copyright and/or database "
+                           "right 2026. Contains Environment Agency "
+                           "Historic Flood Warnings data licensed under "
+                           "the Open Government Licence v3.0; aggregates "
+                           "derived 2026-12-20.",
+            "basis": "Dataset metadata use constraint in the corpus "
+                     "manifest states Open Government Licence; only "
+                     "derived aggregates/metadata are added here.",
+        },
+        "schema": {
+            "sheet": "tblAllData",
+            "fields": [
+                {"name": "DATE",
+                 "type": "datetime (timezone not stated)",
+                 "description": "Date and time the warning was issued "
+                                "from the flood warning system"},
+                {"name": "AREA", "type": "string",
+                 "description": "EA operational Area that issued the "
+                                "warning message"},
+                {"name": "CODE", "type": "string",
+                 "description": "Target Area code for the flood "
+                                "warning or flood alert area"},
+                {"name": "WARNING / ALERT AREA NAME", "type": "string",
+                 "description": "Target Area name"},
+                {"name": "TYPE", "type": "string",
+                 "description": "Severity of the flood warning "
+                                "message sent"}],
+            "documentation_unique_keys": "CODE (documentation claim; CODE "
+                                         "repeats across message rows, "
+                                         "so not a per-row unique key)",
+            "type_values_note": "TYPE includes Update messages, case "
+                                "variants, and pre-2010 Flood Watch "
+                                "naming for flood alerts.",
+        },
+        "normalization": "Normalized severity folds TYPE case variants "
+                         "and Update prefixes; update_messages is a "
+                         "subset. Rows are messages, not distinct "
+                         "flood events.",
+        "global": HISTORIC_SUMMARIES["global"],
+        "severn_subset": {
+            "definition": "CODE in the 64 current EA flood areas with "
+                          "riverOrSea exactly River Severn "
+                          "(data/sample/ea_severn_flood_areas.json, EA "
+                          "API snapshot 2026-12-20, OGL v3.0); includes "
+                          "tidal/estuary-labelled areas listed under "
+                          "that riverOrSea, excludes retired codes and "
+                          "Welsh/estuary areas under other values.",
+            **HISTORIC_SUMMARIES["severn_subset"],
+            "area_codes": sorted(HISTORIC_PER_AREA),
+            "per_area": per_area,
+            "severe_messages_by_date_and_code": [
+                {"date": date, "code": code, "messages": 1}
+                for date, code in HISTORIC_SEVERE_BY_DATE_CODE],
+            "event_windows": [
+                {"event_id": event_id, "window_start": start,
+                 "window_end": end, "messages": messages,
+                 "distinct_codes": codes,
+                 "severe_messages_incl_updates": severe,
+                 "update_messages": updates,
+                 "broader_name_match_messages": broader,
+                 "broader_name_match_distinct_codes": broader_codes}
+                for (event_id, start, end, messages, codes, severe,
+                     updates, broader, broader_codes)
+                in HISTORIC_EVENT_WINDOWS],
+        },
+        "broader_name_match": {
+            "definition": "WARNING / ALERT AREA NAME contains Severn; "
+                          "includes retired codes, Welsh reaches and "
+                          "Severn Estuary areas. Caveat/comparison "
+                          "only, not the Severn subset.",
+            **HISTORIC_SUMMARIES["broader_name_match"],
+        },
+        "caveats": [
+            "Message counts are not counts of distinct flood events or "
+            "properties flooded.",
+            "Current-area subset counts understate earlier decades "
+            "because target-area codes were retired/replaced (July "
+            "2007 severe warnings sit under retired codes).",
+            "DATE timezone is not stated; aggregates use calendar "
+            "dates as published.",
+            "EA operational AREA labels change over time and are "
+            "reported as published, not harmonised.",
+        ],
+    }
 
 
 def graph_seed() -> dict:
@@ -703,6 +1169,7 @@ def graph_seed() -> dict:
         ("shropshire", "Shropshire", "county"),
         ("worcestershire", "Worcestershire", "county"),
         ("gloucestershire", "Gloucestershire", "county"),
+        ("telford-and-wrekin", "Telford and Wrekin", "county"),
         ("severn-rbd-england", "Severn river basin district (England)",
          "river_basin_district"),
         ("west-midlands", "West Midlands", "other"),
@@ -759,19 +1226,34 @@ def graph_seed() -> dict:
                          "coordinates_verified": True})
     county_key = {"Shropshire": "location:shropshire",
                   "Worcestershire": "location:worcestershire",
-                  "Gloucestershire": "location:gloucestershire"}
-    for code, label, county, refs in FLOOD_AREAS:
+                  "Gloucestershire": "location:gloucestershire",
+                  "Telford and Wrekin": "location:telford-and-wrekin"}
+    for code, label, county, refs, latitude, longitude in FLOOD_AREAS:
         key = f"floodarea:{code}"
+        total, severe, warning, alert, updates, first, last = \
+            HISTORIC_PER_AREA[code]
         node(key, "FloodArea", {
             "flood_area_id": code, "flood_area_name": label,
             "county": county, "river_or_sea": "River Severn",
-            "ea_area_name": "West Midlands",
+            "latitude": latitude, "longitude": longitude,
+            "coordinate_evidence": flood_area_uri(code),
+            "historic_messages": total,
+            "historic_severe_messages": severe,
+            "historic_warning_messages": warning,
+            "historic_alert_messages_incl_watch": alert,
+            "historic_update_messages": updates,
+            "historic_first_message_date": first,
+            "historic_last_message_date": last,
+            "historic_evidence_ref":
+                "corpus/historic_flood_warnings_aggregates.json",
             "evidence_ref": f"floodarea:{code}",
         })
         edge("AREA_ON_RIVER", key, "river:severn", "ea-flood-monitoring-api",
              f"{SNAPSHOT_DATE}T00:00:00+00:00", flood_area_uri(code))
-        edge("LOCATED_IN", key, county_key[county], "ea-flood-monitoring-api",
-             f"{SNAPSHOT_DATE}T00:00:00+00:00", flood_area_uri(code))
+        for county_name in (part.strip() for part in county.split(",")):
+            edge("LOCATED_IN", key, county_key[county_name],
+                 "ea-flood-monitoring-api",
+                 f"{SNAPSHOT_DATE}T00:00:00+00:00", flood_area_uri(code))
         for ref in refs:
             edge("ASSOCIATED_FLOOD_AREA", f"station:{ref}", key,
                  "derived:name-town-match", f"{SNAPSHOT_DATE}T00:00:00+00:00",
@@ -792,11 +1274,25 @@ def graph_seed() -> dict:
             "relevance_evidence": f"doc:{doc['id']}:1",
             "evidence_ref": f"doc:{doc['id']}:1",
         })
+    historic_windows = {row[0]: row for row in HISTORIC_EVENT_WINDOWS}
     for event_id, name, start, end, evidence_ref, doc_ids, station_refs in EVENTS:
+        window = historic_windows.get(event_id)
         node(f"event:{event_id}", "FloodEvent", {
             "event_id": event_id, "event_name": name,
             "started_at": start, "ended_at": end,
             "evidence_ref": evidence_ref,
+            "historic_severn_subset_messages":
+                window[3] if window else None,
+            "historic_severn_subset_distinct_codes":
+                window[4] if window else None,
+            "historic_coverage_note":
+                "Historic Flood Warnings current-code subset messages "
+                "with DATE in the event window; messages, not distinct "
+                "events" if window else
+                "before Historic Flood Warnings coverage (from "
+                "26 January 2006); no historic warning count claimed",
+            "historic_evidence_ref":
+                "corpus/historic_flood_warnings_aggregates.json",
         })
         for doc_id in doc_ids:
             edge("DOCUMENTS_EVENT", f"report:{doc_id}", f"event:{event_id}",
@@ -819,10 +1315,51 @@ def graph_seed() -> dict:
             edge("MENTIONS_LOCATION", f"report:{doc_id}", f"location:{loc_id}",
                  doc_id, f"{SNAPSHOT_DATE}T00:00:00+00:00", f"doc:{doc_id}:1",
                  mode="historical_backfill")
+    # Historic Flood Warnings dataset -> events with subset messages in
+    # the window (derived aggregate; July 2007 excluded because the
+    # current-code subset has 0 messages there, retired codes only),
+    # and -> West Midlands (EA operational AREA values for the subset).
+    for event_id, start, end, messages, codes, _sev, _upd, _b, _bc in \
+            HISTORIC_EVENT_WINDOWS:
+        if not messages:
+            continue
+        edge("DOCUMENTS_EVENT", "report:ea-historic-flood-warnings",
+             f"event:{event_id}", "ea-historic-flood-warnings",
+             f"{start}T00:00:00+00:00",
+             "corpus/historic_flood_warnings_aggregates.json",
+             mode="historical_backfill",
+             properties={"derived": True,
+                         "method": f"{messages} Historic Flood Warnings "
+                                   f"messages for {codes} current River "
+                                   f"Severn flood-area codes with DATE "
+                                   f"in {start}..{end}; messages are "
+                                   f"not distinct flood events",
+                         "historic_messages": messages,
+                         "historic_distinct_codes": codes})
+    edge("MENTIONS_LOCATION", "report:ea-historic-flood-warnings",
+         "location:west-midlands", "ea-historic-flood-warnings",
+         "2026-07-02T00:00:00+00:00",
+         "corpus/historic_flood_warnings_aggregates.json",
+         mode="historical_backfill",
+         properties={"derived": True,
+                     "method": "EA operational AREA values for the "
+                               "1,368-message River Severn subset are "
+                               "West Midlands - West (898), MID - West "
+                               "(440) and West Midlands (30), as "
+                               "published over time"})
     for level_id, name, meaning in WARNING_LEVELS:
+        historic_key = WARNING_LEVEL_HISTORIC_KEYS[level_id]
         node(f"warninglevel:{level_id}", "WarningLevel", {
             "warning_level_id": level_id, "warning_level_name": name,
             "meaning": meaning, "evidence_ref": f"warninglevel:{level_id}",
+            "historic_severn_subset_messages":
+                HISTORIC_SUMMARIES["severn_subset"][
+                    "normalized_severity_incl_updates"][historic_key],
+            "historic_global_messages":
+                HISTORIC_SUMMARIES["global"][
+                    "normalized_severity_incl_updates"][historic_key],
+            "historic_evidence_ref":
+                "corpus/historic_flood_warnings_aggregates.json",
         })
         edge("DEFINED_IN", f"warninglevel:{level_id}",
              "report:ea-historic-flood-warnings",
@@ -942,6 +1479,65 @@ def benchmark_items() -> list[dict]:
              "insufficient_evidence",
              "Insufficient evidence: no forecast for next Tuesday is in the corpus.",
              [], []),
+        item("severn-29", "Trace the downstream station order from Buildwas to Bewdley through the intermediate station.",
+             "multi_hop", "Buildwas -> Bridgnorth -> Bewdley.",
+             ["graph:edge:UPSTREAM_OF:2134:2180",
+              "graph:edge:UPSTREAM_OF:2180:2001"],
+             ["buildwas", "bridgnorth", "bewdley"], multi_hop=True),
+        item("severn-30", "Trace the downstream station order from Saxons Lode to Haw Bridge through the intermediate station.",
+             "multi_hop", "Saxons Lode -> Mythe Bridge -> Haw Bridge.",
+             ["graph:edge:UPSTREAM_OF:2032:2087",
+              "graph:edge:UPSTREAM_OF:2087:2057"],
+             ["saxons lode", "mythe bridge", "haw bridge"], multi_hop=True),
+        item("severn-31", "Which flood warning areas are associated with the Worcester (Barbourne) station by name matching?",
+             "multiple_evidence",
+             "North Worcester, Hylton Road Worcester, and South Worcester areas.",
+             ["graph:edge:ASSOCIATED_FLOOD_AREA:2642:031FWFSE430",
+              "graph:edge:ASSOCIATED_FLOOD_AREA:2642:031FWFSE440",
+              "graph:edge:ASSOCIATED_FLOOD_AREA:2642:031FWFSE450"],
+             ["north worcester", "hylton road", "south worcester"],
+             multi_hop=True),
+        item("severn-32", "Which catchment are the Saxons Lode, Mythe Bridge and Haw Bridge stations located in, and which of them is furthest downstream?",
+             "multi_hop", "All in Severn Vale; Haw Bridge is furthest downstream.",
+             ["graph:edge:LOCATED_IN:2032:severn-vale",
+              "graph:edge:LOCATED_IN:2087:severn-vale",
+              "graph:edge:LOCATED_IN:2057:severn-vale",
+              "graph:edge:UPSTREAM_OF:2087:2057"],
+             ["severn vale", "haw bridge"], multi_hop=True),
+        item("severn-33", "How many Flood Risk Areas does the Severn FRMP identify, and what are the main sources of flooding it names?",
+             "factual",
+             "10 Flood Risk Areas; fluvial, surface water and sewer flooding.",
+             ["doc:ea-severn-frmp-2021-2027:3"],
+             ["10 flood risk areas", "sewer flooding"]),
+        item("severn-34", "What does the EA flood-monitoring API reference say about the service status and safety-critical use?",
+             "factual",
+             "Beta service, no service-level guarantee; not for safety-critical use.",
+             ["doc:ea-flood-monitoring-api-reference:2"],
+             ["beta service", "safety critical"]),
+        item("severn-35", "Is there a flood warning in force for Bewdley right now?",
+             "insufficient_evidence",
+             "Insufficient evidence: live warnings in force are not archived in this corpus.",
+             [], []),
+        item("severn-36", "What will the peak River Severn level at Worcester be next month?",
+             "insufficient_evidence",
+             "Insufficient evidence: no forecast for next month is in the corpus.",
+             [], []),
+        item("severn-37", "What is the typical range of the River Wye station at Hereford?",
+             "insufficient_evidence",
+             "Insufficient evidence: this corpus covers the River Severn only; no Wye station at Hereford is included.",
+             [], []),
+        item("severn-38", "What was the River Severn level at Bewdley on 3 March 2019?",
+             "insufficient_evidence",
+             "Insufficient evidence: no 2019 Bewdley level observation is in the corpus.",
+             [], []),
+        item("severn-39", "What is the email address and phone number for the Bewdley station operator?",
+             "insufficient_evidence",
+             "Insufficient evidence: no operator contact details are in the corpus.",
+             [], []),
+        item("severn-40", "How many people were evacuated from Worcester during Storm Dennis?",
+             "insufficient_evidence",
+             "Insufficient evidence: the corpus documents Storm Dennis flooding but no Worcester evacuation count.",
+             [], []),
     ]
 
 
@@ -973,9 +1569,10 @@ def build() -> dict:
         "snapshot_date": SNAPSHOT_DATE,
         "attribution": EA_ATTRIBUTION,
         "rights_policy": (
-            "Metadata, URLs, sample hashes and short snippets only. No full "
-            "text is redistributed by default, even where a licence would "
-            "permit it; see each document's rights field."),
+            "Metadata, URLs, sample hashes, short snippets and derived "
+            "aggregates only. No full text or raw dataset rows are "
+            "redistributed by default, even where a licence would permit "
+            "it; see each document's rights field."),
         "documents": manifest,
     })
     _write_csv(corpus / "manifest.csv", manifest,
@@ -989,6 +1586,8 @@ def build() -> dict:
     with open(corpus / "structured_facts.jsonl", "w", encoding="utf-8") as handle:
         for fact in facts:
             handle.write(json.dumps(fact, ensure_ascii=False) + "\n")
+    _write_json(corpus / "historic_flood_warnings_aggregates.json",
+                historic_aggregates())
     _write_json(corpus / "benchmark.json", {
         "benchmark": "River Severn verified RAG benchmark",
         "snapshot_date": SNAPSHOT_DATE,
@@ -1048,6 +1647,10 @@ def build() -> dict:
         "graph_nodes": len(seed["nodes"]), "graph_node_labels": labels,
         "graph_edges": len(seed["edges"]), "graph_relationships": rels,
         "benchmark_items": len(benchmark),
+        "historic_global_messages":
+            HISTORIC_SUMMARIES["global"]["messages"],
+        "historic_severn_subset_messages":
+            HISTORIC_SUMMARIES["severn_subset"]["messages"],
     }
     (corpus / "README.md").write_text(corpus_readme(summary), encoding="utf-8")
     return summary
@@ -1064,13 +1667,15 @@ EA / Met Office / Flood Forecasting Centre / FRMP reports.
 
 ## Rights policy
 
-Metadata, URLs, bounded-sample SHA-256 hashes, and short snippets only.
-**No full text is redistributed by default**, even where the Open
-Government Licence would permit reuse with attribution. Every document
-in `manifest.json`/`manifest.csv` carries its own `rights` field;
+Metadata, URLs, bounded-sample SHA-256 hashes, short snippets, and
+derived aggregates only. **No full text or raw dataset rows are
+redistributed by default**, even where the Open Government Licence
+would permit reuse with attribution. Every document in
+`manifest.json`/`manifest.csv` carries its own `rights` field;
 documents without an explicit reuse licence in the sampled pages are
-paraphrase-only. The Historic Flood Warnings ZIP and Recorded Flood
-Outlines geometries are linked, not copied.
+paraphrase-only. The Historic Flood Warnings ZIP (downloaded once to
+/tmp for aggregate computation) and Recorded Flood Outlines geometries
+are linked, not copied.
 
 ## Contents
 
@@ -1078,7 +1683,8 @@ Outlines geometries are linked, not copied.
 |---|---|
 | `manifest.json` / `manifest.csv` | {summary['documents']} official documents/datasets with publisher, dates, coverage, URL, rights, sample hash |
 | `evidence.jsonl` | {summary['evidence_chunks']} short snippet chunks (`doc:*`) for vector retrieval |
-| `structured_facts.jsonl` | {summary['structured_facts']} structured facts: {summary['stations']} EA stations, {summary['flood_areas']} flood areas, 3 warning levels |
+| `structured_facts.jsonl` | {summary['structured_facts']} structured facts: {summary['stations']} EA stations, {summary['flood_areas']} flood areas, 3 warning levels, 3 Historic Flood Warnings aggregates |
+| `historic_flood_warnings_aggregates.json` | Derived Historic Flood Warnings aggregates (July 2026 edition, OGL v3.0): schema, global and River Severn subset counts, per-area counts, severe/event windows; no raw rows |
 | `benchmark.json` | {summary['benchmark_items']} verified questions with gold evidence ids and key phrases |
 | `fetch_report.json` | only after `build_corpus.py --fetch`: bounded live-check results |
 
@@ -1088,19 +1694,29 @@ Graph seed derived from the same facts: `../knowledge_graph/seed.json`
 
 ## Coverage notes and limitations
 
-- Historic Flood Warnings: warnings since 26 January 2006; the landing
-  page retrieved {SNAPSHOT_DATE} ran to the end of September 2026
-  (quarterly updates; an earlier snapshot ran to June 2026). The ZIP was
-  not downloaded, so no per-warning Severn counts are claimed here.
+- Historic Flood Warnings: warnings since 26 January 2006. The landing
+  page retrieved {SNAPSHOT_DATE} ran to the end of September 2026, but
+  the ZIP served by the manifest download URL that day was the July
+  2026 edition (documentation: to end June 2026; 85,993 message rows,
+  31 January 2006 to 25 June 2026). Aggregates are for that edition
+  only: 1,368 messages for 59 of the 64 current River Severn flood-area
+  codes (26 severe, 1,029 warning, 313 alert including pre-2010 Flood
+  Watch, 166 updates). Rows are messages, not distinct flood events;
+  retired codes mean current-code counts understate earlier decades
+  (July 2007 severe warnings sit under retired codes). DATE timezone
+  is not stated in the dataset documentation.
 - Recorded Flood Outlines: metadata/guidance only; no outline
   geometries or per-event Severn outline records are included.
 - Stations: the nine named Severn stations verified via the EA
   flood-monitoring API (`search` + `riverName=River Severn`), with
   stage-scale typical ranges and max-on-record values. Live readings
   are not archived.
-- Flood areas: a name-matched subset for the nine stations from EA API
-  county queries; station-to-area association is derived (labelled in
-  the graph), not an EA-published link.
+- Flood areas: all 64 EA areas with `riverOrSea` exactly
+  "River Severn" from the EA API snapshot in
+  `../data/sample/ea_severn_flood_areas.json`, with published county
+  strings (some list several counties) and coordinates. Station-to-area
+  association remains the curated name-matched subset for the nine
+  stations (derived, labelled in the graph), not an EA-published link.
 - Snippets are short paraphrases for retrieval, not document text;
   answers must cite the evidence id and link back to the official URL.
 

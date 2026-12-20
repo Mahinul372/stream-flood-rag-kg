@@ -1,13 +1,16 @@
 {
   "benchmark": "River Severn verified RAG benchmark",
-  "benchmark_items": 28,
-  "multi_hop_items": 5,
-  "insufficient_evidence_items": 2,
+  "benchmark_items": 40,
+  "multi_hop_items": 9,
+  "insufficient_evidence_items": 8,
   "top_k": 5,
   "composer": {
     "type": "extractive",
     "min_score": 0.25,
-    "max_evidence": 5
+    "max_evidence": 5,
+    "require_grounding": true,
+    "min_coverage": 0.5,
+    "grounding_gate": "future/live intent, named-entity and identifier grounding, content-token coverage (rag.answer.insufficient_evidence_reason)"
   },
   "vector_model": "sparse BM25 over official-document snippets (lexical, not semantic embeddings)",
   "answer_scoring": "key-phrase containment in the extractive answer; insufficient-evidence items correct only on refusal",
@@ -15,19 +18,19 @@
     {
       "config": "A_vector",
       "label": "A vector",
-      "benchmark_items": 28,
+      "benchmark_items": 40,
       "top_k": 5,
-      "retrieval_precision": 0.1071,
-      "retrieval_recall": 0.5357,
-      "citation_correctness": 0.1071,
-      "answer_accuracy": 0.5357,
+      "retrieval_precision": 0.085,
+      "retrieval_recall": 0.425,
+      "citation_correctness": 0.26,
+      "answer_accuracy": 0.625,
       "multi_hop_accuracy": 0.0,
-      "mean_latency_ms": 0.434,
+      "mean_latency_ms": 2.788,
       "by_question_type": {
         "comparison": 0.0,
-        "factual": 0.8182,
+        "factual": 0.9231,
         "geographic_relationship": 0.0,
-        "insufficient_evidence": 0.0,
+        "insufficient_evidence": 0.875,
         "multi_hop": 0.0,
         "multiple_evidence": 0.0,
         "station": 0.0,
@@ -38,19 +41,19 @@
     {
       "config": "B_vector_sql",
       "label": "B vector+SQL",
-      "benchmark_items": 28,
+      "benchmark_items": 40,
       "top_k": 5,
-      "retrieval_precision": 0.15,
-      "retrieval_recall": 0.7143,
-      "citation_correctness": 0.15,
-      "answer_accuracy": 0.75,
-      "multi_hop_accuracy": 0.2,
-      "mean_latency_ms": 1.475,
+      "retrieval_precision": 0.11,
+      "retrieval_recall": 0.5375,
+      "citation_correctness": 0.285,
+      "answer_accuracy": 0.725,
+      "multi_hop_accuracy": 0.0,
+      "mean_latency_ms": 23.413,
       "by_question_type": {
-        "comparison": 1.0,
+        "comparison": 0.0,
         "factual": 1.0,
         "geographic_relationship": 0.0,
-        "insufficient_evidence": 0.0,
+        "insufficient_evidence": 0.875,
         "multi_hop": 0.0,
         "multiple_evidence": 0.0,
         "station": 1.0,
@@ -61,20 +64,20 @@
     {
       "config": "C_vector_graph",
       "label": "C vector+graph",
-      "benchmark_items": 28,
+      "benchmark_items": 40,
       "top_k": 5,
-      "retrieval_precision": 0.1786,
-      "retrieval_recall": 0.6964,
-      "citation_correctness": 0.1786,
-      "answer_accuracy": 0.7143,
-      "multi_hop_accuracy": 0.6,
-      "mean_latency_ms": 3.059,
+      "retrieval_precision": 0.19,
+      "retrieval_recall": 0.6375,
+      "citation_correctness": 0.365,
+      "answer_accuracy": 0.825,
+      "multi_hop_accuracy": 0.7778,
+      "mean_latency_ms": 11.448,
       "by_question_type": {
         "comparison": 0.0,
-        "factual": 0.9091,
+        "factual": 0.9231,
         "geographic_relationship": 1.0,
-        "insufficient_evidence": 0.0,
-        "multi_hop": 0.5,
+        "insufficient_evidence": 0.875,
+        "multi_hop": 0.8,
         "multiple_evidence": 1.0,
         "station": 0.0,
         "structured_numerical": 1.0,
@@ -84,20 +87,20 @@
     {
       "config": "D_full_hybrid",
       "label": "D full hybrid",
-      "benchmark_items": 28,
+      "benchmark_items": 40,
       "top_k": 5,
-      "retrieval_precision": 0.2071,
-      "retrieval_recall": 0.8393,
-      "citation_correctness": 0.2071,
-      "answer_accuracy": 0.8571,
-      "multi_hop_accuracy": 0.6,
-      "mean_latency_ms": 4.292,
+      "retrieval_precision": 0.21,
+      "retrieval_recall": 0.7375,
+      "citation_correctness": 0.385,
+      "answer_accuracy": 0.925,
+      "multi_hop_accuracy": 0.7778,
+      "mean_latency_ms": 15.41,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 1.0,
         "geographic_relationship": 1.0,
-        "insufficient_evidence": 0.0,
-        "multi_hop": 0.5,
+        "insufficient_evidence": 0.875,
+        "multi_hop": 0.8,
         "multiple_evidence": 1.0,
         "station": 1.0,
         "structured_numerical": 1.0,
@@ -109,13 +112,15 @@
     {
       "item_id": "severn-02",
       "question": "What do the three EA flood warning codes Severe Flood Warning, Flood Warning and Flood Alert mean?",
-      "answer": "Based on the retrieved evidence:\n- The EA uses three flood warning codes: Severe Flood Warning means severe flooding and danger to life; Flood Warning means flooding is expected and immediate action is required; Flood Alert means flooding is possible and people should be prepared. [E1]\n- EA flood warning code Flood Alert: Flooding is possible. Be prepared. [E2]\n- EA flood warning code Severe Flood Warning: Severe flooding. Danger to life. [E3]\n- Flood Alert defined in Historic Flood Warnings on the River Severn graph. [E4]\n- Flood Warning defined in Historic Flood Warnings on the River Severn graph. [E5]",
+      "answer": "Based on the retrieved evidence:\n- EA flood warning code Severe Flood Warning: Severe flooding. Danger to life. Historic Flood Warnings July 2026 edition contains 26 such messages for the 64 current River Severn flood areas and 499 nationally (normalized severity including updates; Flood Alert includes pre-2010 Flood Watch). [E1]\n- EA flood warning code Flood Alert: Flooding is possible. Be prepared. Historic Flood Warnings July 2026 edition contains 313 such messages for the 64 current River Severn flood areas and 62903 nationally (normalized severity including updates; Flood Alert includes pre-2010 Flood Watch). [E2]\n- EA flood warning code Flood Warning: Flooding is expected. Immediate action required. Historic Flood Warnings July 2026 edition contains 1029 such messages for the 64 current River Severn flood areas and 22591 nationally (normalized severity including updates; Flood Alert includes pre-2010 Flood Watch). [E3]\n- The EA uses three flood warning codes: Severe Flood Warning means severe flooding and danger to life; Flood Warning means flooding is expected and immediate action is required; Flood Alert means flooding is possible and people should be prepared. [E4]\n- For the 64 current EA flood areas with riverOrSea exactly River Severn, Historic Flood Warnings has 1,368 messages for 59 codes (5 codes absent) from 27 March 2006 to 13 March 2026: 26 severe, 1,029 warning and 313 alert including Flood Watch messages, including 166 updates; rows are messages, not distinct events. [E5]",
+      "sufficient": true,
+      "refusal_reason": null,
       "citations": [
         {
           "label": "E1",
-          "evidence_id": "doc:ea-historic-flood-warnings:2",
-          "source_kind": "vector",
-          "title": "Historic Flood Warnings",
+          "evidence_id": "warninglevel:severe-flood-warning",
+          "source_kind": "sql",
+          "title": "Severe Flood Warning",
           "url": "https://www.data.gov.uk/dataset/d4fb2591-f4dd-4e7f-9aaf-49af94437b36/historic-flood-warnings2"
         },
         {
@@ -127,24 +132,24 @@
         },
         {
           "label": "E3",
-          "evidence_id": "warninglevel:severe-flood-warning",
+          "evidence_id": "warninglevel:flood-warning",
           "source_kind": "sql",
-          "title": "Severe Flood Warning",
+          "title": "Flood Warning",
           "url": "https://www.data.gov.uk/dataset/d4fb2591-f4dd-4e7f-9aaf-49af94437b36/historic-flood-warnings2"
         },
         {
           "label": "E4",
-          "evidence_id": "graph:edge:DEFINED_IN:flood-alert:ea-historic-flood-warnings",
-          "source_kind": "graph",
-          "title": "Flood Alert -> Historic Flood Warnings",
-          "url": null
+          "evidence_id": "doc:ea-historic-flood-warnings:2",
+          "source_kind": "vector",
+          "title": "Historic Flood Warnings",
+          "url": "https://www.data.gov.uk/dataset/d4fb2591-f4dd-4e7f-9aaf-49af94437b36/historic-flood-warnings2"
         },
         {
           "label": "E5",
-          "evidence_id": "graph:edge:DEFINED_IN:flood-warning:ea-historic-flood-warnings",
-          "source_kind": "graph",
-          "title": "Flood Warning -> Historic Flood Warnings",
-          "url": null
+          "evidence_id": "historicwarnings:severn-subset",
+          "source_kind": "sql",
+          "title": "Historic Flood Warnings River Severn subset aggregates",
+          "url": "https://www.data.gov.uk/dataset/d4fb2591-f4dd-4e7f-9aaf-49af94437b36/historic-flood-warnings2"
         }
       ]
     },
@@ -152,6 +157,8 @@
       "item_id": "severn-15",
       "question": "Which station is immediately downstream of Bewdley in the nine-station Severn sequence?",
       "answer": "Based on the retrieved evidence:\n- Bewdley upstream of Worcester (Barbourne) on the River Severn graph. Method: curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates. [E1]\n- Bridgnorth upstream of Bewdley on the River Severn graph. Method: curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates. [E2]\n- EA station 2001 Bewdley on the River Severn near Bewdley in the Worcestershire Middle Severn catchment, opened 1921-04-01, latitude 52.383563 longitude -2.322438. Measures: flow m3/s; level Stage mASD. Typical range 0.207 m to 3.3 m; station datum 17 m; max on record 5.563 m at 2000-11-02T11:00:00. [E3]\n- Saxons Lode upstream of Mythe Bridge on the River Severn graph. Method: curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates. [E4]\n- Mythe Bridge upstream of Haw Bridge on the River Severn graph. Method: curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates. [E5]",
+      "sufficient": true,
+      "refusal_reason": null,
       "citations": [
         {
           "label": "E1",
@@ -193,49 +200,9 @@
     {
       "item_id": "severn-18",
       "question": "Which flood warning areas are associated with the Bewdley station by name matching?",
-      "answer": "Based on the retrieved evidence:\n- Bewdley associated flood area River Severn at Northwood, Bewdley on the River Severn graph. Method: flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot. [E1]\n- Bewdley associated flood area River Severn at Severnside, Bewdley on the River Severn graph. Method: flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot. [E2]\n- Bewdley associated flood area River Severn at Wribbenhall, Bewdley on the River Severn graph. Method: flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot. [E3]\n- Bewdley associated flood area River Severn at Bewdley, Blackstone and Stourport on the River Severn graph. Method: flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot. [E4]\n- Haw Bridge associated flood area River Severn at Apperley and The Leigh on the River Severn graph. Method: flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot. [E5]",
-      "citations": [
-        {
-          "label": "E1",
-          "evidence_id": "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE340",
-          "source_kind": "graph",
-          "title": "Bewdley -> River Severn at Northwood, Bewdley",
-          "url": null
-        },
-        {
-          "label": "E2",
-          "evidence_id": "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE360",
-          "source_kind": "graph",
-          "title": "Bewdley -> River Severn at Severnside, Bewdley",
-          "url": null
-        },
-        {
-          "label": "E3",
-          "evidence_id": "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE370",
-          "source_kind": "graph",
-          "title": "Bewdley -> River Severn at Wribbenhall, Bewdley",
-          "url": null
-        },
-        {
-          "label": "E4",
-          "evidence_id": "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE350",
-          "source_kind": "graph",
-          "title": "Bewdley -> River Severn at Bewdley, Blackstone and Stourport",
-          "url": null
-        },
-        {
-          "label": "E5",
-          "evidence_id": "graph:edge:ASSOCIATED_FLOOD_AREA:2057:031FWFSE550",
-          "source_kind": "graph",
-          "title": "Haw Bridge -> River Severn at Apperley and The Leigh",
-          "url": null
-        }
-      ]
-    },
-    {
-      "item_id": "severn-27",
-      "question": "What is the current live water level of the River Thames at Kingston and its flood warning status today?",
-      "answer": "Based on the retrieved evidence:\n- EA flood warning code Flood Warning: Flooding is expected. Immediate action required. [E1]\n- Historic Flood Warnings (EA product AfA435) lists Severe Flood Warnings, Flood Warnings and Flood Alerts issued since the flood warning system went live on 26 January 2006; the retrieved landing page ran to the end of September 2026 and is updated quarterly. [E2]\n- The Check for flooding flood warning area page 031FWFSE360 is titled 'River Severn at Severnside, Bewdley'. [E3]\n- The EA uses three flood warning codes: Severe Flood Warning means severe flooding and danger to life; Flood Warning means flooding is expected and immediate action is required; Flood Alert means flooding is possible and people should be prepared. [E4]\n- The EA flood-monitoring API provides near real-time flood warnings and alerts, the flood areas they apply to, water level and flow measurements, and monitoring station information. [E5]",
+      "answer": "Based on the retrieved evidence:\n- EA flood warning code Flood Warning: Flooding is expected. Immediate action required. Historic Flood Warnings July 2026 edition contains 1029 such messages for the 64 current River Severn flood areas and 22591 nationally (normalized severity including updates; Flood Alert includes pre-2010 Flood Watch). [E1]\n- Bewdley associated flood area River Severn at Northwood, Bewdley on the River Severn graph. Method: flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot. [E2]\n- Bewdley associated flood area River Severn at Severnside, Bewdley on the River Severn graph. Method: flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot. [E3]\n- Bewdley associated flood area River Severn at Wribbenhall, Bewdley on the River Severn graph. Method: flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot. [E4]\n- Bewdley associated flood area River Severn at Bewdley, Blackstone and Stourport on the River Severn graph. Method: flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot. [E5]",
+      "sufficient": true,
+      "refusal_reason": null,
       "citations": [
         {
           "label": "E1",
@@ -246,41 +213,49 @@
         },
         {
           "label": "E2",
-          "evidence_id": "doc:ea-historic-flood-warnings:1",
-          "source_kind": "vector",
-          "title": "Historic Flood Warnings",
-          "url": "https://www.data.gov.uk/dataset/d4fb2591-f4dd-4e7f-9aaf-49af94437b36/historic-flood-warnings2"
+          "evidence_id": "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE340",
+          "source_kind": "graph",
+          "title": "Bewdley -> River Severn at Northwood, Bewdley",
+          "url": null
         },
         {
           "label": "E3",
-          "evidence_id": "doc:ea-check-flooding-severnside-bewdley-area:1",
-          "source_kind": "vector",
-          "title": "River Severn at Severnside, Bewdley flood warning area",
-          "url": "https://check-for-flooding.service.gov.uk/target-area/031FWFSE360"
+          "evidence_id": "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE360",
+          "source_kind": "graph",
+          "title": "Bewdley -> River Severn at Severnside, Bewdley",
+          "url": null
         },
         {
           "label": "E4",
-          "evidence_id": "doc:ea-historic-flood-warnings:2",
-          "source_kind": "vector",
-          "title": "Historic Flood Warnings",
-          "url": "https://www.data.gov.uk/dataset/d4fb2591-f4dd-4e7f-9aaf-49af94437b36/historic-flood-warnings2"
+          "evidence_id": "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE370",
+          "source_kind": "graph",
+          "title": "Bewdley -> River Severn at Wribbenhall, Bewdley",
+          "url": null
         },
         {
           "label": "E5",
-          "evidence_id": "doc:ea-flood-monitoring-api-catalogue:1",
-          "source_kind": "vector",
-          "title": "Flood-monitoring API (API Catalogue entry)",
-          "url": "https://www.api.gov.uk/ea/flood-monitoring/"
+          "evidence_id": "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE350",
+          "source_kind": "graph",
+          "title": "Bewdley -> River Severn at Bewdley, Blackstone and Stourport",
+          "url": null
         }
       ]
+    },
+    {
+      "item_id": "severn-27",
+      "question": "What is the current live water level of the River Thames at Kingston and its flood warning status today?",
+      "answer": "Insufficient evidence to answer this question from the retrieved sources. Reason: question asks for a current/live state but no retrieved evidence is a timestamped observation.",
+      "sufficient": false,
+      "refusal_reason": "question asks for a current/live state but no retrieved evidence is a timestamped observation",
+      "citations": []
     }
   ],
   "limitations": [
-    "28 hand-authored questions over a 21-document snippet corpus; not a generalisation estimate.",
+    "40 hand-authored questions over a 21-document snippet corpus; not a generalisation estimate.",
     "Modality separation by design: structured station/flood-area facts exist only in the SQL pool and relationship facts only as graph edge evidence, so B/C/D gains partly measure coverage, not ranking quality alone.",
     "BM25 is lexical; paraphrase/semantic retrieval is untested. No LLM synthesis: answers are verbatim excerpts with citations.",
-    "Both insufficient-evidence questions fail in every configuration: the extractive composer has no out-of-scope / future-forecast refusal gate beyond a score threshold.",
-    "Retrieval precision is low because top-k=5 is always filled and gold sets are small (usually one evidence id).",
-    "Latency is in-memory Python on this VM; not a serving claim."
+    "Insufficient-evidence refusal is a lexical grounding gate (future/live intent, named-entity and identifier grounding, content-token coverage), not semantic entailment: 7 of 8 insufficient-evidence items are refused in every configuration, but severn-40 (an unsupported evacuation count for a well-documented storm) still passes the gate and is answered wrongly in every configuration.",
+    "Retrieval precision is low because top-k=5 is always filled and gold sets are small (usually one evidence id); precision/recall for empty-gold insufficient-evidence items score 1 only when nothing is retrieved, so they depress both means even when refusal is correct. Citation correctness counts a refusal on an empty-gold item as 1 and a refusal on an answerable item as 0.",
+    "Latency is in-memory Python on this shared VM with large run-to-run variance; not a serving claim."
   ]
 }

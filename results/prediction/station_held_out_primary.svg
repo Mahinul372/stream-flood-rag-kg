@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="32" font-family="sans-serif" font-size="18" font-weight="bold">Primary task: leave-one-station-out test average precision</text>
+<text x="70" y="52" font-family="sans-serif" font-size="12" fill="#444">Bars = refit without the station (threshold from other-station validation); black tick = pooled model at that station.</text>
+<line x1="70" y1="400.0" x2="950" y2="400.0" stroke="#ddd"/>
+<text x="62" y="404.0" text-anchor="end" font-family="sans-serif" font-size="11">0.0</text>
+<line x1="70" y1="332.0" x2="950" y2="332.0" stroke="#ddd"/>
+<text x="62" y="336.0" text-anchor="end" font-family="sans-serif" font-size="11">0.2</text>
+<line x1="70" y1="264.0" x2="950" y2="264.0" stroke="#ddd"/>
+<text x="62" y="268.0" text-anchor="end" font-family="sans-serif" font-size="11">0.4</text>
+<line x1="70" y1="196.0" x2="950" y2="196.0" stroke="#ddd"/>
+<text x="62" y="200.0" text-anchor="end" font-family="sans-serif" font-size="11">0.6</text>
+<line x1="70" y1="128.0" x2="950" y2="128.0" stroke="#ddd"/>
+<text x="62" y="132.0" text-anchor="end" font-family="sans-serif" font-size="11">0.8</text>
+<line x1="70" y1="60.0" x2="950" y2="60.0" stroke="#ddd"/>
+<text x="62" y="64.0" text-anchor="end" font-family="sans-serif" font-size="11">1.0</text>
+<rect x="114.0" y="81.1" width="37.4" height="318.9" fill="#1b6ac9"/>
+<text x="132.5" y="77.1" text-anchor="middle" font-family="sans-serif" font-size="11">0.938</text>
+<line x1="112.0" y1="72.0" x2="153.4" y2="72.0" stroke="black" stroke-width="2"/>
+<rect x="158.0" y="71.4" width="37.4" height="328.6" fill="#c2185b"/>
+<text x="176.5" y="67.4" text-anchor="middle" font-family="sans-serif" font-size="11">0.966</text>
+<line x1="156.0" y1="76.6" x2="197.4" y2="76.6" stroke="black" stroke-width="2"/>
+<text x="158.0" y="422" text-anchor="middle" font-family="sans-serif" font-size="12">montford</text>
+<text x="158.0" y="440" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444">19 test positives</text>
+<rect x="290.0" y="65.4" width="37.4" height="334.6" fill="#1b6ac9"/>
+<text x="308.5" y="61.4" text-anchor="middle" font-family="sans-serif" font-size="11">0.984</text>
+<line x1="288.0" y1="64.8" x2="329.4" y2="64.8" stroke="black" stroke-width="2"/>
+<rect x="334.0" y="64.1" width="37.4" height="335.9" fill="#c2185b"/>
+<text x="352.5" y="60.1" text-anchor="middle" font-family="sans-serif" font-size="11">0.988</text>
+<line x1="332.0" y1="65.4" x2="373.4" y2="65.4" stroke="black" stroke-width="2"/>
+<text x="334.0" y="422" text-anchor="middle" font-family="sans-serif" font-size="12">buildwas</text>
+<text x="334.0" y="440" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444">47 test positives</text>
+<rect x="466.0" y="80.9" width="37.4" height="319.1" fill="#1b6ac9"/>
+<text x="484.5" y="76.9" text-anchor="middle" font-family="sans-serif" font-size="11">0.938</text>
+<line x1="464.0" y1="80.0" x2="505.4" y2="80.0" stroke="black" stroke-width="2"/>
+<rect x="510.0" y="72.6" width="37.4" height="327.4" fill="#c2185b"/>
+<text x="528.5" y="68.6" text-anchor="middle" font-family="sans-serif" font-size="11">0.963</text>
+<line x1="508.0" y1="68.6" x2="549.4" y2="68.6" stroke="black" stroke-width="2"/>
+<text x="510.0" y="422" text-anchor="middle" font-family="sans-serif" font-size="12">bewdley</text>
+<text x="510.0" y="440" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444">21 test positives</text>
+<rect x="642.0" y="73.4" width="37.4" height="326.6" fill="#1b6ac9"/>
+<text x="660.5" y="69.4" text-anchor="middle" font-family="sans-serif" font-size="11">0.961</text>
+<line x1="640.0" y1="68.4" x2="681.4" y2="68.4" stroke="black" stroke-width="2"/>
+<rect x="686.0" y="64.6" width="37.4" height="335.4" fill="#c2185b"/>
+<text x="704.5" y="60.6" text-anchor="middle" font-family="sans-serif" font-size="11">0.986</text>
+<line x1="684.0" y1="63.1" x2="725.4" y2="63.1" stroke="black" stroke-width="2"/>
+<text x="686.0" y="422" text-anchor="middle" font-family="sans-serif" font-size="12">saxons_lode</text>
+<text x="686.0" y="440" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444">36 test positives</text>
+<rect x="818.0" y="70.0" width="37.4" height="330.0" fill="#1b6ac9"/>
+<text x="836.5" y="66.0" text-anchor="middle" font-family="sans-serif" font-size="11">0.971</text>
+<line x1="816.0" y1="66.3" x2="857.4" y2="66.3" stroke="black" stroke-width="2"/>
+<rect x="862.0" y="67.6" width="37.4" height="332.4" fill="#c2185b"/>
+<text x="880.5" y="63.6" text-anchor="middle" font-family="sans-serif" font-size="11">0.978</text>
+<line x1="860.0" y1="61.8" x2="901.4" y2="61.8" stroke="black" stroke-width="2"/>
+<text x="862.0" y="422" text-anchor="middle" font-family="sans-serif" font-size="12">haw_bridge</text>
+<text x="862.0" y="440" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444">106 test positives</text>
+<rect x="70" y="466" width="14" height="14" fill="#1b6ac9"/>
+<text x="90" y="478" font-family="sans-serif" font-size="12">ML logistic</text>
+<rect x="330" y="466" width="14" height="14" fill="#c2185b"/>
+<text x="350" y="478" font-family="sans-serif" font-size="12">ML gradient boosting</text>
+</svg>

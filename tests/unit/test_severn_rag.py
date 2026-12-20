@@ -4,13 +4,17 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime, timezone
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
 from rag import (  # noqa: E402
+    Evidence,
     ExtractiveAnswerComposer,
+    SourceKind,
+    insufficient_evidence_reason,
     RetrievalConfig,
     evaluate_configurations,
     validate_benchmark,
@@ -55,6 +59,25 @@ class CorpusTests(unittest.TestCase):
         self.assertGreaterEqual(doc["coverage_end"], "2026-06-30")
         self.assertIn("Open Government Licence", doc["rights"])
 
+    def test_historic_flood_warnings_aggregates_present(self) -> None:
+        doc = next(d for d in self.manifest["documents"]
+                   if d["id"] == "ea-historic-flood-warnings")
+        # Downloaded July 2026 edition aggregates; ZIP not redistributed.
+        self.assertEqual(7, doc["snippet_count"])
+        self.assertRegex(doc["download_sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(
+            "corpus/historic_flood_warnings_aggregates.json",
+            doc["aggregate_file"])
+        records = load_structured_records()
+        aggregates = [r for r in records
+                      if r.evidence_id.startswith("historicwarnings:")]
+        self.assertEqual(3, len(aggregates))
+        flood_areas = [r for r in records
+                       if r.evidence_id.startswith("floodarea:")]
+        self.assertEqual(64, len(flood_areas))
+        self.assertTrue(all("historic_messages" in r.fields
+                            for r in flood_areas))
+
     def test_recorded_flood_outlines_metadata_present(self) -> None:
         ids = {d["id"] for d in self.manifest["documents"]}
         self.assertIn("ea-recorded-flood-outlines", ids)
@@ -91,7 +114,7 @@ class BenchmarkTests(unittest.TestCase):
 
     def test_benchmark_valid_and_gold_ids_resolve(self) -> None:
         validate_benchmark(self.items)
-        self.assertGreaterEqual(len(self.items), 25)
+        self.assertEqual(len(self.items), 40)
         known = all_evidence_ids()
         for item in self.items:
             for gold in item.gold_evidence_ids:
@@ -102,8 +125,10 @@ class BenchmarkTests(unittest.TestCase):
         for expected in ("factual", "station", "temporal", "multi_hop",
                          "insufficient_evidence", "geographic_relationship"):
             self.assertIn(expected, types)
-        self.assertGreaterEqual(
-            sum(1 for i in self.items if i.multi_hop), 3)
+        self.assertEqual(sum(1 for i in self.items if i.multi_hop), 9)
+        self.assertEqual(
+            sum(1 for i in self.items
+                if i.question_type.value == "insufficient_evidence"), 8)
 
     def test_four_configurations_evaluate(self) -> None:
         self.assertEqual(set(RetrievalConfig), set(self.configurations))
@@ -117,6 +142,11 @@ class BenchmarkTests(unittest.TestCase):
                            result.citation_correctness, result.answer_accuracy):
                 self.assertGreaterEqual(metric, 0.0)
                 self.assertLessEqual(metric, 1.0)
+        for result in results.values():
+            # Grounding gate refuses 7/8 insufficient-evidence items in
+            # every configuration (severn-40 is the known lexical miss).
+            self.assertGreaterEqual(
+                result.by_question_type["insufficient_evidence"], 0.875)
         hybrid = results[RetrievalConfig.D_FULL_HYBRID]
         vector = results[RetrievalConfig.A_VECTOR]
         self.assertGreater(hybrid.retrieval_recall, vector.retrieval_recall)
@@ -132,6 +162,92 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual([], validate_citations(answer.text, evidence))
         self.assertIn("graph:edge:UPSTREAM_OF:2001:2642",
                       answer.cited_evidence_ids)
+
+
+
+def _evidence(text, score=0.9, timestamp=None):
+    return Evidence(
+        evidence_id="doc:test:1", source_kind=SourceKind.VECTOR, text=text,
+        title="Test", score=score, timestamp=timestamp)
+
+
+class GroundingGateTests(unittest.TestCase):
+    """Generic refusal behaviour, independent of benchmark wording."""
+
+    composer = ExtractiveAnswerComposer(min_score=0.25, max_evidence=5)
+    bewdley = _evidence(
+        "The River Severn at Bewdley reached 5.48 m in February 2020; "
+        "flood warnings and water levels are monitored at the station.")
+
+    def test_grounded_question_is_answered_with_citation(self) -> None:
+        answer = self.composer.compose(
+            "What level did the River Severn at Bewdley reach in "
+            "February 2020?", [self.bewdley])
+        self.assertTrue(answer.sufficient)
+        self.assertEqual(answer.cited_evidence_ids, ("doc:test:1",))
+
+    def test_future_question_refused_without_forecast_evidence(self) -> None:
+        answer = self.composer.compose(
+            "What will the River Severn level at Bewdley be next Tuesday?",
+            [self.bewdley])
+        self.assertFalse(answer.sufficient)
+        self.assertEqual(answer.citations, ())
+        self.assertIn("future", answer.refusal_reason)
+
+    def test_future_question_answered_when_evidence_covers_it(self) -> None:
+        forecast = _evidence(
+            "The forecast River Severn level at Bewdley next Tuesday "
+            "is 2.1 m.")
+        answer = self.composer.compose(
+            "What will the River Severn level at Bewdley be next Tuesday?",
+            [forecast])
+        self.assertTrue(answer.sufficient)
+
+    def test_live_question_refused_without_timestamped_evidence(self) -> None:
+        answer = self.composer.compose(
+            "What is the current live water level at Bewdley today?",
+            [self.bewdley])
+        self.assertFalse(answer.sufficient)
+        self.assertIn("timestamped", answer.refusal_reason)
+
+    def test_live_question_answered_with_timestamped_evidence(self) -> None:
+        live = _evidence(
+            "The current live water level at Bewdley today is 1.2 m.",
+            timestamp=datetime(2026, 12, 20, tzinfo=timezone.utc))
+        answer = self.composer.compose(
+            "What is the current live water level at Bewdley today?",
+            [live])
+        self.assertTrue(answer.sufficient)
+
+    def test_out_of_scope_entity_refused(self) -> None:
+        answer = self.composer.compose(
+            "What is the typical range of the River Thames station at "
+            "Kingston?", [self.bewdley])
+        self.assertFalse(answer.sufficient)
+        self.assertIn("not grounded", answer.refusal_reason)
+
+    def test_ungrounded_identifier_refused(self) -> None:
+        answer = self.composer.compose(
+            "What was the River Severn level at Bewdley in 2019?",
+            [self.bewdley])
+        self.assertFalse(answer.sufficient)
+        self.assertIn("2019", answer.refusal_reason)
+
+    def test_low_content_coverage_refused(self) -> None:
+        answer = self.composer.compose(
+            "What is the email address and phone number for the Bewdley "
+            "station operator?", [self.bewdley])
+        self.assertFalse(answer.sufficient)
+
+    def test_grounding_can_be_disabled_for_comparison(self) -> None:
+        composer = ExtractiveAnswerComposer(
+            min_score=0.25, require_grounding=False)
+        answer = composer.compose(
+            "What will the River Severn level at Bewdley be next Tuesday?",
+            [self.bewdley])
+        self.assertTrue(answer.sufficient)
+        self.assertIsNotNone(insufficient_evidence_reason(
+            "What will the level be next Tuesday?", [self.bewdley]))
 
 
 class OwnedFilesCleanTests(unittest.TestCase):

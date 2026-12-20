@@ -1,8 +1,11 @@
 # Knowledge Graph (River Severn, Neo4j-ready)
 
 Graph seed built only from source-supported facts: EA flood-monitoring
-API station/flood-area records (OGL v3.0, snapshot 2026-12-20) and the
-verified corpus manifest in `../corpus/`. Static Cypher artifacts +
+API station/flood-area records (OGL v3.0, snapshot 2026-12-20), the
+verified corpus manifest in `../corpus/`, and derived Historic Flood
+Warnings aggregates (July 2026 edition, OGL v3.0;
+`../corpus/historic_flood_warnings_aggregates.json` — aggregates only,
+no raw warning rows). Static Cypher artifacts +
 in-memory implementation: Neo4j is unavailable in this VM, so Cypher
 has not been executed against a live database; the Python layer
 enforces the same schema/guards and loads the seed through them.
@@ -27,21 +30,38 @@ knowledge_graph/
 
 ## Seed contents (2026-12-20 snapshot)
 
-64 nodes: 1 River, 9 RiverStations (Montford, Welsh Bridge, Buildwas,
+112 nodes: 1 River, 9 RiverStations (Montford, Welsh Bridge, Buildwas,
 Bridgnorth, Bewdley, Worcester (Barbourne), Saxons Lode, Mythe Bridge,
-Haw Bridge — EA API verified, with coordinates, catchment, typical
-range, datum, max-on-record), 17 FloodAreas, 8 Locations (catchments/
-counties/basin), 5 FloodEvents, 21 FloodReports, 3 WarningLevels.
-120 edges, every one with provenance (`source_id`, source timestamp,
-`evidence_ref`, ingestion mode).
+Haw Bridge - EA API verified, with coordinates, catchment, typical
+range, datum, max-on-record), 64 FloodAreas (all EA areas with
+`riverOrSea` exactly "River Severn", with coordinates, published county
+string, and Historic Flood Warnings message counts by normalized
+severity - 1,368 messages across 59 codes, 5 codes with none),
+9 Locations (catchments/counties incl. Telford and Wrekin/basin),
+5 FloodEvents (with historic subset message counts in the event
+window where coverage exists), 21 FloodReports, 3 WarningLevels (with
+historic Severn-subset and global message counts). 227 edges, every
+one with provenance (`source_id`, source timestamp, `evidence_ref`,
+ingestion mode): `LOCATED_IN` 82 (multi-county flood areas link to
+each listed county), `AREA_ON_RIVER` 64, `ASSOCIATED_FLOOD_AREA` 17,
+`DOCUMENTS_EVENT` 15, `MENTIONS_LOCATION` 4, plus station/river,
+upstream/nearby, experienced-flood, mentions-station and defined-in
+edges. Historic counts are warning *messages*, not distinct events;
+current-code counts understate earlier decades because target-area
+codes were retired (July 2007 severe warnings sit under retired
+codes, so no Historic Flood Warnings `DOCUMENTS_EVENT` edge is
+asserted for that event).
 
 Derived edges are labelled `derived=true` with a method:
 `UPSTREAM_OF` (curated downstream sequence checked against EA
 coordinates), `NEARBY_STATION` (straight-line haversine from EA
 coordinates — not river distance), `ASSOCIATED_FLOOD_AREA`
 (name/town matching; the EA API snapshot publishes no direct
-station-to-area link), and station `EXPERIENCED_FLOOD` (max-on-record
-timestamp inside the event window).
+station-to-area link), station `EXPERIENCED_FLOOD` (max-on-record
+timestamp inside the event window), and Historic Flood Warnings
+`DOCUMENTS_EVENT` / `MENTIONS_LOCATION` (aggregate message counts in
+the event window / EA operational AREA values for the Severn subset,
+method stated on the edge).
 
 ## Schema
 

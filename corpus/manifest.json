@@ -2,7 +2,7 @@
   "corpus": "River Severn, England — official flood corpus manifest",
   "snapshot_date": "2026-12-20",
   "attribution": "This uses Environment Agency flood and river level data from the real-time data API (Beta), licensed under the Open Government Licence v3.0.",
-  "rights_policy": "Metadata, URLs, sample hashes and short snippets only. No full text is redistributed by default, even where a licence would permit it; see each document's rights field.",
+  "rights_policy": "Metadata, URLs, sample hashes, short snippets and derived aggregates only. No full text or raw dataset rows are redistributed by default, even where a licence would permit it; see each document's rights field.",
   "documents": [
     {
       "id": "ea-historic-flood-warnings",
@@ -15,17 +15,26 @@
       "updated": "2026-11-06",
       "coverage_start": "2006-01-26",
       "coverage_end": "2026-09-30",
-      "coverage_note": "Landing page at retrieval listed warnings issued since the flood warning system went live on 26 January 2006 to the end of September 2026 (an earlier quarterly snapshot ran to June 2026). Updated quarterly; Approval for Access product AfA435.",
-      "rights": "Open Government Licence (dataset metadata use constraint); attribution: Environment Agency copyright and/or database right 2026. Metadata/snippets only in this corpus; the ZIP itself is not redistributed here.",
+      "coverage_note": "Landing page at retrieval listed warnings issued since the flood warning system went live on 26 January 2006 to the end of September 2026 (an earlier quarterly snapshot ran to June 2026). Updated quarterly; Approval for Access product AfA435. The ZIP served by download_url on 2026-12-20 was the July 2026 edition (documentation: to end June 2026); aggregates in this corpus are for that downloaded edition only.",
+      "rights": "Open Government Licence (dataset metadata use constraint); attribution: Environment Agency copyright and/or database right 2026. Metadata/snippets and derived aggregates only in this corpus; the ZIP itself is not redistributed here.",
+      "downloaded_edition": "July 2026 (202607 Historic Flood Warnings - EA Only.ods; documentation to end June 2026)",
+      "download_retrieved": "2026-12-20",
+      "download_bytes": 3628573,
+      "download_sha256": "4ffd560a948b3fb2d1026d928208f2a79ba991c0f82852112f83b1bca93a0dda",
+      "aggregate_file": "corpus/historic_flood_warnings_aggregates.json",
       "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "sample_sha256": "ce1cf475f90dbdfd639d9a1e9e28e38b27e7c7a5e67ec80fb005e8113b4f5d22",
-      "snippet_count": 3,
+      "snippet_count": 7,
       "retrieved": "2026-12-20",
       "full_text_redistributed": false,
       "snippet_sha256": [
         "21124b0ffc13ebd2e0af7253825c3be46308e2f3b2628fbf93508ed01fd6d422",
         "7a6e499792fd7f39c525164f0c262bce0a54d379f192bf9458154afd1f7d0131",
-        "a9b94cacd21e86b1d7ef027324211e707b90635838f1c120e70047cc1bc0cd8d"
+        "a9b94cacd21e86b1d7ef027324211e707b90635838f1c120e70047cc1bc0cd8d",
+        "c346057fc0e9dfdf85e05527f78b2cf3215191720d1b6173f787e13a09ef30f0",
+        "c3745068bc2f62c72da7aedaa6686769ef1d5e3193452b16265ee447c6f1efb3",
+        "4a586f5cc8aa5299b17a50fbc8310ad257b5d0b0482f15d1277a28c9316f541d",
+        "a4ea22449df20fe54a1529632f579cbf5fec263e8dc8cc03eb31c48bd0971306"
       ]
     },
     {

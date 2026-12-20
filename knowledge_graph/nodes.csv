@@ -6,6 +6,7 @@ location:severn-vale,Location,severn-vale,Severn Vale,
 location:shropshire,Location,shropshire,Shropshire,
 location:worcestershire,Location,worcestershire,Worcestershire,
 location:gloucestershire,Location,gloucestershire,Gloucestershire,
+location:telford-and-wrekin,Location,telford-and-wrekin,Telford and Wrekin,
 location:severn-rbd-england,Location,severn-rbd-england,Severn river basin district (England),
 location:west-midlands,Location,west-midlands,West Midlands,
 station:2005,RiverStation,2005,Montford,station:2005
@@ -34,6 +35,53 @@ floodarea:031FWFSE480,FloodArea,031FWFSE480,"R Severn - Hanley Castle, Rectory R
 floodarea:031FWFSE530,FloodArea,031FWFSE530,River Severn at Chaceley and Haw Bridge,floodarea:031FWFSE530
 floodarea:031FWFSE545,FloodArea,031FWFSE545,River Severn at Deerhurst,floodarea:031FWFSE545
 floodarea:031FWFSE550,FloodArea,031FWFSE550,River Severn at Apperley and The Leigh,floodarea:031FWFSE550
+floodarea:031FWBSE570,FloodArea,031FWBSE570,River Severn at Sandhurst and Maisemore,floodarea:031FWBSE570
+floodarea:031FWBSE590,FloodArea,031FWBSE590,River Severn at Gloucester,floodarea:031FWBSE590
+floodarea:031FWBSE600,FloodArea,031FWBSE600,"River Severn at Alney Island, Gloucester",floodarea:031FWBSE600
+floodarea:031FWBSE610,FloodArea,031FWBSE610,River Severn at Hempsted,floodarea:031FWBSE610
+floodarea:031FWBSE620,FloodArea,031FWBSE620,River Severn at Minsterworth and Stonebench,floodarea:031FWBSE620
+floodarea:031FWFSE180,FloodArea,031FWFSE180,River Severn at Pentre,floodarea:031FWFSE180
+floodarea:031FWFSE220,FloodArea,031FWFSE220,"River Severn at the Showground and The Quarry, Shrewsbury",floodarea:031FWFSE220
+floodarea:031FWFSE230,FloodArea,031FWFSE230,"River Severn at Coleham Head, Shrewsbury",floodarea:031FWFSE230
+floodarea:031FWFSE250,FloodArea,031FWFSE250,River Severn at Ironbridge and Jackfield,floodarea:031FWFSE250
+floodarea:031FWFSE260,FloodArea,031FWFSE260,"River Severn at the Wharfage, Ironbridge",floodarea:031FWFSE260
+floodarea:031FWFSE270,FloodArea,031FWFSE270,River Severn at Sutton Wharf,floodarea:031FWFSE270
+floodarea:031FWFSE280,FloodArea,031FWFSE280,River Severn at Fort Pendlestone and Severn Hall,floodarea:031FWFSE280
+floodarea:031FWFSE310,FloodArea,031FWFSE310,River Severn at Quatford,floodarea:031FWFSE310
+floodarea:031FWFSE320,FloodArea,031FWFSE320,River Severn at Hampton Loade and Highley,floodarea:031FWFSE320
+floodarea:031FWFSE330,FloodArea,031FWFSE330,River Severn at Upper Arley,floodarea:031FWFSE330
+floodarea:031FWFSE380,FloodArea,031FWFSE380,River Severn at Severn Bank Park,floodarea:031FWFSE380
+floodarea:031FWFSE390,FloodArea,031FWFSE390,"River Severn Sandy Lane and Severnside, Stourport",floodarea:031FWFSE390
+floodarea:031FWFSE400,FloodArea,031FWFSE400,"River Severn at Larford, Riverlands and Holt Fleet",floodarea:031FWFSE400
+floodarea:031FWFSE410,FloodArea,031FWFSE410,River Severn at Hawford Wood and Bevere,floodarea:031FWFSE410
+floodarea:031FWFSE435,FloodArea,031FWFSE435,"River Severn at Pitchcroft, North Worcester",floodarea:031FWFSE435
+floodarea:031FWFSE465,FloodArea,031FWFSE465,"River Severn at Court Meadow, Kempsey and Callow End",floodarea:031FWFSE465
+floodarea:031FWFSE470,FloodArea,031FWFSE470,River Severn at Clifton and Severn Stoke,floodarea:031FWFSE470
+floodarea:031FWFSE475,FloodArea,031FWFSE475,"River Severn at Hanley Road, Upton upon Severn",floodarea:031FWFSE475
+floodarea:031FWFSE485,FloodArea,031FWFSE485,"River Severn at Waterside, Upton upon Severn",floodarea:031FWFSE485
+floodarea:031FWFSE490,FloodArea,031FWFSE490,"River Severn at East Waterside, Upton upon Severn",floodarea:031FWFSE490
+floodarea:031FWFSE495,FloodArea,031FWFSE495,"River Severn at Dunns Lane, Upton upon Severn",floodarea:031FWFSE495
+floodarea:031FWFSE500,FloodArea,031FWFSE500,River Severn at Uckinghall,floodarea:031FWFSE500
+floodarea:031FWFSE505,FloodArea,031FWFSE505,"River Severn at New Street and Backfields Lane, Upton upon Severn",floodarea:031FWFSE505
+floodarea:031FWFSE510,FloodArea,031FWFSE510,River Severn at Bushley,floodarea:031FWFSE510
+floodarea:031FWFSE515,FloodArea,031FWFSE515,River Severn at Ryall,floodarea:031FWFSE515
+floodarea:031FWFSE520,FloodArea,031FWFSE520,River Severn at Tewkesbury,floodarea:031FWFSE520
+floodarea:031FWFSE525,FloodArea,031FWFSE525,"River Severn at Severn Ham, Tewkesbury",floodarea:031FWFSE525
+floodarea:031FWFSE535,FloodArea,031FWFSE535,River Severn at Upton upon Severn,floodarea:031FWFSE535
+floodarea:031FWFSE540,FloodArea,031FWFSE540,"River Severn at Abbots Court, Deerhurst",floodarea:031FWFSE540
+floodarea:031FWFSE560,FloodArea,031FWFSE560,River Severn at Ashleworth,floodarea:031FWFSE560
+floodarea:031FWFSE580,FloodArea,031FWFSE580,River Severn at Twigworth and Longford,floodarea:031FWFSE580
+floodarea:031FWTSE630,FloodArea,031FWTSE630,Tidal Severn from Elmore to Rodley,floodarea:031FWTSE630
+floodarea:031FWTSE640,FloodArea,031FWTSE640,Epney on the Severn Estuary,floodarea:031FWTSE640
+floodarea:031FWTSE650,FloodArea,031FWTSE650,"Severn Estuary at Frampton, Upper Framilode & Saul",floodarea:031FWTSE650
+floodarea:031FWTSE660,FloodArea,031FWTSE660,Framilode and Priding on the Severn Estuary,floodarea:031FWTSE660
+floodarea:031FWTSE670,FloodArea,031FWTSE670,Arlingham on the Severn Estuary,floodarea:031FWTSE670
+floodarea:031FWTSE680,FloodArea,031FWTSE680,"Westbury, Broadoak and Newnham on the Severn Estuary",floodarea:031FWTSE680
+floodarea:031FWTSE690,FloodArea,031FWTSE690,Slimbridge on the Severn Estuary,floodarea:031FWTSE690
+floodarea:031FWTSE700,FloodArea,031FWTSE700,Purton on the Severn Estuary,floodarea:031FWTSE700
+floodarea:031FWTSE710,FloodArea,031FWTSE710,Sharpness and Lydney Harbour on the Severn Estuary,floodarea:031FWTSE710
+floodarea:031WAF103,FloodArea,031WAF103,River Severn in Shropshire,floodarea:031WAF103
+floodarea:031WAF108,FloodArea,031WAF108,River Severn in Worcestershire,floodarea:031WAF108
 report:ea-historic-flood-warnings,FloodReport,ea-historic-flood-warnings,Historic Flood Warnings,doc:ea-historic-flood-warnings:1
 report:ea-recorded-flood-outlines,FloodReport,ea-recorded-flood-outlines,Recorded Flood Outlines,doc:ea-recorded-flood-outlines:1
 report:ea-recorded-flood-outlines-guidance,FloodReport,ea-recorded-flood-outlines-guidance,Recorded Flood Outlines dataset documentation (August 2025),doc:ea-recorded-flood-outlines-guidance:1

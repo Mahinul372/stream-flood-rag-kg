@@ -72,4 +72,20 @@ Without Streamlit installed, `python -m dashboard.app --help` prints
 usage and exits 0; a plain run exits 2 with instructions and shows no
 data.
 
-Tests: `tests/unit/test_dashboard_state.py`.
+Headless smoke (AppTest rendering of the empty state, the committed
+EA sample snapshot replayed as `historical_replay`, and labelled
+synthetic branch coverage; `--server` also boots `streamlit run` and
+polls `/_stcore/health`):
+
+```bash
+.venv/bin/python scripts/smoke_dashboard.py --server
+```
+
+Verified 2026-12-20 in the authoring VM: 16/16 checks pass
+(Streamlit 1.68.0, pandas 2.3.3, Python 3.12.3). This is dashboard
+rendering evidence only — Kafka/PostgreSQL/Neo4j/Docker integration
+remains unverified; see `../docs/DOCKER_INTEGRATION_RUNBOOK.md`.
+
+Tests: `tests/unit/test_dashboard_state.py` (pure helpers) and
+`tests/unit/test_dashboard_apptest.py` (AppTest smoke; skipped when
+Streamlit is not installed).

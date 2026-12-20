@@ -6,6 +6,7 @@ from .answer import (
     AnswerGenerator,
     Citation,
     ExtractiveAnswerComposer,
+    insufficient_evidence_reason,
     validate_citations,
 )
 from .benchmark import (
@@ -87,6 +88,7 @@ __all__ = [
     "cosine_similarity",
     "evaluate_configurations",
     "evaluate_retriever",
+    "insufficient_evidence_reason",
     "lexical_overlap_score",
     "load_benchmark",
     "load_graph_components",

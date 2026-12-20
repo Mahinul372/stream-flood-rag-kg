@@ -423,6 +423,166 @@
       "key_phrases": [],
       "multi_hop": false,
       "station_id": null
+    },
+    {
+      "item_id": "severn-29",
+      "question": "Trace the downstream station order from Buildwas to Bewdley through the intermediate station.",
+      "question_type": "multi_hop",
+      "reference_answer": "Buildwas -> Bridgnorth -> Bewdley.",
+      "gold_evidence_ids": [
+        "graph:edge:UPSTREAM_OF:2134:2180",
+        "graph:edge:UPSTREAM_OF:2180:2001"
+      ],
+      "key_phrases": [
+        "buildwas",
+        "bridgnorth",
+        "bewdley"
+      ],
+      "multi_hop": true,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-30",
+      "question": "Trace the downstream station order from Saxons Lode to Haw Bridge through the intermediate station.",
+      "question_type": "multi_hop",
+      "reference_answer": "Saxons Lode -> Mythe Bridge -> Haw Bridge.",
+      "gold_evidence_ids": [
+        "graph:edge:UPSTREAM_OF:2032:2087",
+        "graph:edge:UPSTREAM_OF:2087:2057"
+      ],
+      "key_phrases": [
+        "saxons lode",
+        "mythe bridge",
+        "haw bridge"
+      ],
+      "multi_hop": true,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-31",
+      "question": "Which flood warning areas are associated with the Worcester (Barbourne) station by name matching?",
+      "question_type": "multiple_evidence",
+      "reference_answer": "North Worcester, Hylton Road Worcester, and South Worcester areas.",
+      "gold_evidence_ids": [
+        "graph:edge:ASSOCIATED_FLOOD_AREA:2642:031FWFSE430",
+        "graph:edge:ASSOCIATED_FLOOD_AREA:2642:031FWFSE440",
+        "graph:edge:ASSOCIATED_FLOOD_AREA:2642:031FWFSE450"
+      ],
+      "key_phrases": [
+        "north worcester",
+        "hylton road",
+        "south worcester"
+      ],
+      "multi_hop": true,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-32",
+      "question": "Which catchment are the Saxons Lode, Mythe Bridge and Haw Bridge stations located in, and which of them is furthest downstream?",
+      "question_type": "multi_hop",
+      "reference_answer": "All in Severn Vale; Haw Bridge is furthest downstream.",
+      "gold_evidence_ids": [
+        "graph:edge:LOCATED_IN:2032:severn-vale",
+        "graph:edge:LOCATED_IN:2087:severn-vale",
+        "graph:edge:LOCATED_IN:2057:severn-vale",
+        "graph:edge:UPSTREAM_OF:2087:2057"
+      ],
+      "key_phrases": [
+        "severn vale",
+        "haw bridge"
+      ],
+      "multi_hop": true,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-33",
+      "question": "How many Flood Risk Areas does the Severn FRMP identify, and what are the main sources of flooding it names?",
+      "question_type": "factual",
+      "reference_answer": "10 Flood Risk Areas; fluvial, surface water and sewer flooding.",
+      "gold_evidence_ids": [
+        "doc:ea-severn-frmp-2021-2027:3"
+      ],
+      "key_phrases": [
+        "10 flood risk areas",
+        "sewer flooding"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-34",
+      "question": "What does the EA flood-monitoring API reference say about the service status and safety-critical use?",
+      "question_type": "factual",
+      "reference_answer": "Beta service, no service-level guarantee; not for safety-critical use.",
+      "gold_evidence_ids": [
+        "doc:ea-flood-monitoring-api-reference:2"
+      ],
+      "key_phrases": [
+        "beta service",
+        "safety critical"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-35",
+      "question": "Is there a flood warning in force for Bewdley right now?",
+      "question_type": "insufficient_evidence",
+      "reference_answer": "Insufficient evidence: live warnings in force are not archived in this corpus.",
+      "gold_evidence_ids": [],
+      "key_phrases": [],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-36",
+      "question": "What will the peak River Severn level at Worcester be next month?",
+      "question_type": "insufficient_evidence",
+      "reference_answer": "Insufficient evidence: no forecast for next month is in the corpus.",
+      "gold_evidence_ids": [],
+      "key_phrases": [],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-37",
+      "question": "What is the typical range of the River Wye station at Hereford?",
+      "question_type": "insufficient_evidence",
+      "reference_answer": "Insufficient evidence: this corpus covers the River Severn only; no Wye station at Hereford is included.",
+      "gold_evidence_ids": [],
+      "key_phrases": [],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-38",
+      "question": "What was the River Severn level at Bewdley on 3 March 2019?",
+      "question_type": "insufficient_evidence",
+      "reference_answer": "Insufficient evidence: no 2019 Bewdley level observation is in the corpus.",
+      "gold_evidence_ids": [],
+      "key_phrases": [],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-39",
+      "question": "What is the email address and phone number for the Bewdley station operator?",
+      "question_type": "insufficient_evidence",
+      "reference_answer": "Insufficient evidence: no operator contact details are in the corpus.",
+      "gold_evidence_ids": [],
+      "key_phrases": [],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-40",
+      "question": "How many people were evacuated from Worcester during Storm Dennis?",
+      "question_type": "insufficient_evidence",
+      "reference_answer": "Insufficient evidence: the corpus documents Storm Dennis flooding but no Worcester evacuation count.",
+      "gold_evidence_ids": [],
+      "key_phrases": [],
+      "multi_hop": false,
+      "station_id": null
     }
   ]
 }

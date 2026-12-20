@@ -1,0 +1,1376 @@
+{
+  "dataset": "Historic Flood Warnings",
+  "publisher": "Environment Agency",
+  "landing_page_url": "https://www.data.gov.uk/dataset/d4fb2591-f4dd-4e7f-9aaf-49af94437b36/historic-flood-warnings2",
+  "download_url": "https://environment.data.gov.uk/api/file/download?fileDataSetId=766cb094-b392-4bd6-a02e-f60e143f3213&fileName=Historic_Flood_Warnings.zip",
+  "retrieved": "2026-12-20",
+  "download": {
+    "file_name": "Historic_Flood_Warnings.zip",
+    "bytes": 3628573,
+    "sha256": "4ffd560a948b3fb2d1026d928208f2a79ba991c0f82852112f83b1bca93a0dda",
+    "stored": "downloaded to /tmp only for aggregate computation; ZIP, ODS and raw rows are not redistributed here",
+    "contents": [
+      {
+        "file_name": "202607 Historic Flood Warnings Documentation.odt",
+        "bytes": 275716
+      },
+      {
+        "file_name": "202607 Historic Flood Warnings – EA Only.ods",
+        "bytes": 3463034
+      }
+    ],
+    "edition": "July 2026 edition; documentation states coverage from 26 January 2006 to the end of June 2026",
+    "edition_note": "The corpus landing-page snapshot described a September 2026 update, but the ZIP served by the manifest download_url on 2026-12-20 was the July 2026 edition; all aggregates here are for that downloaded edition only."
+  },
+  "licence": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "attribution": "Environment Agency copyright and/or database right 2026. Contains Environment Agency Historic Flood Warnings data licensed under the Open Government Licence v3.0; aggregates derived 2026-12-20.",
+    "basis": "Dataset metadata use constraint in the corpus manifest states Open Government Licence; only derived aggregates/metadata are added here."
+  },
+  "schema": {
+    "sheet": "tblAllData",
+    "fields": [
+      {
+        "name": "DATE",
+        "type": "datetime (timezone not stated)",
+        "description": "Date and time the warning was issued from the flood warning system"
+      },
+      {
+        "name": "AREA",
+        "type": "string",
+        "description": "EA operational Area that issued the warning message"
+      },
+      {
+        "name": "CODE",
+        "type": "string",
+        "description": "Target Area code for the flood warning or flood alert area"
+      },
+      {
+        "name": "WARNING / ALERT AREA NAME",
+        "type": "string",
+        "description": "Target Area name"
+      },
+      {
+        "name": "TYPE",
+        "type": "string",
+        "description": "Severity of the flood warning message sent"
+      }
+    ],
+    "documentation_unique_keys": "CODE (documentation claim; CODE repeats across message rows, so not a per-row unique key)",
+    "type_values_note": "TYPE includes Update messages, case variants, and pre-2010 Flood Watch naming for flood alerts."
+  },
+  "normalization": "Normalized severity folds TYPE case variants and Update prefixes; update_messages is a subset. Rows are messages, not distinct flood events.",
+  "global": {
+    "messages": 85993,
+    "distinct_codes": 4553,
+    "distinct_area_names": 5301,
+    "distinct_ea_operational_areas": 59,
+    "date_min": "2006-01-31",
+    "date_max": "2026-06-25",
+    "update_messages": 7617,
+    "raw_type_counts": {
+      "Flood Alert": 43325,
+      "Flood Warning": 19597,
+      "Flood Watch": 11032,
+      "Flood alert": 3011,
+      "Flood warning": 923,
+      "Severe Flood Warning": 485,
+      "Severe flood warning": 3,
+      "Update Flood Alert": 5535,
+      "Update Flood Warning": 2071,
+      "Update Severe Flood Warning": 11
+    },
+    "normalized_severity_incl_updates": {
+      "flood_alert_incl_flood_watch": 62903,
+      "flood_warning": 22591,
+      "severe_flood_warning": 499
+    },
+    "by_year": {
+      "2006": 2244,
+      "2007": 4006,
+      "2008": 3896,
+      "2009": 2273,
+      "2010": 1892,
+      "2011": 1267,
+      "2012": 5859,
+      "2013": 3758,
+      "2014": 5353,
+      "2015": 3702,
+      "2016": 3974,
+      "2017": 2554,
+      "2018": 3270,
+      "2019": 5616,
+      "2020": 6761,
+      "2021": 4266,
+      "2022": 3195,
+      "2023": 6361,
+      "2024": 9297,
+      "2025": 4250,
+      "2026": 2199
+    }
+  },
+  "severn_subset": {
+    "definition": "CODE in the 64 current EA flood areas with riverOrSea exactly River Severn (data/sample/ea_severn_flood_areas.json, EA API snapshot 2026-12-20, OGL v3.0); includes tidal/estuary-labelled areas listed under that riverOrSea, excludes retired codes and Welsh/estuary areas under other values.",
+    "messages": 1368,
+    "distinct_codes": 59,
+    "date_min": "2006-03-27",
+    "date_max": "2026-03-13",
+    "update_messages": 166,
+    "codes_absent": [
+      "031FWFSE300",
+      "031FWFSE440",
+      "031FWFSE515",
+      "031FWFSE535",
+      "031FWFSE545"
+    ],
+    "raw_type_counts": {
+      "Flood Alert": 170,
+      "Flood Warning": 857,
+      "Flood Watch": 90,
+      "Flood alert": 16,
+      "Flood warning": 46,
+      "Severe Flood Warning": 23,
+      "Update Flood Alert": 37,
+      "Update Flood Warning": 126,
+      "Update Severe Flood Warning": 3
+    },
+    "normalized_severity_incl_updates": {
+      "flood_alert_incl_flood_watch": 313,
+      "flood_warning": 1029,
+      "severe_flood_warning": 26
+    },
+    "ea_operational_areas": {
+      "MID - West": 440,
+      "West Midlands": 30,
+      "West Midlands - West": 898
+    },
+    "by_year": {
+      "2006": 15,
+      "2007": 42,
+      "2008": 20,
+      "2009": 7,
+      "2010": 6,
+      "2011": 21,
+      "2012": 74,
+      "2013": 58,
+      "2014": 118,
+      "2015": 26,
+      "2016": 50,
+      "2017": 11,
+      "2018": 28,
+      "2019": 110,
+      "2020": 187,
+      "2021": 79,
+      "2022": 83,
+      "2023": 156,
+      "2024": 188,
+      "2025": 59,
+      "2026": 30
+    },
+    "area_codes": [
+      "031FWBSE570",
+      "031FWBSE590",
+      "031FWBSE600",
+      "031FWBSE610",
+      "031FWBSE620",
+      "031FWFSE180",
+      "031FWFSE190",
+      "031FWFSE200",
+      "031FWFSE210",
+      "031FWFSE220",
+      "031FWFSE230",
+      "031FWFSE240",
+      "031FWFSE250",
+      "031FWFSE260",
+      "031FWFSE270",
+      "031FWFSE280",
+      "031FWFSE290",
+      "031FWFSE300",
+      "031FWFSE310",
+      "031FWFSE320",
+      "031FWFSE330",
+      "031FWFSE340",
+      "031FWFSE350",
+      "031FWFSE360",
+      "031FWFSE370",
+      "031FWFSE380",
+      "031FWFSE390",
+      "031FWFSE400",
+      "031FWFSE410",
+      "031FWFSE430",
+      "031FWFSE435",
+      "031FWFSE440",
+      "031FWFSE450",
+      "031FWFSE465",
+      "031FWFSE470",
+      "031FWFSE475",
+      "031FWFSE480",
+      "031FWFSE485",
+      "031FWFSE490",
+      "031FWFSE495",
+      "031FWFSE500",
+      "031FWFSE505",
+      "031FWFSE510",
+      "031FWFSE515",
+      "031FWFSE520",
+      "031FWFSE525",
+      "031FWFSE530",
+      "031FWFSE535",
+      "031FWFSE540",
+      "031FWFSE545",
+      "031FWFSE550",
+      "031FWFSE560",
+      "031FWFSE580",
+      "031FWTSE630",
+      "031FWTSE640",
+      "031FWTSE650",
+      "031FWTSE660",
+      "031FWTSE670",
+      "031FWTSE680",
+      "031FWTSE690",
+      "031FWTSE700",
+      "031FWTSE710",
+      "031WAF103",
+      "031WAF108"
+    ],
+    "per_area": [
+      {
+        "code": "031FWBSE570",
+        "label": "River Severn at Sandhurst and Maisemore",
+        "county": "Gloucestershire",
+        "messages": 52,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 1,
+          "flood_warning": 51,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 9,
+        "first_message_date": "2012-11-26",
+        "last_message_date": "2026-02-23"
+      },
+      {
+        "code": "031FWBSE590",
+        "label": "River Severn at Gloucester",
+        "county": "Gloucestershire",
+        "messages": 9,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 9,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 1,
+        "first_message_date": "2012-11-26",
+        "last_message_date": "2024-02-11"
+      },
+      {
+        "code": "031FWBSE600",
+        "label": "River Severn at Alney Island, Gloucester",
+        "county": "Gloucestershire",
+        "messages": 5,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 1,
+          "flood_warning": 4,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 1,
+        "first_message_date": "2014-02-13",
+        "last_message_date": "2024-01-04"
+      },
+      {
+        "code": "031FWBSE610",
+        "label": "River Severn at Hempsted",
+        "county": "Gloucestershire",
+        "messages": 14,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 1,
+          "flood_warning": 13,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 3,
+        "first_message_date": "2012-11-26",
+        "last_message_date": "2024-02-10"
+      },
+      {
+        "code": "031FWBSE620",
+        "label": "River Severn at Minsterworth and Stonebench",
+        "county": "Gloucestershire",
+        "messages": 21,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 3,
+          "flood_warning": 18,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 4,
+        "first_message_date": "2014-01-02",
+        "last_message_date": "2024-10-18"
+      },
+      {
+        "code": "031FWFSE180",
+        "label": "River Severn at Pentre",
+        "county": "Shropshire",
+        "messages": 20,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 20,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2011-02-06",
+        "last_message_date": "2025-11-15"
+      },
+      {
+        "code": "031FWFSE190",
+        "label": "River Severn at Shrawardine, Montford Bridge and Mytton",
+        "county": "Shropshire",
+        "messages": 21,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 21,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2011-02-06",
+        "last_message_date": "2024-12-08"
+      },
+      {
+        "code": "031FWFSE200",
+        "label": "River Severn at Shrewsbury",
+        "county": "Shropshire",
+        "messages": 25,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 3,
+          "flood_warning": 22,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 5,
+        "first_message_date": "2011-02-06",
+        "last_message_date": "2025-11-16"
+      },
+      {
+        "code": "031FWFSE210",
+        "label": "River Severn at Frankwell, Shrewsbury",
+        "county": "Shropshire",
+        "messages": 3,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 3,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2023-01-05",
+        "last_message_date": "2023-10-20"
+      },
+      {
+        "code": "031FWFSE220",
+        "label": "River Severn at the Showground and The Quarry, Shrewsbury",
+        "county": "Shropshire",
+        "messages": 53,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 53,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 10,
+        "first_message_date": "2011-02-06",
+        "last_message_date": "2025-12-10"
+      },
+      {
+        "code": "031FWFSE230",
+        "label": "River Severn at Coleham Head, Shrewsbury",
+        "county": "Shropshire",
+        "messages": 2,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 2,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 1,
+        "first_message_date": "2023-01-13",
+        "last_message_date": "2023-01-13"
+      },
+      {
+        "code": "031FWFSE240",
+        "label": "River Severn at Buildwas",
+        "county": "Shropshire",
+        "messages": 3,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 3,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2020-02-24",
+        "last_message_date": "2022-02-21"
+      },
+      {
+        "code": "031FWFSE250",
+        "label": "River Severn at Ironbridge and Jackfield",
+        "county": "Shropshire, Telford and Wrekin",
+        "messages": 30,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 30,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 5,
+        "first_message_date": "2011-02-07",
+        "last_message_date": "2025-11-16"
+      },
+      {
+        "code": "031FWFSE260",
+        "label": "River Severn at the Wharfage, Ironbridge",
+        "county": "Telford and Wrekin",
+        "messages": 13,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 4,
+          "flood_warning": 9,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 5,
+        "first_message_date": "2020-02-18",
+        "last_message_date": "2024-12-09"
+      },
+      {
+        "code": "031FWFSE270",
+        "label": "River Severn at Sutton Wharf",
+        "county": "Shropshire",
+        "messages": 7,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 7,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2014-02-11",
+        "last_message_date": "2024-01-03"
+      },
+      {
+        "code": "031FWFSE280",
+        "label": "River Severn at Fort Pendlestone and Severn Hall",
+        "county": "Shropshire",
+        "messages": 10,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 10,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2014-02-10",
+        "last_message_date": "2024-12-09"
+      },
+      {
+        "code": "031FWFSE290",
+        "label": "River Severn at Bridgnorth",
+        "county": "Shropshire",
+        "messages": 26,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 26,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2011-02-08",
+        "last_message_date": "2025-11-16"
+      },
+      {
+        "code": "031FWFSE300",
+        "label": "River Severn at Wellmeadow Estate, Bridgnorth",
+        "county": "Shropshire",
+        "messages": 0,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 0,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": null,
+        "last_message_date": null
+      },
+      {
+        "code": "031FWFSE310",
+        "label": "River Severn at Quatford",
+        "county": "Shropshire",
+        "messages": 30,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 30,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 4,
+        "first_message_date": "2011-02-08",
+        "last_message_date": "2025-11-16"
+      },
+      {
+        "code": "031FWFSE320",
+        "label": "River Severn at Hampton Loade and Highley",
+        "county": "Shropshire, Worcestershire",
+        "messages": 29,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 29,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 4,
+        "first_message_date": "2011-02-08",
+        "last_message_date": "2025-11-16"
+      },
+      {
+        "code": "031FWFSE330",
+        "label": "River Severn at Upper Arley",
+        "county": "Worcestershire",
+        "messages": 15,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 15,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2011-02-08",
+        "last_message_date": "2024-12-09"
+      },
+      {
+        "code": "031FWFSE340",
+        "label": "River Severn at Northwood, Bewdley",
+        "county": "Worcestershire",
+        "messages": 15,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 15,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 1,
+        "first_message_date": "2011-02-08",
+        "last_message_date": "2024-12-09"
+      },
+      {
+        "code": "031FWFSE350",
+        "label": "River Severn at Bewdley, Blackstone and Stourport",
+        "county": "Worcestershire",
+        "messages": 14,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 14,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 3,
+        "first_message_date": "2014-02-08",
+        "last_message_date": "2024-12-09"
+      },
+      {
+        "code": "031FWFSE360",
+        "label": "River Severn at Severnside, Bewdley",
+        "county": "Worcestershire",
+        "messages": 2,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 2,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2023-01-13",
+        "last_message_date": "2023-10-20"
+      },
+      {
+        "code": "031FWFSE370",
+        "label": "River Severn at Wribbenhall, Bewdley",
+        "county": "Worcestershire",
+        "messages": 22,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 1,
+          "flood_warning": 21,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 10,
+        "first_message_date": "2020-02-16",
+        "last_message_date": "2024-12-07"
+      },
+      {
+        "code": "031FWFSE380",
+        "label": "River Severn at Severn Bank Park",
+        "county": "Worcestershire",
+        "messages": 5,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 5,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2011-02-08",
+        "last_message_date": "2020-02-26"
+      },
+      {
+        "code": "031FWFSE390",
+        "label": "River Severn Sandy Lane and Severnside, Stourport",
+        "county": "Worcestershire",
+        "messages": 21,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 21,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2011-02-08",
+        "last_message_date": "2025-11-17"
+      },
+      {
+        "code": "031FWFSE400",
+        "label": "River Severn at Larford, Riverlands and Holt Fleet",
+        "county": "Worcestershire",
+        "messages": 20,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 20,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 1,
+        "first_message_date": "2011-02-08",
+        "last_message_date": "2024-12-09"
+      },
+      {
+        "code": "031FWFSE410",
+        "label": "River Severn at Hawford Wood and Bevere",
+        "county": "Worcestershire",
+        "messages": 23,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 23,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2011-02-08",
+        "last_message_date": "2026-02-08"
+      },
+      {
+        "code": "031FWFSE430",
+        "label": "River Severn in North Worcester",
+        "county": "Worcestershire",
+        "messages": 24,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 24,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2012-11-25",
+        "last_message_date": "2026-02-08"
+      },
+      {
+        "code": "031FWFSE435",
+        "label": "River Severn at Pitchcroft, North Worcester",
+        "county": "Worcestershire",
+        "messages": 29,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 29,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 4,
+        "first_message_date": "2013-12-25",
+        "last_message_date": "2026-02-06"
+      },
+      {
+        "code": "031FWFSE440",
+        "label": "River Severn at Hylton Road, Worcester",
+        "county": "Worcestershire",
+        "messages": 0,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 0,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": null,
+        "last_message_date": null
+      },
+      {
+        "code": "031FWFSE450",
+        "label": "River Severn in South Worcester",
+        "county": "Worcestershire",
+        "messages": 31,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 31,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 4,
+        "first_message_date": "2012-11-25",
+        "last_message_date": "2026-02-06"
+      },
+      {
+        "code": "031FWFSE465",
+        "label": "River Severn at Court Meadow, Kempsey and Callow End",
+        "county": "Worcestershire",
+        "messages": 47,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 47,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 6,
+        "first_message_date": "2012-04-30",
+        "last_message_date": "2026-02-13"
+      },
+      {
+        "code": "031FWFSE470",
+        "label": "River Severn at Clifton and Severn Stoke",
+        "county": "Worcestershire",
+        "messages": 29,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 29,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2012-04-30",
+        "last_message_date": "2026-02-07"
+      },
+      {
+        "code": "031FWFSE475",
+        "label": "River Severn at Hanley Road, Upton upon Severn",
+        "county": "Worcestershire",
+        "messages": 33,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 33,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 1,
+        "first_message_date": "2012-11-24",
+        "last_message_date": "2026-02-06"
+      },
+      {
+        "code": "031FWFSE480",
+        "label": "R Severn - Hanley Castle, Rectory Rd & Saxons Lode",
+        "county": "Worcestershire",
+        "messages": 28,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 28,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2012-11-24",
+        "last_message_date": "2026-02-06"
+      },
+      {
+        "code": "031FWFSE485",
+        "label": "River Severn at Waterside, Upton upon Severn",
+        "county": "Worcestershire",
+        "messages": 3,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 1,
+          "flood_warning": 2,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2020-02-17",
+        "last_message_date": "2023-10-21"
+      },
+      {
+        "code": "031FWFSE490",
+        "label": "River Severn at East Waterside, Upton upon Severn",
+        "county": "Worcestershire",
+        "messages": 28,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 28,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2012-11-25",
+        "last_message_date": "2026-02-07"
+      },
+      {
+        "code": "031FWFSE495",
+        "label": "River Severn at Dunns Lane, Upton upon Severn",
+        "county": "Worcestershire",
+        "messages": 13,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 13,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 1,
+        "first_message_date": "2012-11-26",
+        "last_message_date": "2024-11-25"
+      },
+      {
+        "code": "031FWFSE500",
+        "label": "River Severn at Uckinghall",
+        "county": "Worcestershire",
+        "messages": 1,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 1,
+          "flood_warning": 0,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2020-02-17",
+        "last_message_date": "2020-02-17"
+      },
+      {
+        "code": "031FWFSE505",
+        "label": "River Severn at New Street and Backfields Lane, Upton upon Severn",
+        "county": "Worcestershire",
+        "messages": 4,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 1,
+          "flood_warning": 3,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2020-02-17",
+        "last_message_date": "2023-10-21"
+      },
+      {
+        "code": "031FWFSE510",
+        "label": "River Severn at Bushley",
+        "county": "Gloucestershire, Worcestershire",
+        "messages": 15,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 15,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2012-12-23",
+        "last_message_date": "2025-01-07"
+      },
+      {
+        "code": "031FWFSE515",
+        "label": "River Severn at Ryall",
+        "county": "Worcestershire",
+        "messages": 0,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 0,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": null,
+        "last_message_date": null
+      },
+      {
+        "code": "031FWFSE520",
+        "label": "River Severn at Tewkesbury",
+        "county": "Gloucestershire, Worcestershire",
+        "messages": 17,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 17,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 1,
+        "first_message_date": "2012-11-25",
+        "last_message_date": "2025-01-07"
+      },
+      {
+        "code": "031FWFSE525",
+        "label": "River Severn at Severn Ham, Tewkesbury",
+        "county": "Gloucestershire, Worcestershire",
+        "messages": 59,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 59,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 8,
+        "first_message_date": "2012-07-08",
+        "last_message_date": "2026-02-28"
+      },
+      {
+        "code": "031FWFSE530",
+        "label": "River Severn at Chaceley and Haw Bridge",
+        "county": "Gloucestershire",
+        "messages": 30,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 30,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2012-11-25",
+        "last_message_date": "2025-12-19"
+      },
+      {
+        "code": "031FWFSE535",
+        "label": "River Severn at Upton upon Severn",
+        "county": "Worcestershire",
+        "messages": 0,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 0,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": null,
+        "last_message_date": null
+      },
+      {
+        "code": "031FWFSE540",
+        "label": "River Severn at Abbots Court, Deerhurst",
+        "county": "Gloucestershire",
+        "messages": 32,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 32,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2012-04-30",
+        "last_message_date": "2025-12-19"
+      },
+      {
+        "code": "031FWFSE545",
+        "label": "River Severn at Deerhurst",
+        "county": "Gloucestershire",
+        "messages": 0,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 0,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": null,
+        "last_message_date": null
+      },
+      {
+        "code": "031FWFSE550",
+        "label": "River Severn at Apperley and The Leigh",
+        "county": "Gloucestershire",
+        "messages": 48,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 48,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 6,
+        "first_message_date": "2012-04-30",
+        "last_message_date": "2026-03-01"
+      },
+      {
+        "code": "031FWFSE560",
+        "label": "River Severn at Ashleworth",
+        "county": "Gloucestershire",
+        "messages": 9,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 9,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2019-10-27",
+        "last_message_date": "2024-02-10"
+      },
+      {
+        "code": "031FWFSE580",
+        "label": "River Severn at Twigworth and Longford",
+        "county": "Gloucestershire",
+        "messages": 10,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 10,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2012-11-27",
+        "last_message_date": "2024-02-10"
+      },
+      {
+        "code": "031FWTSE630",
+        "label": "Tidal Severn from Elmore to Rodley",
+        "county": "Gloucestershire",
+        "messages": 15,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 3,
+          "flood_warning": 12,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2014-01-02",
+        "last_message_date": "2024-10-18"
+      },
+      {
+        "code": "031FWTSE640",
+        "label": "Epney on the Severn Estuary",
+        "county": "Gloucestershire",
+        "messages": 5,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 1,
+          "flood_warning": 4,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 1,
+        "first_message_date": "2014-01-02",
+        "last_message_date": "2022-02-18"
+      },
+      {
+        "code": "031FWTSE650",
+        "label": "Severn Estuary at Frampton, Upper Framilode & Saul",
+        "county": "Gloucestershire",
+        "messages": 5,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 1,
+          "flood_warning": 4,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 1,
+        "first_message_date": "2014-01-02",
+        "last_message_date": "2022-02-18"
+      },
+      {
+        "code": "031FWTSE660",
+        "label": "Framilode and Priding on the Severn Estuary",
+        "county": "Gloucestershire",
+        "messages": 7,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 1,
+          "flood_warning": 6,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2014-01-02",
+        "last_message_date": "2022-02-18"
+      },
+      {
+        "code": "031FWTSE670",
+        "label": "Arlingham on the Severn Estuary",
+        "county": "Gloucestershire",
+        "messages": 2,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 2,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 1,
+        "first_message_date": "2014-01-02",
+        "last_message_date": "2014-01-02"
+      },
+      {
+        "code": "031FWTSE680",
+        "label": "Westbury, Broadoak and Newnham on the Severn Estuary",
+        "county": "Gloucestershire",
+        "messages": 15,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 3,
+          "flood_warning": 12,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 2,
+        "first_message_date": "2014-01-02",
+        "last_message_date": "2024-03-12"
+      },
+      {
+        "code": "031FWTSE690",
+        "label": "Slimbridge on the Severn Estuary",
+        "county": "Gloucestershire",
+        "messages": 2,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 2,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2014-01-02",
+        "last_message_date": "2014-01-02"
+      },
+      {
+        "code": "031FWTSE700",
+        "label": "Purton on the Severn Estuary",
+        "county": "Gloucestershire",
+        "messages": 2,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 2,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2014-01-02",
+        "last_message_date": "2014-01-02"
+      },
+      {
+        "code": "031FWTSE710",
+        "label": "Sharpness and Lydney Harbour on the Severn Estuary",
+        "county": "Gloucestershire",
+        "messages": 2,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 2,
+          "flood_alert_incl_flood_watch": 0
+        },
+        "update_messages": 0,
+        "first_message_date": "2014-01-02",
+        "last_message_date": "2014-01-02"
+      },
+      {
+        "code": "031WAF103",
+        "label": "River Severn in Shropshire",
+        "county": "Shropshire, Telford and Wrekin, Worcestershire",
+        "messages": 191,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 0,
+          "flood_alert_incl_flood_watch": 191
+        },
+        "update_messages": 25,
+        "first_message_date": "2006-03-27",
+        "last_message_date": "2026-03-13"
+      },
+      {
+        "code": "031WAF108",
+        "label": "River Severn in Worcestershire",
+        "county": "Gloucestershire, Shropshire, Worcestershire",
+        "messages": 122,
+        "normalized_severity_incl_updates": {
+          "severe_flood_warning": 0,
+          "flood_warning": 0,
+          "flood_alert_incl_flood_watch": 122
+        },
+        "update_messages": 12,
+        "first_message_date": "2006-11-26",
+        "last_message_date": "2026-02-28"
+      }
+    ],
+    "severe_messages_by_date_and_code": [
+      {
+        "date": "2014-01-02",
+        "code": "031FWBSE620",
+        "messages": 1
+      },
+      {
+        "date": "2014-01-02",
+        "code": "031FWTSE630",
+        "messages": 1
+      },
+      {
+        "date": "2014-01-02",
+        "code": "031FWTSE680",
+        "messages": 1
+      },
+      {
+        "date": "2014-01-31",
+        "code": "031FWBSE620",
+        "messages": 1
+      },
+      {
+        "date": "2014-01-31",
+        "code": "031FWTSE630",
+        "messages": 1
+      },
+      {
+        "date": "2014-01-31",
+        "code": "031FWTSE680",
+        "messages": 1
+      },
+      {
+        "date": "2014-02-13",
+        "code": "031FWBSE600",
+        "messages": 1
+      },
+      {
+        "date": "2020-02-17",
+        "code": "031FWFSE485",
+        "messages": 1
+      },
+      {
+        "date": "2020-02-17",
+        "code": "031FWFSE500",
+        "messages": 1
+      },
+      {
+        "date": "2020-02-17",
+        "code": "031FWFSE505",
+        "messages": 1
+      },
+      {
+        "date": "2020-02-18",
+        "code": "031FWFSE260",
+        "messages": 1
+      },
+      {
+        "date": "2020-02-23",
+        "code": "031FWFSE200",
+        "messages": 1
+      },
+      {
+        "date": "2020-02-24",
+        "code": "031FWFSE200",
+        "messages": 1
+      },
+      {
+        "date": "2020-02-24",
+        "code": "031FWFSE260",
+        "messages": 1
+      },
+      {
+        "date": "2020-02-25",
+        "code": "031FWFSE200",
+        "messages": 1
+      },
+      {
+        "date": "2020-02-26",
+        "code": "031FWFSE260",
+        "messages": 1
+      },
+      {
+        "date": "2022-02-17",
+        "code": "031FWBSE570",
+        "messages": 1
+      },
+      {
+        "date": "2022-02-17",
+        "code": "031FWBSE610",
+        "messages": 1
+      },
+      {
+        "date": "2022-02-17",
+        "code": "031FWBSE620",
+        "messages": 1
+      },
+      {
+        "date": "2022-02-17",
+        "code": "031FWTSE630",
+        "messages": 1
+      },
+      {
+        "date": "2022-02-17",
+        "code": "031FWTSE640",
+        "messages": 1
+      },
+      {
+        "date": "2022-02-17",
+        "code": "031FWTSE650",
+        "messages": 1
+      },
+      {
+        "date": "2022-02-17",
+        "code": "031FWTSE660",
+        "messages": 1
+      },
+      {
+        "date": "2022-02-17",
+        "code": "031FWTSE680",
+        "messages": 1
+      },
+      {
+        "date": "2022-02-21",
+        "code": "031FWFSE260",
+        "messages": 1
+      },
+      {
+        "date": "2022-02-21",
+        "code": "031FWFSE370",
+        "messages": 1
+      }
+    ],
+    "event_windows": [
+      {
+        "event_id": "event-2007-07-severn",
+        "window_start": "2007-07-22",
+        "window_end": "2007-07-23",
+        "messages": 0,
+        "distinct_codes": 0,
+        "severe_messages_incl_updates": 0,
+        "update_messages": 0,
+        "broader_name_match_messages": 1,
+        "broader_name_match_distinct_codes": 1
+      },
+      {
+        "event_id": "event-2020-02-dennis-severn",
+        "window_start": "2020-02-15",
+        "window_end": "2020-02-29",
+        "messages": 98,
+        "distinct_codes": 44,
+        "severe_messages_incl_updates": 9,
+        "update_messages": 28,
+        "broader_name_match_messages": 102,
+        "broader_name_match_distinct_codes": 46
+      },
+      {
+        "event_id": "event-2024-01-henk-severn",
+        "window_start": "2024-01-02",
+        "window_end": "2024-01-07",
+        "messages": 31,
+        "distinct_codes": 23,
+        "severe_messages_incl_updates": 0,
+        "update_messages": 12,
+        "broader_name_match_messages": 33,
+        "broader_name_match_distinct_codes": 25
+      },
+      {
+        "event_id": "event-2024-11-12-severn",
+        "window_start": "2024-11-28",
+        "window_end": "2024-12-13",
+        "messages": 31,
+        "distinct_codes": 30,
+        "severe_messages_incl_updates": 0,
+        "update_messages": 1,
+        "broader_name_match_messages": 34,
+        "broader_name_match_distinct_codes": 32
+      }
+    ]
+  },
+  "broader_name_match": {
+    "definition": "WARNING / ALERT AREA NAME contains Severn; includes retired codes, Welsh reaches and Severn Estuary areas. Caveat/comparison only, not the Severn subset.",
+    "messages": 2363,
+    "distinct_codes": 118,
+    "date_min": "2006-03-27",
+    "date_max": "2026-04-04",
+    "update_messages": 259,
+    "raw_type_counts": {
+      "Flood Alert": 684,
+      "Flood Warning": 1085,
+      "Flood Watch": 216,
+      "Flood alert": 40,
+      "Flood warning": 46,
+      "Severe Flood Warning": 33,
+      "Update Flood Alert": 128,
+      "Update Flood Warning": 128,
+      "Update Severe Flood Warning": 3
+    },
+    "normalized_severity_incl_updates": {
+      "flood_alert_incl_flood_watch": 1068,
+      "flood_warning": 1259,
+      "severe_flood_warning": 36
+    },
+    "ea_operational_areas": {
+      "MID - Lower Severn": 97,
+      "MID - West": 798,
+      "SW - North Wessex": 122,
+      "Wessex": 2,
+      "Wessex - North": 105,
+      "West Midlands": 40,
+      "West Midlands - West": 1199
+    },
+    "by_year": {
+      "2006": 56,
+      "2007": 143,
+      "2008": 118,
+      "2009": 48,
+      "2010": 28,
+      "2011": 33,
+      "2012": 115,
+      "2013": 93,
+      "2014": 182,
+      "2015": 83,
+      "2016": 107,
+      "2017": 36,
+      "2018": 70,
+      "2019": 160,
+      "2020": 258,
+      "2021": 115,
+      "2022": 120,
+      "2023": 214,
+      "2024": 253,
+      "2025": 89,
+      "2026": 42
+    }
+  },
+  "caveats": [
+    "Message counts are not counts of distinct flood events or properties flooded.",
+    "Current-area subset counts understate earlier decades because target-area codes were retired/replaced (July 2007 severe warnings sit under retired codes).",
+    "DATE timezone is not stated; aggregates use calendar dates as published.",
+    "EA operational AREA labels change over time and are reported as published, not harmonised."
+  ]
+}

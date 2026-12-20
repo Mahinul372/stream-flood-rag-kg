@@ -212,5 +212,28 @@ def main(argv: Optional[list] = None) -> int:
     return 0
 
 
+def _running_under_streamlit() -> bool:
+    """True when Streamlit's script runner is executing this file.
+
+    Checked via ``sys.modules`` so importing this module never pulls in
+    Streamlit. Under ``streamlit run`` (and AppTest) the runner owns
+    the process: raising ``SystemExit`` there aborts the script run
+    mid-flight (AppTest then fails on its internal session-state key),
+    so the entry point must simply return. Plain CLI execution
+    (``python -m dashboard.app``) keeps the exit-code contract.
+    """
+    streamlit = sys.modules.get("streamlit")
+    if streamlit is None:
+        return False
+    try:
+        from streamlit.runtime.scriptrunner import get_script_run_ctx
+    except Exception:  # pragma: no cover - unexpected Streamlit layout
+        return False
+    return get_script_run_ctx(suppress_warning=True) is not None
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    if _running_under_streamlit():
+        main()
+    else:
+        raise SystemExit(main())

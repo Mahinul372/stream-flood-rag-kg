@@ -168,7 +168,17 @@ def test_evaluate_task_end_to_end_on_synthetic_rows():
     result = evaluate_task(rows, "q05")
     assert result["gate"]["feasible"]
     assert result["model_backend"] in (
-        "sklearn_logistic_regression", "numpy_logistic_regression")
+        "sklearn_logistic_regression",
+        "numpy_newton_logistic_regression")
+    assert set(result["model_backends"]) == {
+        "ml_logistic", "ml_gradient_boosting"}
+    assert result["test"]["ml_gradient_boosting"][
+        "average_precision"] is not None
+    assert result["calibration"]["models"]["ml_logistic"][
+        "test_raw"]["reliability_bins"]
+    assert result["operating_points"]["ml_logistic"]["points"]
+    assert result["event_blocked_test"]["n_events"] >= 0
+    assert set(result["station_held_out"]["stations"]) == set(THRESHOLDS)
     assert result["test"]["ml_logistic"]["average_precision"] is not None
     assert set(result["test_by_station"]) == set(THRESHOLDS)
     assert result["counts"]["test"]["positives"] > 0

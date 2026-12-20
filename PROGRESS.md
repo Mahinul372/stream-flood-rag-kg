@@ -18,7 +18,8 @@ EA gauges + NRFA catchment rainfall are the primary rainfall sources
 and IMERG is an optional, not-yet-validated ablation.
 
 Prediction task: next-water-day bankfull/QMED exceedance.
-Service integration is unverified (no Docker in the VM).
+Dashboard rendering is verified headlessly; full-stack service
+integration is unverified (no Docker in the VM).
 
 ## Workstreams
 
@@ -28,26 +29,29 @@ Service integration is unverified (no Docker in the VM).
 | Event envelope + payload contracts | Complete | `common/` — flow/level, bankfull/QMED/Q05 thresholds, water day, flood-area fields |
 | Streaming topics/producer/consumer | Complete (fakes) | In-memory implementations; Kafka service integration unverified |
 | Warehouse migrations + dbt models | Complete (static) | `threshold_history` dated thresholds; not executed (no Docker/PostgreSQL in VM) |
-| Dashboard | Complete (pure helpers + app) | Severn defaults, Bewdley default station, freshness-honest empty state |
+| Dashboard | Complete + smoke-verified | Severn defaults, Bewdley default station; Streamlit AppTest + headless server health 16/16 (`scripts/smoke_dashboard.py --server`) |
 | Monitoring helpers | Complete | Pure metrics/recovery checks; scenarios `not_run` |
-| Deployment (Compose/Dockerfile/env) | Complete (static) | Statically validated; workers profile-gated placeholders |
-| Ingestion adapters | In progress (parallel work) | EA/NRFA/warning adapters against the `common` contracts |
-| Prediction experiment | Results pending | Placeholder in `REPORT.md`/`DATA_AUDIT.md` for coordinator-supplied metrics |
-| Knowledge graph + Hybrid Graph-RAG | Results pending | Placeholder in `REPORT.md`/`DATA_AUDIT.md` for coordinator-supplied metrics |
-| Full-stack integration run | Blocked on environment | Needs a Docker-capable machine; record results when run |
+| Deployment (Compose/Dockerfile/env) | Complete (static) | Statically validated; workers profile-gated placeholders; runbook in `docs/DOCKER_INTEGRATION_RUNBOOK.md` |
+| Ingestion adapters | Complete | EA real-time/Hydrology + NRFA adapters with provenance, quality fields, licence guard, replay labelling; bounded samples in `data/sample/` |
+| Prediction experiment | Complete | 51,138 rows; primary test AP gradient boosting 0.987, logistic 0.960, persistence 0.812; calibration, operating points, event-blocked and station-held-out analyses in `results/prediction/` |
+| Corpus + knowledge graph | Complete | 21 documents, 45 evidence chunks, 79 facts, 112-node/227-edge graph; Historic Flood Warnings July 2026 aggregates (1,368 Severn messages, 59/64 codes) |
+| Hybrid Graph-RAG | Complete | 40-question benchmark (9 multi-hop, 8 insufficient-evidence); full hybrid accuracy 0.925, refusal 7/8; `results/rag/` |
+| Full-stack integration run | Blocked on environment | Needs a Docker-capable machine; follow `docs/DOCKER_INTEGRATION_RUNBOOK.md` and record results |
 
 ## Verification recorded
 
-- Unit/contract tests for events, streaming, monitoring, dashboard,
-  warehouse static artifacts, deployment static artifacts and
+- Unit/contract tests for events, streaming, monitoring, dashboard
+  state/AppTest, warehouse static artifacts, deployment static
+  artifacts, prediction analysis, RAG grounding, corpus/graph and
   cross-component contracts.
 - `scripts/validate_phase1.py` — audit artifacts, inventory and
   audited Severn facts.
 - `scripts/validate_static.py` — Python/YAML/Compose/env/requirements
   static checks and fabricated-claim/secret scans.
-- Not verified: any live service, Docker build, dbt run, Kafka
-  broker, PostgreSQL migration execution, Neo4j load, or Streamlit
-  serving against real data.
+- `scripts/smoke_dashboard.py --server` — Streamlit rendering and
+  headless server health (16/16 checks, 2026-12-20).
+- Not verified: Docker build, Compose service integration, Kafka
+  broker, PostgreSQL migration/dbt execution, or Neo4j load.
 
 ## Decisions
 
@@ -66,9 +70,14 @@ Service integration is unverified (no Docker in the VM).
 
 ## Next steps
 
-1. Coordinator inserts prediction and RAG metrics at the marked
-   placeholders once result records land.
-2. Record per-station thresholds and water-day conventions at ingest
-   for stations beyond Bewdley/Haw Bridge.
-3. Run the full Compose stack on a Docker-capable machine and record
-   integration results before any deployment claim.
+1. Run the full Compose stack on a Docker-capable machine following
+   `docs/DOCKER_INTEGRATION_RUNBOOK.md`; wire ingestion/consumer
+   workers and the dashboard to services, then record integration
+   results before any deployment claim.
+2. Validate IMERG as a rainfall ablation against EA gauges/NRFA
+   catchment rainfall before any feature use.
+3. Expand the RAG benchmark with independently authored questions and
+   semantic retrieval; fix the remaining unsupported-attribute refusal
+   case (severn-40) without hard-coding.
+4. Add station-local threshold validation before any operational
+   alerting use; QMED transfer to unseen stations is not supported.

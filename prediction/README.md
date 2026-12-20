@@ -46,13 +46,50 @@ Chronological by label day with a 14-day embargo before each
 boundary (event blocking): train < 2015-10-01, validation
 2015-10-01–2019-09-30, test ≥ 2019-10-01. Models: persistence
 baseline, upstream baseline (natural threshold 1.0 on the ratio
-score), and one ML model — L2 class-weighted logistic regression
-(scikit-learn if installed, else the numpy implementation in
-`model.py`; the backend used is recorded in the metrics). The ML
-decision threshold is chosen by max F1 on validation only.
-Reporting is pooled and station-stratified (same pooled model and
-threshold per station), with positive counts by split/station and
-explicit warnings where test positives are sparse (<10).
+score), and two ML models — class-weighted L2 logistic regression
+and class-weighted gradient-boosted trees (scikit-learn
+`HistGradientBoostingClassifier`, early stopping off; deterministic
+numpy fallbacks — Newton solver for the same logistic objective,
+gradient-boosted stumps — when scikit-learn is absent; the backend
+used is recorded in the metrics). Hyperparameters are fixed a
+priori, not tuned on validation or test. Each ML decision threshold
+is chosen by max F1 on validation only. Reporting is pooled and
+station-stratified (same pooled models and thresholds per station),
+with positive counts by split/station and explicit warnings where
+test positives are sparse (<10).
+
+Beyond pooled AP/F1, each task reports (`prediction/analysis.py`):
+
+- **Calibration** — Brier score, log loss, ECE/MCE and 10-bin
+  reliability tables on validation and test, against a climatology
+  reference at the *training* prevalence (Brier skill < 0 = worse
+  than climatology), plus Platt scaling fit on validation only and
+  applied frozen to test. Class weighting deliberately distorts raw
+  probabilities, so uncalibrated outputs are ranking scores, not
+  flood probabilities.
+- **Operating points** — max F1/F0.5/F2, max Youden J, highest
+  precision at recall ≥ 0.80/0.90/0.95 and highest recall at
+  precision ≥ 0.80/0.90, all selected on validation only; test is
+  scored at the frozen thresholds. Where validation has no
+  positives (QMED) no validation-selected point exists and only the
+  fixed 0.5 reference is reported.
+- **Event-blocked evaluation** — exceedance events are positive
+  label days (any station) separated by >14 days. Per model:
+  events detected at the frozen threshold, per-event recall, false
+  alarms outside event windows, and leave-one-event-out AP range
+  (sensitivity to single flood events; row-level metrics overstate
+  the effective sample size because days within an event are
+  dependent).
+- **Station-held-out sensitivity** — leave-one-station-out refits:
+  train on the other stations, choose the threshold on
+  other-station validation, score the held station's test rows.
+  The held station's one-hot is unseen in training and downstream
+  training rows may still use it as an upstream *input* feature, so
+  this is label-held-out sensitivity, not an ungauged-catchment
+  test.
+
+Test rows are never used for fitting, threshold/calibration
+selection, or hyperparameter choice.
 
 ## Reproduce
 
