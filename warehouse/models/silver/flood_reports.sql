@@ -6,6 +6,7 @@
 -- (EA Historic Flood Warnings are OGL; other reports keep publisher
 -- rights -- docs/DATA_ACCESS_AND_LICENCES.md).
 select
+    md5(source_id || ':' || external_report_id)::uuid as report_id,
     source_id,
     external_report_id,
     bronze_record_id,

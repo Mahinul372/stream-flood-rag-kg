@@ -18,8 +18,10 @@ EA gauges + NRFA catchment rainfall are the primary rainfall sources
 and IMERG is an optional, not-yet-validated ablation.
 
 Prediction task: next-water-day bankfull/QMED exceedance.
-Dashboard rendering is verified headlessly; full-stack service
-integration is unverified (no Docker in the VM).
+Full stack ran together 2026-12-20 via Podman in the authoring VM
+with documented sandbox deviations; exact Docker/Apache-Kafka
+deployment remains incomplete, so the project is not called done
+(ACCEPTANCE.md).
 
 ## Workstreams
 
@@ -27,16 +29,16 @@ integration is unverified (no Docker in the VM).
 |---|---|---|
 | Data audit + inventory + licences | Complete | `DATA_AUDIT.md`, `data_source_inventory.csv`, `docs/DATA_ACCESS_AND_LICENCES.md` |
 | Event envelope + payload contracts | Complete | `common/` — flow/level, bankfull/QMED/Q05 thresholds, water day, flood-area fields |
-| Streaming topics/producer/consumer | Complete (fakes) | In-memory implementations; Kafka service integration unverified |
-| Warehouse migrations + dbt models | Complete (static) | `threshold_history` dated thresholds; not executed (no Docker/PostgreSQL in VM) |
+| Streaming topics/producer/consumer | Complete + live-verified (sandbox) | Real workers; Kafka API topics river 7/rainfall 1/reports 0/dead_letter 1; duplicate + malformed handling proven |
+| Warehouse migrations + dbt models | Complete + executed | Migrations 001–007; dbt PASS=108; PostGIS/pgvector verified |
 | Dashboard | Complete + smoke-verified | Severn defaults, Bewdley default station; Streamlit AppTest + headless server health 16/16 (`scripts/smoke_dashboard.py --server`) |
 | Monitoring helpers | Complete | Pure metrics/recovery checks; scenarios `not_run` |
-| Deployment (Compose/Dockerfile/env) | Complete (static) | Statically validated; workers profile-gated placeholders; runbook in `docs/DOCKER_INTEGRATION_RUNBOOK.md` |
+| Deployment (Compose/Dockerfile/env) | Ran via Podman; exact Docker incomplete | Real profile-gated workers + dbt service; sandbox deviations in runbook |
 | Ingestion adapters | Complete | EA real-time/Hydrology + NRFA adapters with provenance, quality fields, licence guard, replay labelling; bounded samples in `data/sample/` |
 | Prediction experiment | Complete | 51,138 rows; primary test AP gradient boosting 0.987, logistic 0.960, persistence 0.812; calibration, operating points, event-blocked and station-held-out analyses in `results/prediction/` |
 | Corpus + knowledge graph | Complete | 21 documents, 45 evidence chunks, 79 facts, 112-node/227-edge graph; Historic Flood Warnings July 2026 aggregates (1,368 Severn messages, 59/64 codes) |
 | Hybrid Graph-RAG | Complete | 40-question benchmark (9 multi-hop, 8 insufficient-evidence); full hybrid accuracy 0.925, refusal 7/8; `results/rag/` |
-| Full-stack integration run | Blocked on environment | Needs a Docker-capable machine; follow `docs/DOCKER_INTEGRATION_RUNBOOK.md` and record results |
+| Full-stack integration run | Done in sandbox; Docker exact incomplete | Evidence in runbook; ACCEPTANCE.md verdicts |
 
 ## Verification recorded
 
@@ -50,8 +52,11 @@ integration is unverified (no Docker in the VM).
   static checks and fabricated-claim/secret scans.
 - `scripts/smoke_dashboard.py --server` — Streamlit rendering and
   headless server health (16/16 checks, 2026-12-20).
-- Not verified: Docker build, Compose service integration, Kafka
-  broker, PostgreSQL migration/dbt execution, or Neo4j load.
+- Live-stack run 2026-12-20 recorded in
+  `docs/DOCKER_INTEGRATION_RUNBOOK.md`; acceptance audit in
+  `ACCEPTANCE.md`.
+- Not verified: exact Docker Engine/bridge/Apache Kafka/repo
+  Postgres Dockerfile build.
 
 ## Decisions
 
@@ -70,10 +75,9 @@ integration is unverified (no Docker in the VM).
 
 ## Next steps
 
-1. Run the full Compose stack on a Docker-capable machine following
-   `docs/DOCKER_INTEGRATION_RUNBOOK.md`; wire ingestion/consumer
-   workers and the dashboard to services, then record integration
-   results before any deployment claim.
+1. Re-run the Compose stack on a normal Docker machine (bridge
+   networking, Apache Kafka, repo Postgres Dockerfile) and record
+   results to close the last deployment-verification gap.
 2. Validate IMERG as a rainfall ablation against EA gauges/NRFA
    catchment rainfall before any feature use.
 3. Expand the RAG benchmark with independently authored questions and

@@ -1,4 +1,4 @@
-"""Static deployment tests (no Docker required or claimed).
+"""Static deployment tests (exact Docker run not claimed).
 
 The temporary tree built in ``ValidatorTests`` is a SYNTHETIC UNIT-TEST
 FIXTURE ONLY, assembled from this slice's real deployment files plus
@@ -66,13 +66,13 @@ class ComposeStructureTests(unittest.TestCase):
         for volume in ("kafka_data", "postgres_data", "neo4j_data"):
             self.assertIn(volume, used)
 
-    def test_workers_are_profile_gated_and_honest(self):
-        for name in ("ingestion", "consumer"):
+    def test_workers_are_profile_gated_and_real(self):
+        for name, module in (("ingestion", "workers.ingestion"),
+                             ("consumer", "workers.consumer")):
             service = self.services[name]
             self.assertEqual(service["profiles"], ["workers"])
             command = " ".join(service["command"])
-            self.assertIn("unverified", command)
-            self.assertIn("Nothing was", command)
+            self.assertIn(module, command)
 
     def test_no_hardcoded_secrets_in_compose(self):
         text = (ROOT / "docker-compose.yml").read_text()
@@ -95,7 +95,7 @@ class DeploymentFileTests(unittest.TestCase):
         self.assertTrue(users)
         self.assertNotIn(users[-1], ("root", "0"))
         self.assertIn("streamlit", text)
-        self.assertIn("unverified", text)  # does not claim integration works
+        self.assertIn("Podman sandbox", text)  # honest verification scope
 
     def test_postgres_image_has_postgis_and_pgvector(self):
         text = (ROOT / "docker" / "postgres" / "Dockerfile").read_text().lower()

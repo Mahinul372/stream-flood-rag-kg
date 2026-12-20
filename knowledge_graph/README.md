@@ -5,10 +5,9 @@ API station/flood-area records (OGL v3.0, snapshot 2026-12-20), the
 verified corpus manifest in `../corpus/`, and derived Historic Flood
 Warnings aggregates (July 2026 edition, OGL v3.0;
 `../corpus/historic_flood_warnings_aggregates.json` — aggregates only,
-no raw warning rows). Static Cypher artifacts +
-in-memory implementation: Neo4j is unavailable in this VM, so Cypher
-has not been executed against a live database; the Python layer
-enforces the same schema/guards and loads the seed through them.
+no raw warning rows). Loaded into live Neo4j 5.26.35 on 2026-12-20
+by the consumer worker (112 nodes / 227 edges, APOC 5.26.35); the
+Python layer enforces the same schema/guards for the seed.
 
 This uses Environment Agency flood and river level data from the
 real-time data API (Beta).
@@ -88,9 +87,8 @@ accepted): `STATION_ON_RIVER`, `AREA_ON_RIVER`, `LOCATED_IN`,
 - Unsupported endpoint pairs and self-edges are rejected; Cypher
   builders parameterize every user value.
 
-## Blockers / next steps
+## Next steps
 
-1. Execute `cypher/001` on a real Neo4j and verify syntax per version.
-2. Loader from warehouse tables (other workstreams) into this schema.
-3. Refresh the EA API snapshot on a schedule; live readings/warnings
+1. Loader from warehouse tables into this schema beyond the seed.
+2. Refresh the EA API snapshot on a schedule; live readings/warnings
    are not archived in the seed.

@@ -5,10 +5,9 @@ for the River Severn flood-intelligence system (non-tidal reach,
 Montford to Haw Bridge, England; the tidal Gloucester-Sharpness
 reach is excluded from prediction).
 
-**Verification status:** static artifacts only. Docker/PostgreSQL are
-unavailable in the VM, so migrations and dbt models have not been
-executed there and service integration is unverified. Static checks
-live in `tests/unit/test_warehouse_static.py`.
+**Verification status:** executed 2026-12-20 in the Podman sandbox:
+PostgreSQL 16.4, PostGIS 3.4.3, pgvector 1.0.0, migrations 001–007,
+dbt PASS=108. Exact Docker/Postgres-Dockerfile build incomplete.
 
 ## Layout
 
@@ -19,7 +18,9 @@ warehouse/
 │   ├── 002_provenance_and_bronze.sql source registry + raw payload tables
 │   ├── 003_silver.sql                stations, threshold history, cleaned observations/reports
 │   ├── 004_gold.sql                  latest/feature-ready views, daily summary, chunks, predictions, RAG eval
-│   └── 005_indexes.sql               GiST/HNSW/temporal/lookup indexes
+│   ├── 005_indexes.sql               GiST/HNSW/temporal/lookup indexes
+│   ├── 006_dbt_incremental_compatibility.sql  generated-column + snapshot dedupe fixes
+│   └── 007_pgvector_evidence_chunks.sql       gold.evidence_chunks vector(384) + HNSW
 ├── models/
 │   ├── bronze/                       staging views over bronze raw tables (+ _sources.yml)
 │   ├── silver/                       stations, threshold_history, river/rainfall observations, flood_reports
@@ -71,14 +72,10 @@ warehouse/
 - **Synthetic quarantine.** `synthetic_test` rows are excluded from
   every gold view; a dbt singular test checks this.
 
-## Running (Docker-capable machine)
+## Running
 
-1. Start the Compose stack (see `../docker-compose.yml`); the
-   postgres image provides PostGIS + pgvector.
-2. Apply `migrations/001`–`005` in order.
-3. Copy `profiles.yml.example` outside the repo, set the
-   `WAREHOUSE_PG*` environment variables, then run dbt from this
-   directory (`dbt build`).
-
-None of these steps has been executed in the VM; record results here
-only after a real run.
+See `../docs/DEMO.md`. The consumer worker applies migrations
+001–007 idempotently; the dbt Compose service runs
+`dbt build --project-dir warehouse --profiles-dir warehouse`
+(env-only credentials in `profiles.yml`). Verified dbt result
+2026-12-20: PASS=108 WARN=0 ERROR=0.

@@ -1,9 +1,10 @@
 # Local research stack for stream-flood-rag-kg (River Severn, England).
 #
-# Status: authored and STATICALLY validated only. Docker is unavailable
-# in the VM, so service integration is unverified; a clean
-# `docker compose up` on a Docker-capable machine is still required
-# before any deployment claim is made (see DATA_AUDIT.md).
+# Status: stack ran 2026-12-20 via Podman + podman-compose in the
+# authoring VM with documented sandbox deviations (host networking,
+# Redpanda Kafka API, sandbox Postgres image). Exact Docker Engine /
+# bridge / Apache Kafka / repo Postgres Dockerfile verification is
+# incomplete. See docs/DOCKER_INTEGRATION_RUNBOOK.md + ACCEPTANCE.md.
 #
 # Stack: Kafka (KRaft) + PostgreSQL/PostGIS/pgvector + dbt (warehouse
 # models) + Neo4j + Streamlit dashboard.
@@ -15,9 +16,8 @@
 #
 # EA data is Open Government Licence (no key); raw NRFA data is
 # restricted and must stay in the local cache, never in an image or
-# volume that gets shared. The ingestion/consumer workers are
-# profile-gated placeholders that exit with an explicit message until
-# their entry points are wired and verified in this stack.
+# volume that gets shared. Ingestion/consumer workers are real
+# profile-gated one-shot jobs (workers/ package).
 
 name: stream-flood-rag-kg
 
@@ -26,6 +26,7 @@ services:
     # Single-node KRaft (broker + controller), no ZooKeeper.
     image: apache/kafka:3.9.0
     restart: unless-stopped
+    mem_limit: 1g
     environment:
       KAFKA_NODE_ID: "1"
       KAFKA_PROCESS_ROLES: broker,controller
@@ -40,6 +41,7 @@ services:
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
       # KRaft cluster id (not a secret). Override in .env for any
       # non-throwaway deployment; changing it requires wiping kafka_data.
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx768m"
       CLUSTER_ID: ${KAFKA_CLUSTER_ID:-MkU3OEVBNTcwNTJENDM2Qk}
     ports:
       - "127.0.0.1:${KAFKA_HOST_PORT:-9092}:9092"
@@ -60,6 +62,8 @@ services:
       context: .
       dockerfile: docker/postgres/Dockerfile
     restart: unless-stopped
+    mem_limit: 512m
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "work_mem=4MB", "-c", "max_connections=30"]
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-flood_rag}
       POSTGRES_USER: ${POSTGRES_USER:-flood_rag}
@@ -68,7 +72,6 @@ services:
       - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-flood_rag} -d $${POSTGRES_DB:-flood_rag}"]
       interval: 5s
@@ -81,9 +84,13 @@ services:
   neo4j:
     image: neo4j:5-community
     restart: unless-stopped
+    mem_limit: 768m
     environment:
       NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD in .env (see .env.example)}
       NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_server_memory_heap_initial__size: 128m
+      NEO4J_server_memory_heap_max__size: 384m
+      NEO4J_server_memory_pagecache_size: 128m
     ports:
       - "127.0.0.1:${NEO4J_HTTP_HOST_PORT:-7474}:7474"
       - "127.0.0.1:${NEO4J_BOLT_HOST_PORT:-7687}:7687"
@@ -104,6 +111,7 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
+    mem_limit: 640m
     command: ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
     environment:
       DASHBOARD_LIVE_MAX_AGE_SECONDS: ${DASHBOARD_LIVE_MAX_AGE_SECONDS:-10800}
@@ -136,18 +144,14 @@ services:
     networks:
       - backend
 
-  # Profile-gated workers. These intentionally exit non-zero with an
-  # explicit message instead of pretending to ingest: service
-  # integration is unverified (no Docker in the VM). Rewire `command`
-  # to the real producer/consumer entry points once they are verified
-  # running in this stack.
+  # Profile-gated one-shot workers (real entry points, workers/).
   ingestion:
     build:
       context: .
       dockerfile: Dockerfile
     profiles: ["workers"]
     restart: "no"
-    command: ["python", "-c", "import sys; print('Ingestion worker is not wired in Compose yet and service integration is unverified (no Docker in the VM; DATA_AUDIT.md). Nothing was ingested.'); sys.exit(2)"]
+    command: ["python", "-m", "workers.ingestion", "--mode", "live"]
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       EA_FLOOD_MONITORING_BASE_URL: ${EA_FLOOD_MONITORING_BASE_URL:-https://environment.data.gov.uk/flood-monitoring}
@@ -166,7 +170,7 @@ services:
       dockerfile: Dockerfile
     profiles: ["workers"]
     restart: "no"
-    command: ["python", "-c", "import sys; print('Consumer worker is not wired in Compose yet and service integration is unverified (no Docker in the VM; DATA_AUDIT.md). Nothing was consumed.'); sys.exit(2)"]
+    command: ["python", "-m", "workers.consumer"]
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       POSTGRES_HOST: postgres
@@ -180,6 +184,28 @@ services:
     depends_on:
       kafka:
         condition: service_healthy
+      postgres:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+    networks:
+      - backend
+
+  dbt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["workers"]
+    restart: "no"
+    mem_limit: 512m
+    command: ["dbt", "build", "--project-dir", "warehouse", "--profiles-dir", "warehouse"]
+    environment:
+      WAREHOUSE_PGHOST: postgres
+      WAREHOUSE_PGPORT: "5432"
+      WAREHOUSE_PGUSER: ${POSTGRES_USER:-flood_rag}
+      WAREHOUSE_PGDATABASE: ${POSTGRES_DB:-flood_rag}
+      WAREHOUSE_PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
+    depends_on:
       postgres:
         condition: service_healthy
     networks:

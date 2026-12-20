@@ -1,12 +1,12 @@
 # Integration tests
 
-Real Kafka, PostgreSQL/PostGIS/pgvector, dbt, Neo4j, Streamlit and
-Docker integration tests are **not run in the current VM** because
-Docker and those services are unavailable there; service integration
-for the River Severn stack is unverified.
+Env-gated live-stack tests in `test_stack_integration.py` (unittest,
+also pytest-discoverable). They are skipped unless
+`SEVERN_INTEGRATION=1` and credentials/endpoints are supplied, so a
+skip is never reported as a pass.
 
-Unit and contract tests under `tests/unit/` use dependency-injected
-fakes and clearly labelled synthetic fixtures. They must not be
-reported as live-service integration evidence. Integration tests
-belong here once a Docker-capable environment is available, with
-results recorded in `../../PROGRESS.md`.
+Verified 2026-12-20 against the Podman sandbox stack (dashboard
+health, Postgres extensions/bronze/gold counts, Neo4j 112/227, Kafka
+topics). Exact Docker verification remains incomplete; see
+`../../ACCEPTANCE.md` and `../../docs/DOCKER_INTEGRATION_RUNBOOK.md`.
+`scripts/integration_smoke.py` prints the fuller JSON evidence table.

@@ -9,8 +9,9 @@ prediction.
 NRFA flow thresholds and an OGL historic-warning corpus, so the
 streaming, warehouse, prediction and evidence layers can all be built
 on verified sources. Two honest limits stand: raw NRFA data must not
-be redistributed, and full-stack service integration is unverified
-because Docker is unavailable in the VM.
+be redistributed. Full-stack integration ran via Podman in the
+authoring VM on 2026-12-20 with sandbox deviations; exact Docker
+deployment remains incomplete (ACCEPTANCE.md).
 
 ## Executive summary
 
@@ -38,11 +39,10 @@ because Docker is unavailable in the VM.
 6. **Prediction task:** next-water-day bankfull/QMED exceedance at
    non-tidal stations, features restricted to information available
    by issue time, chronological (station-aware) evaluation only.
-7. **Full-stack service integration is unverified.** Kafka,
-   PostgreSQL/PostGIS/pgvector, dbt, Neo4j and Docker are statically
-   validated; Docker is unavailable in the VM, so no end-to-end run
-   is claimed. Dashboard rendering alone is verified headlessly
-   (Streamlit AppTest + server health, 16/16 checks).
+7. **Full-stack service integration ran in the sandbox.**
+   Kafka API, PostgreSQL/PostGIS/pgvector, dbt, Neo4j and Streamlit
+   ran together on 2026-12-20 via Podman/host networking/Redpanda;
+   exact Docker/Apache-Kafka verification remains incomplete.
 
 ## 1. EA real-time flood monitoring
 
@@ -218,13 +218,10 @@ Neo4j knowledge graph; Streamlit dashboard with Severn defaults
 (Bewdley, Montford to Haw Bridge) and freshness-honest labelling;
 Docker Compose for the full stack.
 
-Dashboard rendering is verified headlessly (Streamlit AppTest +
-server health, 16/16 checks). **Unverified:** full-stack service
-integration. Docker is unavailable in the VM, so Compose,
-migrations and dbt have been statically validated and unit-tested
-only. A clean run on a Docker-capable machine following
-`docs/DOCKER_INTEGRATION_RUNBOOK.md`, with results recorded, is
-required before any deployment or live-data claim.
+Live-stack evidence (2026-12-20, Podman sandbox): migrations
+001–007, dbt PASS=108, Neo4j 112/227, dashboard health ok; see
+`docs/DOCKER_INTEGRATION_RUNBOOK.md` and `ACCEPTANCE.md`. A clean
+exact-Docker run is still required before a Docker deployment claim.
 
 ## 9. Risks and open checks
 
@@ -233,7 +230,7 @@ required before any deployment or live-data claim.
 | Thresholds for stations beyond Bewdley/Haw Bridge | Partially audited | Record per-station bankfull/QMED/Q05 from checked NRFA pages before labelling those stations |
 | Water-day definition/timezone per source | To record at ingest | Store convention from source metadata; confirm before label construction |
 | IMERG value for Severn features | Not yet validated | Small-subset validation against EA gauges/NRFA catchment rainfall; ablation only |
-| Full-stack integration | Unverified (no Docker in VM) | Run Compose + migrations + dbt on a Docker-capable machine and record results |
+| Full-stack integration | Ran via Podman sandbox; exact Docker incomplete | Re-run on normal Docker machine and record results |
 | Prediction/RAG metrics | Recorded 2026-12-20 | See `results/prediction/` and `results/rag/`; expand benchmark/calibration monitoring as new data arrives |
 
 ## 10. Source inventory

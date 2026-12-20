@@ -14,8 +14,8 @@ What this verifies, and only this:
    against clearly labelled SYNTHETIC records (branch coverage only;
    these values are not EA/NRFA data and not model results).
 
-It does NOT verify Kafka, PostgreSQL/PostGIS/pgvector, dbt, Neo4j, or
-Docker integration; see docs/DOCKER_INTEGRATION_RUNBOOK.md for that.
+It does NOT verify the live stack; scripts/integration_smoke.py and
+docs/DOCKER_INTEGRATION_RUNBOOK.md carry that evidence.
 
 Usage (from the repo root, Streamlit installed)::
 
@@ -61,8 +61,8 @@ def smoke_default_app(AppTest) -> None:
           str(list(at.exception)))
     check("default app: title rendered",
           any("River Severn" in t for t in _texts(at.title)))
-    check("default app: all 7 section headers rendered",
-          len(at.header) == 7, f"got {len(at.header)}")
+    check("default app: all 9 section headers rendered",
+          len(at.header) == 9, f"got {len(at.header)}")
     check("default app: no live (success) banner", not list(at.success))
     check("default app: no-data info banner",
           any("No data" in t for t in _texts(at.info)))
@@ -71,8 +71,8 @@ def smoke_default_app(AppTest) -> None:
     body = "\n".join(_texts(at.markdown))
     check("default app: empty-state copy present",
           "No station observations supplied yet" in body
-          and "No evaluated prediction result" in body
-          and "service integration is unverified" in body)
+          and "No live prediction probability is served" in body
+          and "Offline evaluated results" in body)
 
 
 def _derived_sample_record() -> dict:
@@ -261,8 +261,8 @@ def main(argv=None) -> int:
     if FAILURES:
         print(f"SMOKE FAILED: {len(FAILURES)} check(s): {FAILURES}")
         return 1
-    print("SMOKE PASSED (dashboard rendering only; Kafka/Postgres/"
-          "Neo4j/Docker integration NOT verified by this script)")
+    print("SMOKE PASSED (dashboard rendering only; live-stack "
+          "evidence is scripts/integration_smoke.py)")
     return 0
 
 

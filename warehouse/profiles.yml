@@ -1,0 +1,13 @@
+# Env-only credentials; safe to commit (no secret values).
+stream_flood_rag_kg:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('WAREHOUSE_PGHOST', 'postgres') }}"
+      port: "{{ env_var('WAREHOUSE_PGPORT', '5432') | int }}"
+      user: "{{ env_var('WAREHOUSE_PGUSER', 'flood_rag') }}"
+      password: "{{ env_var('WAREHOUSE_PGPASSWORD') }}"
+      dbname: "{{ env_var('WAREHOUSE_PGDATABASE', 'flood_rag') }}"
+      schema: public
+      threads: 2

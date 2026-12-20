@@ -17,8 +17,9 @@ restricted), and EA Historic Flood Warnings 2006–2026 (OGL) as the
 evidence corpus. Rainfall features come from EA gauges and NRFA
 catchment series; IMERG is an optional ablation input, not yet
 validated. The prediction task is next-water-day bankfull/QMED
-exceedance. Full-stack service integration is unverified because
-Docker is unavailable in the VM.
+exceedance. The full stack ran together on 2026-12-20 via Podman
+in the authoring VM with documented sandbox deviations; exact
+Docker/Apache-Kafka deployment remains incomplete (ACCEPTANCE.md).
 
 ## Data foundations
 
@@ -46,8 +47,10 @@ inventory: `data_source_inventory.csv`. Audit detail:
   label.
 - **Streaming:** Kafka topics `river_observations`,
   `rainfall_observations`, `flood_reports`, `dead_letter`, with
-  retry, deduplication and dead-letter quarantine. In-memory fakes
-  are unit-tested; broker integration is unverified.
+  retry, deduplication and dead-letter quarantine. Verified
+  2026-12-20 through the Kafka API in the sandbox (Redpanda;
+  Apache Kafka OOMs there): duplicate counted once, malformed
+  probe dead-lettered.
 - **Warehouse:** PostgreSQL + PostGIS + pgvector, bronze/silver/gold
   with dbt models and singular tests. Thresholds are dated history;
   missing stays NULL; gold feature views enforce rainfall
@@ -58,11 +61,13 @@ inventory: `data_source_inventory.csv`. Audit detail:
   configurations over citation-carrying chunks; uncited answers are
   suppressed.
 - **Dashboard:** Streamlit, Severn defaults (Bewdley; Montford to Haw
-  Bridge), flow vs bankfull/QMED/Q05 table, freshness-honest empty
-  state, no synthetic demo data.
+  Bridge), flow vs bankfull/QMED/Q05 table from Postgres, Neo4j
+  relationships, Hybrid Graph-RAG question box, offline results
+  labelled offline, no synthetic demo data, no live probability.
 - **Deployment:** Docker Compose (Kafka KRaft, PostgreSQL/PostGIS/
-  pgvector, Neo4j, dashboard; profile-gated workers), statically
-  validated only.
+  pgvector, Neo4j, dashboard; profile-gated real workers + dbt).
+  Ran via Podman/podman-compose in the sandbox; exact Docker run
+  incomplete.
 
 ## Prediction results
 
@@ -111,13 +116,15 @@ See `results/rag/` and `corpus/`.
   artifacts, cross-component contracts, Phase 1 artifacts.
 - Static validators: `scripts/validate_phase1.py`,
   `scripts/validate_static.py`.
-- Dashboard rendering verified headlessly (Streamlit AppTest +
-  server health, 16/16 checks; `scripts/smoke_dashboard.py --server`).
-- **Unverified:** Docker builds, Compose service integration, Kafka
-  broker behaviour, PostgreSQL migration/dbt execution and Neo4j
-  load. Docker is unavailable in the VM; these need a
-  Docker-capable machine following
-  `docs/DOCKER_INTEGRATION_RUNBOOK.md`, with recorded results.
+- Dashboard rendering verified headlessly (`scripts/smoke_dashboard.py`).
+- **Live-stack evidence 2026-12-20:** ingestion sent river 6 /
+  rainfall 1 / malformed probe 1; consumer received 8, inserted 6,
+  duplicates 1, dead-lettered 1; migrations 001–007; dbt
+  PASS=108; Neo4j 112 nodes / 227 edges; pgvector 45 evidence
+  chunks; dashboard health ok. See runbook + ACCEPTANCE.md.
+- **Incomplete:** exact Docker Engine/bridge/Apache Kafka/repo
+  Postgres Dockerfile verification; live prediction serving;
+  semantic embeddings; IMERG validation.
 
 ## Limitations
 

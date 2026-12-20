@@ -1,9 +1,7 @@
 """Static tests for the warehouse slice (migrations + dbt artifacts).
 
-PostgreSQL/dbt are unavailable in the VM (service integration
-unverified), so these verify required Severn objects/constraints and
-the audit's honesty rules textually. They do not claim the SQL has
-been executed.
+These verify required Severn objects/constraints and the audit's
+honesty rules textually; live execution evidence is in the runbook.
 """
 
 from __future__ import annotations
@@ -37,7 +35,9 @@ class MigrationStaticTests(unittest.TestCase):
     def test_migrations_are_ordered_and_present(self) -> None:
         self.assertEqual(
             ["001_extensions_schemas.sql", "002_provenance_and_bronze.sql",
-             "003_silver.sql", "004_gold.sql", "005_indexes.sql"],
+             "003_silver.sql", "004_gold.sql", "005_indexes.sql",
+             "006_dbt_incremental_compatibility.sql",
+             "007_pgvector_evidence_chunks.sql"],
             sorted(self.migrations))
 
     def test_extensions_and_schemas(self) -> None:

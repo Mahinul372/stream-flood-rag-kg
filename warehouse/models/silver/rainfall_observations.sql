@@ -3,6 +3,7 @@
 -- Station matching is a separate, method-labelled step; unmatched
 -- rows keep station_id NULL.
 select
+    md5(source_id || ':' || source_record_id)::uuid as rainfall_id,
     source_id,
     source_record_id,
     bronze_record_id,

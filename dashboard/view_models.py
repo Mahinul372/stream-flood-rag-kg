@@ -299,16 +299,17 @@ def build_prediction_view(
             station_id=station_id,
             station_name=station_name,
             reason=(
-                "No evaluated prediction result is available to show "
-                "yet. The task is next-water-day bankfull/QMED "
+                "No live prediction probability is served: the model "
+                "was evaluated offline (see the offline results "
+                "section and results/prediction/) and no trained "
+                "artifact/inference path is deployed in this "
+                "dashboard. The task is next-water-day bankfull/QMED "
                 "exceedance on the non-tidal Severn (Montford to Haw "
                 "Bridge); the tidal Gloucester-Sharpness reach is "
-                "excluded from prediction. No probability is shown "
-                "until real results are supplied."
+                "excluded from prediction."
             ),
             blockers=(
-                "Prediction results pending (coordinator to supply)",
-                "Service integration unverified (no Docker in the VM)",
+                "Offline evaluation only; no live probability is fabricated",
             ),
         )
     if not record:
@@ -510,20 +511,21 @@ def default_access_blockers() -> Tuple[AccessBlockerView, ...]:
             "features; never a primary rainfall source here.",
         ),
         AccessBlockerView(
-            "Prediction and RAG results", "pending",
-            "No evaluated metrics are shown until real result "
-            "records are supplied by the coordinator.",
-            "Supply prediction/RAG result records; placeholders in "
-            "REPORT.md mark exactly where they land.",
+            "Prediction and RAG results", "available",
+            "Offline evaluated results are committed in "
+            "results/prediction/ and results/rag/ (2026-12-20); "
+            "the dashboard shows them labelled offline and serves "
+            "no live probability.",
+            "Read REPORT.md for caveats before operational use.",
         ),
         AccessBlockerView(
-            "Full-stack service integration", "unknown",
-            "Kafka/PostgreSQL/PostGIS/pgvector/dbt/Neo4j/Streamlit/"
-            "Docker stack is statically validated only; Docker is "
-            "unavailable in the VM, so service integration is "
-            "unverified.",
-            "Run Compose on a Docker-capable machine and record "
-            "results before any deployment claim.",
+            "Full-stack service integration", "available",
+            "Verified 2026-12-20 in the authoring VM via Podman + "
+            "podman-compose with the documented sandbox deviations "
+            "(host networking; Redpanda Kafka API in place of "
+            "Apache Kafka, which OOMs in that sandbox).",
+            "See docs/DOCKER_INTEGRATION_RUNBOOK.md for the exact "
+            "evidence and the normal Docker Compose route.",
         ),
     )
 

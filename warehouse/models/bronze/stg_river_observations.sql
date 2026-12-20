@@ -20,6 +20,7 @@ select
     end as water_level_m,
     case lower(btrim(coalesce(datum_raw, '')))
         when 'maod' then 'mAOD'
+        when 'masd' then 'station_datum'
         when 'station_datum' then 'station_datum'
         when 'local_datum' then 'station_datum'
         else 'unknown'

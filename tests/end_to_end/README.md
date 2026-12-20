@@ -1,7 +1,9 @@
-# End-to-end tests
+# End-to-end evidence
 
-No end-to-end claim is made for the River Severn system at this
-milestone. A valid end-to-end run requires the Docker Compose stack
-(Kafka, PostgreSQL/PostGIS/pgvector, dbt, Neo4j, Streamlit) running
-on a Docker-capable machine, which the current VM is not; service
-integration is unverified until that run is recorded.
+The end-to-end run is recorded in
+`../../docs/DOCKER_INTEGRATION_RUNBOOK.md` and audited in
+`../../ACCEPTANCE.md`: EA ingestion → Kafka API → consumer →
+Postgres/dbt → Neo4j → dashboard, 2026-12-20, via Podman in the
+authoring VM with labelled sandbox deviations. Exact Docker
+Engine/bridge/Apache-Kafka verification remains incomplete, so the
+project is not called done on that criterion.

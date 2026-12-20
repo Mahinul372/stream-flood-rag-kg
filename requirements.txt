@@ -1,7 +1,6 @@
-# Runtime dependencies. Bounds are conservative (current major only);
-# nothing here was install-tested in the VM, where the full stack
-# packages were absent. Pin exact versions after the first verified
-# install on a Docker-capable machine.
+# Runtime dependencies. Bounds are conservative (current major only).
+# Install-verified 2026-12-20 in the Podman app image (Python 3.12);
+# resolved versions are recorded in docs/DOCKER_INTEGRATION_RUNBOOK.md.
 #
 # Python 3.12 (see Dockerfile).
 

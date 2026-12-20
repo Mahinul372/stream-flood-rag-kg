@@ -24,9 +24,10 @@ archive are open under the Open Government Licence; NRFA thresholds
 Bridge bankfull 460 m3/s) are derived values whose raw data must not
 be redistributed; EA Historic Flood Warnings (2006-2026) are OGL;
 IMERG rainfall is an optional, not-yet-validated ablation input.
-Service integration (Kafka/PostgreSQL/PostGIS/pgvector/dbt/Neo4j/
-Streamlit/Docker) is unverified: Docker is unavailable in the VM, so
-the Compose stack is statically validated only.
+Service integration ran 2026-12-20 via Podman in the authoring VM:
+the dashboard read Postgres latest observations and Neo4j
+relationships with health `ok`. Exact Docker verification remains
+incomplete (../ACCEPTANCE.md).
 
 ## Freshness rules (`state.py`)
 
@@ -55,8 +56,8 @@ with an explicit reason:
 - `build_rainfall_view` — EA gauge / NRFA catchment accumulation;
   IMERG labelled as optional ablation when supplied.
 - `build_prediction_view` — next-water-day bankfull/QMED exceedance;
-  while gated (default, until evaluated results are supplied) any
-  probability is discarded.
+  gated by default because no live probability is served (offline
+  evaluated results are shown labelled offline in the app).
 - `build_graph_evidence_view` / `build_rag_evidence_view` — uncited
   answers are suppressed as `insufficient_evidence`.
 - `default_access_blockers` — audit-recorded data-access and
@@ -81,10 +82,8 @@ polls `/_stcore/health`):
 .venv/bin/python scripts/smoke_dashboard.py --server
 ```
 
-Verified 2026-12-20 in the authoring VM: 16/16 checks pass
-(Streamlit 1.68.0, pandas 2.3.3, Python 3.12.3). This is dashboard
-rendering evidence only — Kafka/PostgreSQL/Neo4j/Docker integration
-remains unverified; see `../docs/DOCKER_INTEGRATION_RUNBOOK.md`.
+Headless rendering smoke plus live-container health/data evidence
+are recorded in `../docs/DOCKER_INTEGRATION_RUNBOOK.md`.
 
 Tests: `tests/unit/test_dashboard_state.py` (pure helpers) and
 `tests/unit/test_dashboard_apptest.py` (AppTest smoke; skipped when

@@ -24,8 +24,16 @@ models:
       # Incremental merge into the migration-created tables so the DDL
       # constraints in migrations/003_silver.sql remain authoritative.
       +materialized: incremental
+      # MERGE (not delete+insert): silver.stations is FK-referenced
+      # by threshold_history/river_observations, so deleting a
+      # station row to re-insert it violates those FKs on re-runs.
+      +incremental_strategy: merge
       +schema: silver
-      +on_schema_change: fail
+      # Migration-owned columns (surrogate ids, generated flags,
+      # audit timestamps, PostGIS geometry) intentionally exist only
+      # in the target tables; dbt merges the model columns and the
+      # database fills/defaults/generates the rest.
+      +on_schema_change: ignore
     gold:
       +materialized: view
       +schema: gold

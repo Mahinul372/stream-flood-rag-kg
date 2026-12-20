@@ -3,9 +3,9 @@
 
 The checks verify documentation integrity and claim discipline against
 the audited facts in DATA_AUDIT.md. They do not claim that any live
-service works: service integration is unverified (no Docker in the
-VM), and prediction/RAG metrics must remain marked placeholders until
-real result records are supplied.
+service works beyond the recorded sandbox evidence: exact Docker
+verification remains incomplete, and prediction/RAG metrics are the
+committed offline results with their caveats.
 """
 
 from __future__ import annotations
@@ -119,7 +119,7 @@ def validate() -> list[str]:
         "labelled as replay and never as live",
         "Prediction results (real data",
         "RAG results (2026-12-20)",
-        "Service integration is unverified",
+        "End-to-end stack ran together",
     ]:
         if phrase not in readme:
             errors.append(f"README is missing required status phrase: {phrase!r}")

@@ -33,6 +33,10 @@ reports/private/
 warehouse/target/
 warehouse/dbt_packages/
 profiles.yml
+!warehouse/profiles.yml
+warehouse/.user.yml
+warehouse/logs/
 
 *.log
 .dodsrc
+sandbox-ca.pem

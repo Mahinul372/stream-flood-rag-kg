@@ -81,6 +81,8 @@ See `results/rag/` and `corpus/`.
 
 ## Architecture
 
+![Architecture diagram](docs/architecture.svg)
+
 ```
 EA real-time monitoring ─┐
 EA Hydrology archive ────┤
@@ -106,33 +108,69 @@ Dashboard: [`dashboard/README.md`](dashboard/README.md).
 Progress and report: [`PROGRESS.md`](PROGRESS.md),
 [`REPORT.md`](REPORT.md).
 
-## Verification status
+## Verification status (2026-12-20)
 
-- Unit/contract tests cover the event envelope, streaming
-  producer/consumer fakes, warehouse/dashboard/deployment static
-  artifacts, prediction analysis, RAG grounding and monitoring helpers.
-- Dashboard rendering is verified headlessly: Streamlit AppTest plus
-  a headless server health check pass 16/16 checks
-  (`scripts/smoke_dashboard.py --server`).
-- **Service integration is unverified:** full-stack Docker is
-  unavailable in the VM, so Kafka, PostgreSQL/PostGIS/pgvector, dbt
-  and Neo4j have not been run together there. `docker-compose.yml`
-  is statically validated only; follow
-  `docs/DOCKER_INTEGRATION_RUNBOOK.md` on a Docker-capable machine
-  before any deployment claim.
+Full acceptance audit: [`ACCEPTANCE.md`](ACCEPTANCE.md). Evidence
+record: [`docs/DOCKER_INTEGRATION_RUNBOOK.md`](docs/DOCKER_INTEGRATION_RUNBOOK.md).
+Demo: [`docs/DEMO.md`](docs/DEMO.md).
+
+- **End-to-end stack ran together** in the authoring VM via Podman +
+  podman-compose: EA live-bounded ingestion (5 river stations +
+  duplicate + rainfall + malformed probe) → Kafka API topics
+  (river 7, rainfall 1, flood_reports 0, dead_letter 1 messages) →
+  consumer (received 8, inserted 6, duplicates 1, dead-lettered 1) →
+  PostgreSQL 16.4/PostGIS 3.4.3/pgvector 1.0.0 (migrations 001–007;
+  dbt `PASS=108 WARN=0 ERROR=0`) → Neo4j 5.26.35 (112 nodes /
+  227 edges, APOC 5.26.35) → Streamlit dashboard health `ok` reading
+  warehouse/graph data.
+- **Sandbox deviations, stated plainly:** host networking (bridge
+  netns blocked), Redpanda v24.2.7 for the Kafka API (Apache Kafka
+  3.9 OOMs in that sandbox), and a sandbox-equivalent Postgres image
+  (Buildah volume chown fails there). Exact Docker Engine + bridge
+  networking + Apache Kafka + repo Postgres Dockerfile build remain
+  **incomplete**; the project is therefore not called done.
+- Prediction is evaluated offline only; no live probability is
+  served. RAG vector retrieval is BM25 lexical and the pgvector
+  index uses a hashing embedder; neither is semantic embeddings.
 - No synthetic demo data is presented as observations anywhere;
   synthetic fixtures exist only in unit tests, labelled as such.
 
 ## Running locally
 
+Prerequisites: Docker Engine + Compose v2 (normal route), ~4 GB RAM.
+Ports (127.0.0.1): dashboard 8501, PostgreSQL 5432, Neo4j HTTP 7474 /
+Bolt 7687, Kafka 9092.
+
 ```bash
 cp .env.example .env   # fill local secrets; never commit .env
-docker compose up      # Docker-capable machine required
-streamlit run dashboard/app.py
+docker compose build
+docker compose up -d
+# create topics, run workers/dbt/pgvector/smoke: see docs/DEMO.md
 python3 scripts/validate_phase1.py
 python3 scripts/validate_static.py
 python3 -m unittest discover -s tests/unit
 ```
+
+Repository map: `common/` event contracts, `ingestion/` EA/NRFA
+adapters, `workers/` Kafka ingestion/consumer, `streaming/` topics
+and fakes, `warehouse/` migrations + dbt, `knowledge_graph/` seed +
+Cypher, `corpus/` evidence, `rag/` retrieval/benchmark,
+`prediction/` evaluation, `dashboard/` Streamlit app, `results/`
+metrics/figures, `docs/` architecture/demo/runbook, `tests/` unit +
+env-gated integration tests.
+
+Troubleshooting: if Compose fails on `${POSTGRES_PASSWORD:?}` /
+`${NEO4J_PASSWORD:?}`, fill `.env` locally. If the dashboard shows
+the empty state, the warehouse has no rows yet — run ingestion,
+consumer and dbt from `docs/DEMO.md`. If Kafka topics are missing,
+create them as in the demo. In the restricted sandbox, container
+healthchecks can report `unhealthy` while external probes pass;
+use `scripts/integration_smoke.py` as evidence there.
+
+Licence: GPLv3 (`LICENSE`). EA data is Open Government Licence;
+this uses Environment Agency flood and river level data from the
+real-time data API (Beta). Data from the UK National River Flow
+Archive (derived thresholds only; raw NRFA data is not redistributed).
 
 ## Scope boundaries
 

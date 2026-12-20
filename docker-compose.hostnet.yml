@@ -1,0 +1,99 @@
+# Sandbox override: this VM blocks bridge netns creation
+# (netavark/ioctl EPERM) and keyctl, so services share host network
+# and resolve each other via 127.0.0.1 extra_hosts. On a normal
+# Docker machine use docker-compose.yml alone (bridge network).
+services:
+  kafka:
+    # Apache Kafka 3.9 OOMs in this sandbox (NetworkReceive heap
+    # allocation, even standalone/default heap); Redpanda provides
+    # the same Kafka API here. Main compose keeps Apache Kafka.
+    image: docker.io/redpandadata/redpanda:v24.2.7
+    command: ["redpanda", "start", "--overprovisioned", "--smp", "1",
+              "--memory", "512M", "--reserve-memory", "0M",
+              "--node-id", "0", "--check=false",
+              "--kafka-addr", "PLAINTEXT://127.0.0.1:19092",
+              "--advertise-kafka-addr", "PLAINTEXT://127.0.0.1:19092"]
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "info", "--brokers", "127.0.0.1:19092"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+    network_mode: host
+    mem_limit: "0"  # cgroup memory.max unavailable in sandbox; JVM heaps still capped
+    ports: []
+    volumes:
+      # Redpanda data dir (main Compose volume targets Apache Kafka).
+      - kafka_data:/var/lib/redpanda/data
+    environment:
+      KAFKA_LISTENERS: PLAINTEXT://127.0.0.1:19092,CONTROLLER://127.0.0.1:19093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://127.0.0.1:19092
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@127.0.0.1:19093
+  postgres:
+    image: localhost/stream-flood-rag-kg_postgres:latest
+    network_mode: host
+    mem_limit: "0"  # cgroup memory.max unavailable in sandbox; JVM heaps still capped
+    ports: []
+  neo4j:
+    network_mode: host
+    mem_limit: "0"  # cgroup memory.max unavailable in sandbox; JVM heaps still capped
+    ports: []
+  dashboard:
+    image: localhost/stream-flood-rag-kg_dashboard:latest
+    network_mode: host
+    mem_limit: "0"  # cgroup memory.max unavailable in sandbox; JVM heaps still capped
+    ports: []
+    extra_hosts: ["postgres:127.0.0.1", "neo4j:127.0.0.1", "kafka:127.0.0.1"]
+    environment:
+      POSTGRES_HOST: 127.0.0.1
+      NEO4J_URI: bolt://127.0.0.1:7687
+      KAFKA_BOOTSTRAP_SERVERS: 127.0.0.1:19092
+  ingestion:
+    image: localhost/stream-flood-rag-kg_dashboard:latest
+    # Sandbox bind-mount of the egress-proxy CA is unreadable as the
+    # image's appuser under the mapped-root user namespace; root in
+    # this throwaway sandbox container can read the mounted CA.
+    user: root
+    network_mode: host
+    mem_limit: "0"  # cgroup memory.max unavailable in sandbox; JVM heaps still capped
+    extra_hosts: ["kafka:127.0.0.1"]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: 127.0.0.1:19092
+      https_proxy: ${https_proxy:-}
+      http_proxy: ${http_proxy:-}
+      HTTPS_PROXY: ${https_proxy:-}
+      HTTP_PROXY: ${http_proxy:-}
+      no_proxy: localhost,127.0.0.1,::1
+      NO_PROXY: localhost,127.0.0.1,::1
+      SSL_CERT_FILE: /tmp/ca.pem
+    volumes:
+      - ./sandbox-ca.pem:/tmp/ca.pem:ro
+    depends_on:
+      kafka:
+        condition: service_started
+  consumer:
+    image: localhost/stream-flood-rag-kg_dashboard:latest
+    network_mode: host
+    mem_limit: "0"  # cgroup memory.max unavailable in sandbox; JVM heaps still capped
+    extra_hosts: ["postgres:127.0.0.1", "neo4j:127.0.0.1", "kafka:127.0.0.1"]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: 127.0.0.1:19092
+      POSTGRES_HOST: 127.0.0.1
+      NEO4J_URI: bolt://127.0.0.1:7687
+    depends_on:
+      kafka:
+        condition: service_started
+      postgres:
+        condition: service_started
+      neo4j:
+        condition: service_started
+  dbt:
+    image: localhost/stream-flood-rag-kg_dashboard:latest
+    network_mode: host
+    mem_limit: "0"  # cgroup memory.max unavailable in sandbox; JVM heaps still capped
+    extra_hosts: ["postgres:127.0.0.1"]
+    environment:
+      WAREHOUSE_PGHOST: 127.0.0.1
+    depends_on:
+      postgres:
+        condition: service_started

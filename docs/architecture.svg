@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="sans-serif">
+<rect width="980" height="560" fill="#0f172a"/>
+<text x="490" y="36" fill="#f8fafc" font-size="22" text-anchor="middle" font-weight="bold">River Severn Flood Intelligence — Architecture</text>
+<g font-size="14" fill="#0f172a" text-anchor="middle">
+<rect x="30" y="70" width="200" height="90" rx="10" fill="#bae6fd"/><text x="130" y="100">EA real-time API (OGL)</text><text x="130" y="122">level/flow · rainfall</text><text x="130" y="144">warnings · flood areas</text>
+<rect x="30" y="190" width="200" height="70" rx="10" fill="#bae6fd"/><text x="130" y="218">EA Hydrology archive</text><text x="130" y="240">1921– daily series</text>
+<rect x="30" y="290" width="200" height="70" rx="10" fill="#fde68a"/><text x="130" y="318">NRFA thresholds</text><text x="130" y="340">derived only · raw cached</text>
+<rect x="30" y="390" width="200" height="70" rx="10" fill="#bae6fd"/><text x="130" y="418">Historic warnings +</text><text x="130" y="440">official reports corpus</text>
+<rect x="290" y="150" width="170" height="80" rx="10" fill="#a7f3d0"/><text x="375" y="182">Ingestion worker</text><text x="375" y="204">event envelope</text>
+<rect x="520" y="150" width="180" height="80" rx="10" fill="#fca5a5"/><text x="610" y="176">Kafka (KRaft)</text><text x="610" y="198">river · rainfall</text><text x="610" y="218">reports · dead_letter</text>
+<rect x="290" y="300" width="170" height="80" rx="10" fill="#a7f3d0"/><text x="375" y="332">Consumer worker</text><text x="375" y="354">dedupe · DLQ</text>
+<rect x="520" y="300" width="180" height="110" rx="10" fill="#c4b5fd"/><text x="610" y="330">PostgreSQL</text><text x="610" y="352">PostGIS + pgvector</text><text x="610" y="374">bronze→silver→gold</text><text x="610" y="396">dbt models + tests</text>
+<rect x="760" y="90" width="190" height="80" rx="10" fill="#fbcfe8"/><text x="855" y="122">Neo4j graph</text><text x="855" y="144">112 nodes · 227 edges</text>
+<rect x="760" y="210" width="190" height="80" rx="10" fill="#fbcfe8"/><text x="855" y="242">Hybrid Graph-RAG</text><text x="855" y="264">vector+SQL+graph · cited</text>
+<rect x="760" y="330" width="190" height="80" rx="10" fill="#fbcfe8"/><text x="855" y="362">Prediction</text><text x="855" y="384">next-water-day exceedance</text>
+<rect x="520" y="460" width="430" height="60" rx="10" fill="#e2e8f0"/><text x="735" y="486">Streamlit dashboard</text><text x="735" y="508">stations · thresholds · graph · Ask RAG</text>
+</g>
+<g stroke="#e2e8f0" stroke-width="2" fill="none" marker-end="url(#a)">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#e2e8f0"/></marker></defs>
+<path d="M230,115 L290,180"/><path d="M460,190 L520,190"/><path d="M610,230 L460,320"/>
+<path d="M460,340 L520,350"/><path d="M700,320 L760,140"/><path d="M700,360 L760,250"/>
+<path d="M610,410 L650,460"/><path d="M855,410 L820,460"/><path d="M230,425 L520,380"/>
+</g>
+<text x="490" y="545" fill="#cbd5e1" font-size="12" text-anchor="middle">Montford → Buildwas → Bewdley → Saxons Lode → Haw Bridge (non-tidal) · replay always labelled · IMERG optional ablation</text>
+</svg>

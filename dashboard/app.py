@@ -4,14 +4,13 @@ Streamlit is imported lazily inside :func:`main`, so this module (and the
 pure helpers it uses) can be imported and unit-tested in environments
 without Streamlit installed.
 
-Default behaviour is an honest empty state for the River Severn study
-reach (non-tidal, Montford to Haw Bridge; default station Bewdley): no
-station rows, no rainfall value, no prediction probability, no graph
-relationships, and no RAG answer are shown until real records are
-supplied. There is deliberately **no synthetic demo mode and no demo
-data** in this app; synthetic fixtures exist only in unit tests,
-labelled as such. Service integration is unverified (no Docker in
-the VM); see DATA_AUDIT.md.
+Reads latest station observations from PostgreSQL
+(gold.station_latest_observation + silver.threshold_history) and graph
+relationships from Neo4j when configured via environment; falls back
+to an honest empty state otherwise. Includes an interactive Hybrid
+Graph-RAG question box over the official corpus/graph seed with cited
+extractive answers and insufficient-evidence refusal. No synthetic
+demo data is shown; synthetic fixtures exist only in unit tests.
 
 Run (after installing requirements and on a suitable machine)::
 
@@ -28,10 +27,12 @@ from typing import Any, Optional
 if __package__ in (None, ""):  # pragma: no cover - script-mode shim
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from dashboard.state import FreshnessThresholds
-    from dashboard.view_models import DashboardState, empty_dashboard_state
+    from dashboard.view_models import (DashboardState, build_dashboard_state,
+                                       empty_dashboard_state)
 else:
     from .state import FreshnessThresholds
-    from .view_models import DashboardState, empty_dashboard_state
+    from .view_models import (DashboardState, build_dashboard_state,
+                              empty_dashboard_state)
 
 TITLE = (
     "River Flood Intelligence — River Severn, England "
@@ -72,13 +73,81 @@ def thresholds_from_env(env: Optional[dict] = None) -> FreshnessThresholds:
     )
 
 
-def current_state() -> DashboardState:
-    """State shown by the app today: honestly empty.
+def _station_records_from_postgres():
+    """Latest observations + thresholds from the warehouse, or []."""
+    if not os.environ.get("POSTGRES_PASSWORD"):
+        return []
+    try:
+        import psycopg
+        conn = psycopg.connect(
+            host=os.environ.get("POSTGRES_HOST", "localhost"),
+            port=int(os.environ.get("POSTGRES_PORT", "5432")),
+            dbname=os.environ.get("POSTGRES_DB", "flood_rag"),
+            user=os.environ.get("POSTGRES_USER", "flood_rag"),
+            password=os.environ["POSTGRES_PASSWORD"], connect_timeout=3)
+        rows = conn.execute(
+            """SELECT o.station_id, o.station_name, o.flow_m3s,
+                      o.water_level_m, o.datum, o.observed_at,
+                      o.ingestion_mode,
+                      max(t.threshold_flow_m3s) FILTER
+                        (WHERE t.threshold_type='bankfull') AS bankfull,
+                      max(t.threshold_flow_m3s) FILTER
+                        (WHERE t.threshold_type='qmed') AS qmed,
+                      max(t.threshold_flow_m3s) FILTER
+                        (WHERE t.threshold_type='q05') AS q05
+               FROM gold.station_latest_observation o
+               LEFT JOIN silver.threshold_history t
+                 ON t.station_id = o.station_id
+               GROUP BY o.station_id, o.station_name, o.flow_m3s,
+                        o.water_level_m, o.datum, o.observed_at,
+                        o.ingestion_mode
+               ORDER BY o.station_id""").fetchall()
+        conn.close()
+    except Exception:
+        return []
+    return [{"station_id": r[0], "station_name": r[1],
+             "flow_m3s": float(r[2]) if r[2] is not None else None,
+             "water_level_m": float(r[3]) if r[3] is not None else None,
+             "datum": "mASD (station datum)" if r[4] == "station_datum" else r[4],
+             "observed_at": r[5], "mode": r[6],
+             "bankfull_flow_m3s": float(r[7]) if r[7] is not None else None,
+             "qmed_flow_m3s": float(r[8]) if r[8] is not None else None,
+             "q05_flow_m3s": float(r[9]) if r[9] is not None else None}
+            for r in rows]
 
-    Wiring this to the warehouse/graph/RAG layers supplies real Severn
-    records; until then no rows are fabricated to fill the page.
-    """
-    return empty_dashboard_state()
+
+def _relationships_from_neo4j(limit=25):
+    if not os.environ.get("NEO4J_PASSWORD"):
+        return []
+    try:
+        from neo4j import GraphDatabase
+        driver = GraphDatabase.driver(
+            os.environ.get("NEO4J_URI", "bolt://localhost:7687"),
+            auth=(os.environ.get("NEO4J_USER", "neo4j"),
+                  os.environ["NEO4J_PASSWORD"]),
+            connection_timeout=3)
+        with driver.session() as session:
+            rows = session.run(
+                "MATCH (a)-[r]->(b) RETURN coalesce(a.station_name,"
+                "a.flood_area_name,a.river_name,a.location_name,a.title,"
+                "labels(a)[0]) AS source, type(r) AS relation, "
+                "coalesce(b.station_name,b.flood_area_name,b.river_name,"
+                "b.location_name,b.title,labels(b)[0]) AS target "
+                "LIMIT $limit", limit=limit).data()
+        driver.close()
+        return rows
+    except Exception:
+        return []
+
+
+def current_state() -> DashboardState:
+    """Warehouse/graph-backed state; honest empty state as fallback."""
+    stations = _station_records_from_postgres()
+    relationships = _relationships_from_neo4j()
+    if not stations and not relationships:
+        return empty_dashboard_state()
+    return build_dashboard_state(station_records=stations,
+                                 relationships=relationships)
 
 
 def _render(st: Any, state: DashboardState) -> None:
@@ -113,10 +182,11 @@ def _render(st: Any, state: DashboardState) -> None:
 
     st.header("Monitoring")
     st.write(
-        "No streaming metrics shown: service integration is "
-        "unverified (no Docker in the VM). Throughput, latency, "
-        "consumer-lag, duplicate/malformed-rate, and recovery checks "
-        "are implemented as pure helpers in the monitoring package."
+        "Pipeline: EA ingestion worker -> Kafka topics "
+        "(river_observations / flood_reports / dead_letter) -> "
+        "consumer worker -> PostgreSQL bronze/silver/gold (dbt) + "
+        "Neo4j. Integration evidence: "
+        "docs/DOCKER_INTEGRATION_RUNBOOK.md."
     )
 
     st.header("Station flow vs bankfull / QMED / Q05 thresholds")
@@ -175,6 +245,60 @@ def _render(st: Any, state: DashboardState) -> None:
             st.write(f"- {rel.source} —{rel.relation}→ {rel.target}")
     else:
         st.write(state.graph.reason)
+
+    st.header("Ask Hybrid Graph-RAG (full hybrid configuration)")
+    question = st.text_input(
+        "Question over the official Severn corpus and knowledge graph",
+        value="Which station is upstream of Bewdley?")
+    if st.button("Ask") and question.strip():
+        try:
+            from rag.answer import ExtractiveAnswerComposer
+            from rag.configurations import RetrievalConfig
+            from rag.severn import build_severn_configurations
+            retriever = build_severn_configurations()[
+                RetrievalConfig.D_FULL_HYBRID]
+            evidence = retriever.retrieve(question, top_k=5)
+            answer = ExtractiveAnswerComposer(
+                min_score=0.25).compose(question, evidence)
+            st.write(answer.text)
+            for citation in answer.citations:
+                st.write(f"- [{citation.label}] {citation.title} "
+                         f"({citation.source}) {citation.url or ''}")
+        except Exception as exc:  # honest failure, no fabricated answer
+            st.write(f"RAG unavailable: {exc}")
+
+    st.header("Offline evaluated results (not live serving)")
+    try:
+        import json as _json
+        from pathlib import Path as _Path
+        _root = _Path(__file__).resolve().parents[1]
+        _pred = _json.loads((_root / "results/prediction/metrics.json")
+                            .read_text(encoding="utf-8"))
+        _rag = _json.loads((_root / "results/rag/metrics.json")
+                           .read_text(encoding="utf-8"))
+        st.write(
+            "Prediction (offline, chronological test split; no live "
+            "probability is served): primary next-water-day "
+            "exceedance test average precision gradient boosting "
+            f"{_pred['tasks']['primary']['test']['ml_gradient_boosting']['average_precision']:.3f}, "
+            "logistic "
+            f"{_pred['tasks']['primary']['test']['ml_logistic']['average_precision']:.3f}, "
+            "persistence "
+            f"{_pred['tasks']['primary']['test']['persistence_baseline']['average_precision']:.3f}. "
+            "See results/prediction/README.md for calibration, "
+            "event-blocked and station-held-out caveats.")
+        _acc = {c["config"]: c["answer_accuracy"]
+                for c in _rag["configurations"]}
+        st.write(
+            "Hybrid Graph-RAG benchmark (offline, 40 questions): "
+            f"vector {_acc.get('A_vector')}, vector+SQL "
+            f"{_acc.get('B_vector_sql')}, vector+graph "
+            f"{_acc.get('C_vector_graph')}, full hybrid "
+            f"{_acc.get('D_full_hybrid')} answer accuracy. Vector "
+            "retrieval is sparse BM25 (lexical), not semantic "
+            "embeddings; see results/rag/README.md.")
+    except Exception as exc:
+        st.write(f"Offline results unavailable: {exc}")
 
     st.header("Hybrid Graph-RAG evidence and citations")
     if state.rag.status == "answered":

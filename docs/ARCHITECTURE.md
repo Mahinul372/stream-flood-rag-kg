@@ -4,10 +4,11 @@ Study scope: non-tidal River Severn, Montford to Haw Bridge, England.
 The tidal Gloucester-Sharpness reach is excluded from prediction.
 Default station: Bewdley (EA station reference 2001).
 
-**Verification status:** the stack below is statically validated and
-unit-tested with fakes. Service integration is unverified: Docker is
-unavailable in the VM, so Kafka, PostgreSQL/PostGIS/pgvector, dbt,
-Neo4j and Streamlit have not been run together there.
+**Verification status:** the stack below ran together on
+2026-12-20 via Podman in the authoring VM (host networking,
+Redpanda Kafka API, sandbox-equivalent Postgres image). Exact
+Docker/bridge/Apache-Kafka verification remains incomplete;
+see `../ACCEPTANCE.md` and `architecture.svg`.
 
 ## Data flow
 
@@ -90,5 +91,6 @@ hybrid accuracy is 0.925; see `REPORT.md`.
    values with citation are stored or published.
 5. IMERG is an optional ablation input until validated for the
    Severn; it is never a primary rainfall source here.
-6. No deployment/live-data claim until the Compose stack has run on
-   a Docker-capable machine with recorded results.
+6. No exact-Docker deployment claim until the Compose stack has
+   run on a normal Docker machine with recorded results; sandbox
+   evidence is labelled with its deviations.

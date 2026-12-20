@@ -1,4 +1,5 @@
-{{ config(materialized='incremental', unique_key=['station_id', 'water_day']) }}
+{{ config(materialized='incremental', unique_key=['station_id', 'water_day'], on_schema_change='ignore', incremental_strategy='merge') }}
+-- depends_on: {{ ref('stations') }}
 -- Water-day summary over accepted, non-synthetic observations. Rows
 -- without a source water_day label are excluded rather than bucketed
 -- by a guessed timezone convention.
@@ -47,7 +48,8 @@ select
     d.any_above_bankfull,
     d.any_above_qmed,
     r.rainfall_accumulation_mm,
-    r.rainfall_matching_method
+    r.rainfall_matching_method,
+    now() as computed_at
 from daily d
 left join rain r
   on r.station_id = d.station_id and r.water_day = d.water_day
