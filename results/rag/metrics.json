@@ -10,27 +10,33 @@
     "max_evidence": 5,
     "require_grounding": true,
     "min_coverage": 0.5,
-    "grounding_gate": "future/live intent, named-entity and identifier grounding, content-token coverage (rag.answer.insufficient_evidence_reason)"
+    "grounding_gate": "future/live intent, named-entity, identifier and asked-attribute grounding, content-token coverage (rag.answer.insufficient_evidence_reason)"
   },
-  "vector_model": "sparse BM25 over official-document snippets (lexical, not semantic embeddings)",
+  "vector_models": {
+    "bm25": "sparse BM25 over official-document snippets (lexical baseline; score squash raw/(4+raw))",
+    "semantic": "fastembed ONNX sentence-transformers/all-MiniLM-L6-v2 (384-d, local CPU, raw cosine scores, no calibration tuning)"
+  },
   "answer_scoring": "key-phrase containment in the extractive answer; insufficient-evidence items correct only on refusal",
   "configurations": [
     {
+      "vector_model": "bm25",
       "config": "A_vector",
       "label": "A vector",
       "benchmark_items": 40,
       "top_k": 5,
       "retrieval_precision": 0.085,
       "retrieval_recall": 0.425,
-      "citation_correctness": 0.26,
-      "answer_accuracy": 0.625,
+      "citation_correctness": 0.285,
+      "answer_accuracy": 0.65,
+      "answerable_accuracy": 0.5625,
+      "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.0,
-      "mean_latency_ms": 2.788,
+      "mean_latency_ms": 0.622,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 0.9231,
         "geographic_relationship": 0.0,
-        "insufficient_evidence": 0.875,
+        "insufficient_evidence": 1.0,
         "multi_hop": 0.0,
         "multiple_evidence": 0.0,
         "station": 0.0,
@@ -39,21 +45,24 @@
       }
     },
     {
+      "vector_model": "bm25",
       "config": "B_vector_sql",
       "label": "B vector+SQL",
       "benchmark_items": 40,
       "top_k": 5,
       "retrieval_precision": 0.11,
       "retrieval_recall": 0.5375,
-      "citation_correctness": 0.285,
-      "answer_accuracy": 0.725,
+      "citation_correctness": 0.31,
+      "answer_accuracy": 0.75,
+      "answerable_accuracy": 0.6875,
+      "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.0,
-      "mean_latency_ms": 23.413,
+      "mean_latency_ms": 4.509,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 1.0,
         "geographic_relationship": 0.0,
-        "insufficient_evidence": 0.875,
+        "insufficient_evidence": 1.0,
         "multi_hop": 0.0,
         "multiple_evidence": 0.0,
         "station": 1.0,
@@ -62,21 +71,24 @@
       }
     },
     {
+      "vector_model": "bm25",
       "config": "C_vector_graph",
       "label": "C vector+graph",
       "benchmark_items": 40,
       "top_k": 5,
       "retrieval_precision": 0.19,
       "retrieval_recall": 0.6375,
-      "citation_correctness": 0.365,
-      "answer_accuracy": 0.825,
+      "citation_correctness": 0.39,
+      "answer_accuracy": 0.85,
+      "answerable_accuracy": 0.8125,
+      "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.7778,
-      "mean_latency_ms": 11.448,
+      "mean_latency_ms": 5.184,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 0.9231,
         "geographic_relationship": 1.0,
-        "insufficient_evidence": 0.875,
+        "insufficient_evidence": 1.0,
         "multi_hop": 0.8,
         "multiple_evidence": 1.0,
         "station": 0.0,
@@ -85,27 +97,166 @@
       }
     },
     {
+      "vector_model": "bm25",
       "config": "D_full_hybrid",
       "label": "D full hybrid",
       "benchmark_items": 40,
       "top_k": 5,
       "retrieval_precision": 0.21,
       "retrieval_recall": 0.7375,
-      "citation_correctness": 0.385,
-      "answer_accuracy": 0.925,
+      "citation_correctness": 0.41,
+      "answer_accuracy": 0.95,
+      "answerable_accuracy": 0.9375,
+      "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.7778,
-      "mean_latency_ms": 15.41,
+      "mean_latency_ms": 9.092,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 1.0,
         "geographic_relationship": 1.0,
-        "insufficient_evidence": 0.875,
+        "insufficient_evidence": 1.0,
         "multi_hop": 0.8,
         "multiple_evidence": 1.0,
         "station": 1.0,
         "structured_numerical": 1.0,
         "temporal": 1.0
       }
+    }
+  ],
+  "semantic_configurations": [
+    {
+      "vector_model": "semantic",
+      "config": "A_vector",
+      "label": "A vector",
+      "benchmark_items": 40,
+      "top_k": 5,
+      "retrieval_precision": 0.085,
+      "retrieval_recall": 0.425,
+      "citation_correctness": 0.285,
+      "answer_accuracy": 0.625,
+      "answerable_accuracy": 0.5312,
+      "refusal_accuracy": 1.0,
+      "multi_hop_accuracy": 0.0,
+      "mean_latency_ms": 13.804,
+      "by_question_type": {
+        "comparison": 0.0,
+        "factual": 0.8462,
+        "geographic_relationship": 0.0,
+        "insufficient_evidence": 1.0,
+        "multi_hop": 0.0,
+        "multiple_evidence": 0.0,
+        "station": 0.0,
+        "structured_numerical": 1.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "vector_model": "semantic",
+      "config": "B_vector_sql",
+      "label": "B vector+SQL",
+      "benchmark_items": 40,
+      "top_k": 5,
+      "retrieval_precision": 0.115,
+      "retrieval_recall": 0.55,
+      "citation_correctness": 0.315,
+      "answer_accuracy": 0.775,
+      "answerable_accuracy": 0.7188,
+      "refusal_accuracy": 1.0,
+      "multi_hop_accuracy": 0.2222,
+      "mean_latency_ms": 15.62,
+      "by_question_type": {
+        "comparison": 1.0,
+        "factual": 0.9231,
+        "geographic_relationship": 0.0,
+        "insufficient_evidence": 1.0,
+        "multi_hop": 0.2,
+        "multiple_evidence": 0.0,
+        "station": 1.0,
+        "structured_numerical": 1.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "vector_model": "semantic",
+      "config": "C_vector_graph",
+      "label": "C vector+graph",
+      "benchmark_items": 40,
+      "top_k": 5,
+      "retrieval_precision": 0.185,
+      "retrieval_recall": 0.6125,
+      "citation_correctness": 0.385,
+      "answer_accuracy": 0.8,
+      "answerable_accuracy": 0.75,
+      "refusal_accuracy": 1.0,
+      "multi_hop_accuracy": 0.7778,
+      "mean_latency_ms": 19.648,
+      "by_question_type": {
+        "comparison": 0.0,
+        "factual": 0.7692,
+        "geographic_relationship": 1.0,
+        "insufficient_evidence": 1.0,
+        "multi_hop": 0.8,
+        "multiple_evidence": 1.0,
+        "station": 0.0,
+        "structured_numerical": 1.0,
+        "temporal": 1.0
+      }
+    },
+    {
+      "vector_model": "semantic",
+      "config": "D_full_hybrid",
+      "label": "D full hybrid",
+      "benchmark_items": 40,
+      "top_k": 5,
+      "retrieval_precision": 0.205,
+      "retrieval_recall": 0.7125,
+      "citation_correctness": 0.405,
+      "answer_accuracy": 0.9,
+      "answerable_accuracy": 0.875,
+      "refusal_accuracy": 1.0,
+      "multi_hop_accuracy": 0.7778,
+      "mean_latency_ms": 32.787,
+      "by_question_type": {
+        "comparison": 0.0,
+        "factual": 0.8462,
+        "geographic_relationship": 1.0,
+        "insufficient_evidence": 1.0,
+        "multi_hop": 0.8,
+        "multiple_evidence": 1.0,
+        "station": 1.0,
+        "structured_numerical": 1.0,
+        "temporal": 1.0
+      }
+    }
+  ],
+  "comparison_semantic_vs_bm25": [
+    {
+      "config": "A_vector",
+      "answer_accuracy_delta_semantic_minus_bm25": -0.025,
+      "retrieval_recall_delta": 0.0,
+      "refusal_accuracy_bm25": 1.0,
+      "refusal_accuracy_semantic": 1.0
+    },
+    {
+      "config": "B_vector_sql",
+      "answer_accuracy_delta_semantic_minus_bm25": 0.025,
+      "retrieval_recall_delta": 0.0125,
+      "refusal_accuracy_bm25": 1.0,
+      "refusal_accuracy_semantic": 1.0
+    },
+    {
+      "config": "C_vector_graph",
+      "answer_accuracy_delta_semantic_minus_bm25": -0.05,
+      "retrieval_recall_delta": -0.025,
+      "refusal_accuracy_bm25": 1.0,
+      "refusal_accuracy_semantic": 1.0
+    },
+    {
+      "config": "D_full_hybrid",
+      "answer_accuracy_delta_semantic_minus_bm25": -0.05,
+      "retrieval_recall_delta": -0.025,
+      "refusal_accuracy_bm25": 1.0,
+      "refusal_accuracy_semantic": 1.0
     }
   ],
   "sample_answers_full_hybrid": [
@@ -248,13 +399,22 @@
       "sufficient": false,
       "refusal_reason": "question asks for a current/live state but no retrieved evidence is a timestamped observation",
       "citations": []
+    },
+    {
+      "item_id": "severn-40",
+      "question": "How many people were evacuated from Worcester during Storm Dennis?",
+      "answer": "Insufficient evidence to answer this question from the retrieved sources. Reason: asked attribute term 'evacuat' does not appear in the retrieved evidence.",
+      "sufficient": false,
+      "refusal_reason": "asked attribute term 'evacuat' does not appear in the retrieved evidence",
+      "citations": []
     }
   ],
+  "sample_vector_model": "bm25",
   "limitations": [
-    "40 hand-authored questions over a 21-document snippet corpus; not a generalisation estimate.",
+    "40 hand-authored questions over a 21-document snippet corpus; not a generalisation estimate. Accuracy differences of one question are 0.025 and not significant.",
     "Modality separation by design: structured station/flood-area facts exist only in the SQL pool and relationship facts only as graph edge evidence, so B/C/D gains partly measure coverage, not ranking quality alone.",
-    "BM25 is lexical; paraphrase/semantic retrieval is untested. No LLM synthesis: answers are verbatim excerpts with citations.",
-    "Insufficient-evidence refusal is a lexical grounding gate (future/live intent, named-entity and identifier grounding, content-token coverage), not semantic entailment: 7 of 8 insufficient-evidence items are refused in every configuration, but severn-40 (an unsupported evacuation count for a well-documented storm) still passes the gate and is answered wrongly in every configuration.",
+    "Semantic scores are raw MiniLM cosines merged against SQL/graph scores without calibration tuning; on this small all-flood corpus cosines run high, so semantic chunks can displace structured/graph gold evidence in the hybrid merge. No LLM synthesis: answers are verbatim excerpts with citations.",
+    "Insufficient-evidence refusal is a lexical grounding gate (future/live intent, named-entity and identifier grounding, asked-attribute grounding, content-token coverage), not semantic entailment. The asked-attribute check refuses a question whose counted entity/predicate or named attribute does not appear in the retrieved evidence (e.g. an evacuation count for a well-documented storm), which the entity terms alone would otherwise ground.",
     "Retrieval precision is low because top-k=5 is always filled and gold sets are small (usually one evidence id); precision/recall for empty-gold insufficient-evidence items score 1 only when nothing is retrieved, so they depress both means even when refusal is correct. Citation correctness counts a refusal on an empty-gold item as 1 and a refusal on an answerable item as 0.",
     "Latency is in-memory Python on this shared VM with large run-to-run variance; not a serving claim."
   ]

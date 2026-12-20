@@ -51,10 +51,14 @@ def _rank(scored: list[Evidence], top_k: int) -> list[Evidence]:
 class InMemoryVectorRetriever:
     """Vector retrieval over supplied chunks.
 
-    ``scoring="hash_embedding"`` uses the deterministic test embedder by
-    default (contract tests only); pass a real :class:`Embedder` for real
-    use.  ``scoring="lexical"`` uses token-overlap.  Either way this is an
-    in-memory stand-in for pgvector, labelled as such.
+    ``scoring="embedding"`` (alias ``"hash_embedding"``) ranks by cosine
+    similarity over an :class:`Embedder` -- the deterministic test
+    embedder by default (contract tests only), or a real semantic
+    embedder such as ``FastEmbedEmbedder`` when passed in.
+    ``scoring="lexical"`` uses token-overlap.  Either way this is an
+    in-memory stand-in for pgvector, labelled as such.  Scores are raw
+    cosine similarities (no calibration squash), so hybrid merges see
+    the same [0, 1]-ish relevance scale as the other retrievers.
     """
 
     def __init__(
@@ -62,10 +66,10 @@ class InMemoryVectorRetriever:
         documents: Sequence[Evidence],
         *,
         embedder: Embedder | None = None,
-        scoring: str = "hash_embedding",
+        scoring: str = "embedding",
         min_score: float = 0.0,
     ) -> None:
-        if scoring not in ("hash_embedding", "lexical"):
+        if scoring not in ("embedding", "hash_embedding", "lexical"):
             raise ValueError(f"unknown scoring {scoring!r}")
         for document in documents:
             if document.source_kind is not SourceKind.VECTOR:
@@ -81,7 +85,7 @@ class InMemoryVectorRetriever:
         self._min_score = min_score
         self._embedder = embedder or DeterministicTestEmbedder()
         self._vectors: list[list[float]] = []
-        if scoring == "hash_embedding" and self._documents:
+        if scoring != "lexical" and self._documents:
             self._vectors = self._embedder.embed([d.text for d in self._documents])
             validate_embeddings(
                 self._vectors,

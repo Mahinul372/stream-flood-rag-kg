@@ -17,9 +17,11 @@ restricted), and EA Historic Flood Warnings 2006–2026 (OGL) as the
 evidence corpus. Rainfall features come from EA gauges and NRFA
 catchment series; IMERG is an optional ablation input, not yet
 validated. The prediction task is next-water-day bankfull/QMED
-exceedance. The full stack ran together on 2026-12-20 via Podman
-in the authoring VM with documented sandbox deviations; exact
-Docker/Apache-Kafka deployment remains incomplete (ACCEPTANCE.md).
+exceedance, with live serving from a JSON logistic artifact. The
+full stack ran together on 2026-12-20 via Podman + Apache Kafka in
+the authoring VM with documented sandbox deviations; exact Docker
+Engine container/bridge execution remains incomplete
+(ACCEPTANCE.md).
 
 ## Data foundations
 
@@ -48,9 +50,9 @@ inventory: `data_source_inventory.csv`. Audit detail:
 - **Streaming:** Kafka topics `river_observations`,
   `rainfall_observations`, `flood_reports`, `dead_letter`, with
   retry, deduplication and dead-letter quarantine. Verified
-  2026-12-20 through the Kafka API in the sandbox (Redpanda;
-  Apache Kafka OOMs there): duplicate counted once, malformed
-  probe dead-lettered.
+  2026-12-20 end-to-end on Apache Kafka 3.9.0 in the sandbox
+  (host networking, IPv4-stack override): duplicate counted once,
+  malformed probe dead-lettered, integration smoke failures [].
 - **Warehouse:** PostgreSQL + PostGIS + pgvector, bronze/silver/gold
   with dbt models and singular tests. Thresholds are dated history;
   missing stays NULL; gold feature views enforce rainfall
@@ -62,12 +64,15 @@ inventory: `data_source_inventory.csv`. Audit detail:
   suppressed.
 - **Dashboard:** Streamlit, Severn defaults (Bewdley; Montford to Haw
   Bridge), flow vs bankfull/QMED/Q05 table from Postgres, Neo4j
-  relationships, Hybrid Graph-RAG question box, offline results
-  labelled offline, no synthetic demo data, no live probability.
+  relationships, Hybrid Graph-RAG question box, live prediction
+  panel (calibrated probability, threshold, model version, data
+  freshness, insufficient-data state), offline results labelled
+  offline, no synthetic demo data.
 - **Deployment:** Docker Compose (Kafka KRaft, PostgreSQL/PostGIS/
   pgvector, Neo4j, dashboard; profile-gated real workers + dbt).
-  Ran via Podman/podman-compose in the sandbox; exact Docker run
-  incomplete.
+  Ran via Podman/podman-compose + Apache Kafka in the sandbox;
+  exact Docker Engine container/bridge run incomplete
+  (sandbox-blocked, ACCEPTANCE.md).
 
 ## Prediction results
 
@@ -98,13 +103,14 @@ threshold is a fixed 0.5 fallback. See `results/prediction/`.
 45 evidence chunks, 79 structured facts, 112-node/227-edge graph
 seed, 40-question verified benchmark (9 multi-hop,
 8 insufficient-evidence), top-k=5, extractive cited answers.
-Answer accuracy: vector 0.625, vector+SQL 0.725, vector+graph
-0.825, full hybrid 0.925; hybrid precision 0.210, recall 0.738,
-citation correctness 0.385, multi-hop 0.778, mean latency 15.41 ms
-(shared-VM timing, not a serving claim). A generic lexical grounding
-gate now refuses 7 of 8 insufficient-evidence questions in every
-configuration; the remaining unsupported-attribute case still passes
-and is answered wrongly. Historic Flood Warnings aggregates (July
+Answer accuracy (BM25 vector model): vector 0.650, vector+SQL
+0.750, vector+graph 0.850, full hybrid 0.950; multi-hop 0.778.
+A generic asked-attribute grounding gate refuses 8 of 8
+insufficient-evidence questions in every configuration. Semantic
+MiniLM embeddings (fastembed ONNX, 384-d) are integrated, the
+pgvector index is rebuilt semantic (45/45 chunks), and the same
+benchmark gives 0.625/0.775/0.800/0.900 — honestly worse in the
+hybrid merge, so BM25 remains the default vector model. Historic Flood Warnings aggregates (July
 2026 edition, OGL) cover 1,368 messages across 59 of the 64 current
 River Severn flood-area codes; rows are messages, not events.
 See `results/rag/` and `corpus/`.
@@ -122,9 +128,11 @@ See `results/rag/` and `corpus/`.
   duplicates 1, dead-lettered 1; migrations 001–007; dbt
   PASS=108; Neo4j 112 nodes / 227 edges; pgvector 45 evidence
   chunks; dashboard health ok. See runbook + ACCEPTANCE.md.
-- **Incomplete:** exact Docker Engine/bridge/Apache Kafka/repo
-  Postgres Dockerfile verification; live prediction serving;
-  semantic embeddings; IMERG validation.
+- **Incomplete:** exact Docker Engine container/bridge execution
+  and exact repo Postgres Dockerfile `docker build` (sandbox
+  setns/netlink EPERM; needs a normal Docker machine). IMERG
+  remains an unvalidated optional ablation, not a completion-bar
+  item under the Severn adaptation.
 
 ## Limitations
 

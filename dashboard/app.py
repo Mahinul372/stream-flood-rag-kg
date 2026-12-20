@@ -7,7 +7,15 @@ without Streamlit installed.
 Reads latest station observations from PostgreSQL
 (gold.station_latest_observation + silver.threshold_history) and graph
 relationships from Neo4j when configured via environment; falls back
-to an honest empty state otherwise. Includes an interactive Hybrid
+to an honest empty state otherwise. The prediction panel serves the
+exported logistic artifact (results/prediction/serving_model.json)
+from complete-water-day inputs: source from
+PREDICTION_SERVING_SOURCE (warehouse | ea_realtime | ea_hydrology;
+default warehouse when POSTGRES_* is configured, otherwise the panel
+is gated). EA sources fetch over the network on render, so they are
+explicit opt-in; PREDICTION_CACHE_DIR enables the bounded response
+cache. Stale/missing core inputs show insufficient-data, never a
+fabricated probability. Includes an interactive Hybrid
 Graph-RAG question box over the official corpus/graph seed with cited
 extractive answers and insufficient-evidence refusal. No synthetic
 demo data is shown; synthetic fixtures exist only in unit tests.
@@ -140,14 +148,127 @@ def _relationships_from_neo4j(limit=25):
         return []
 
 
+def _prediction_record():
+    """Live serving record for the default station, or None if gated.
+
+    Source selection: PREDICTION_SERVING_SOURCE wins; otherwise the
+    warehouse when POSTGRES_PASSWORD is configured (fast, local);
+    otherwise gated (no network fetch is sprung on the reader).
+    Fetch/serve failures degrade to an insufficient-data record with
+    the reason, never to an invented probability.
+    """
+    source = os.environ.get("PREDICTION_SERVING_SOURCE", "").strip().lower()
+    if not source:
+        source = "warehouse" if os.environ.get("POSTGRES_PASSWORD") else ""
+    if source not in ("warehouse", "ea_realtime", "ea_hydrology"):
+        return None
+    station_key = os.environ.get(
+        "PREDICTION_STATION", "bewdley").strip().lower() or "bewdley"
+    try:
+        from datetime import datetime, timedelta, timezone
+
+        from prediction.serving import (
+            LOOKBACK_DAYS,
+            current_water_day,
+            fetch_ea_hydrology_series,
+            fetch_ea_realtime_series,
+            load_artifact,
+            serve_from_daily_series,
+            warehouse_daily_series,
+        )
+
+        artifact = load_artifact(
+            os.environ.get("PREDICTION_ARTIFACT") or None)
+        fetch_started = datetime.now(timezone.utc)
+        notes = []
+        http = None
+        cache_dir = os.environ.get("PREDICTION_CACHE_DIR")
+        if cache_dir and source != "warehouse":
+            from ingestion.http_client import BoundedHttpClient
+            http = BoundedHttpClient(
+                cache_dir=cache_dir, cache_ttl_days=1,
+                timeout_seconds=20.0, max_retries=1)
+        if source == "warehouse":
+            import psycopg
+            from ingestion.severn import SEVERN_STATIONS
+            station = next(s for s in SEVERN_STATIONS
+                           if s.key == station_key)
+            ids = [station.ea_realtime_id]
+            if station.upstream_key:
+                ids.append(next(s.ea_realtime_id for s in SEVERN_STATIONS
+                                if s.key == station.upstream_key))
+            feature_day = current_water_day(fetch_started) - timedelta(days=1)
+            conn = psycopg.connect(
+                host=os.environ.get("POSTGRES_HOST", "localhost"),
+                port=int(os.environ.get("POSTGRES_PORT", "5432")),
+                dbname=os.environ.get("POSTGRES_DB", "flood_rag"),
+                user=os.environ.get("POSTGRES_USER", "flood_rag"),
+                password=os.environ["POSTGRES_PASSWORD"],
+                connect_timeout=3)
+            try:
+                cursor = conn.execute(
+                    """SELECT station_id, water_day, observation_count,
+                              mean_flow_m3s, max_flow_m3s
+                       FROM gold.station_daily_summary
+                       WHERE station_id = ANY(%s)
+                         AND water_day BETWEEN %s AND %s
+                       ORDER BY station_id, water_day""",
+                    (ids, feature_day - timedelta(days=LOOKBACK_DAYS),
+                     feature_day))
+                columns = [d.name for d in cursor.description]
+                rows = [dict(zip(columns, row))
+                        for row in cursor.fetchall()]
+            finally:
+                conn.close()
+            issue_time = datetime.now(timezone.utc)
+            series = warehouse_daily_series(rows, fetched_at=issue_time)
+            if not rows:
+                notes.append(
+                    "gold.station_daily_summary returned no rows for "
+                    "this station/upstream in the lookback window; "
+                    "EA real-time serving is available via "
+                    "PREDICTION_SERVING_SOURCE=ea_realtime or "
+                    "scripts/serve_prediction.py.")
+        elif source == "ea_hydrology":
+            series = fetch_ea_hydrology_series(
+                station_key, issue_time=fetch_started, http=http)
+            issue_time = datetime.now(timezone.utc)
+        else:
+            series, notes = fetch_ea_realtime_series(
+                station_key, issue_time=fetch_started, http=http)
+            issue_time = datetime.now(timezone.utc)
+        result = serve_from_daily_series(
+            artifact, series, station_key=station_key,
+            issue_time=issue_time, source=source)
+        record = result.as_dict()
+        record["task"] = (
+            "next_water_day_primary_bankfull_qmed_exceedance")
+        record["station_id"] = station_key
+        record["issue_time"] = result.issue_time
+        record["source_notes"] = notes
+        return record
+    except Exception as exc:  # honest degradation, no fabricated value
+        return {
+            "status": "insufficient_data",
+            "task": "next_water_day_primary_bankfull_qmed_exceedance",
+            "station_id": station_key,
+            "station_name": station_key,
+            "source": source,
+            "reasons": [f"Prediction serving failed: {exc}"],
+        }
+
+
 def current_state() -> DashboardState:
     """Warehouse/graph-backed state; honest empty state as fallback."""
     stations = _station_records_from_postgres()
     relationships = _relationships_from_neo4j()
-    if not stations and not relationships:
+    prediction = _prediction_record()
+    if not stations and not relationships and prediction is None:
         return empty_dashboard_state()
-    return build_dashboard_state(station_records=stations,
-                                 relationships=relationships)
+    return build_dashboard_state(
+        station_records=stations, relationships=relationships,
+        prediction_record=prediction,
+        prediction_gated=prediction is None)
 
 
 def _render(st: Any, state: DashboardState) -> None:
@@ -227,16 +348,49 @@ def _render(st: Any, state: DashboardState) -> None:
         st.write(state.rainfall.reason)
 
     st.header("Next-water-day bankfull/QMED exceedance prediction")
-    if state.prediction.available:
+    prediction = state.prediction
+    if prediction.available:
         st.metric(
-            "Probability of exceedance on the next water day "
-            f"({state.prediction.task})",
-            state.prediction.probability,
+            f"Calibrated probability of primary exceedance at "
+            f"{prediction.station_name} on water day "
+            f"{prediction.label_day or 'next'}",
+            (f"{prediction.probability:.2%}"
+             if prediction.probability >= 0.0001
+             else f"{prediction.probability:.2e}"),
         )
+        details = []
+        if prediction.operating_threshold is not None:
+            details.append(
+                f"operating threshold "
+                f"{prediction.operating_threshold:.2%} "
+                f"({'above' if prediction.above_operating_threshold else 'below'} "
+                "threshold)")
+        if prediction.model_version:
+            details.append(f"model {prediction.model_version}")
+        if prediction.source:
+            details.append(f"source {prediction.source}")
+        if prediction.feature_day:
+            details.append(
+                f"feature water day {prediction.feature_day} "
+                "(complete water days only)")
+        if prediction.issue_time is not None:
+            details.append(
+                f"issued {prediction.issue_time.isoformat()}")
+        if details:
+            st.caption(" · ".join(details))
+        st.write(prediction.reason)
     else:
-        st.write(state.prediction.reason)
-        for item in state.prediction.blockers:
+        st.write(prediction.reason)
+        for item in prediction.blockers:
             st.write(f"- {item}")
+        if prediction.model_version or prediction.source:
+            st.caption(
+                f"model {prediction.model_version or 'unknown'} · "
+                f"source {prediction.source or 'unconfigured'} · "
+                f"operating threshold "
+                f"{prediction.operating_threshold}")
+    for warning in prediction.warnings:
+        st.write(f"- Warning: {warning}")
 
     st.header("Knowledge graph evidence")
     if state.graph.available:
@@ -277,8 +431,9 @@ def _render(st: Any, state: DashboardState) -> None:
         _rag = _json.loads((_root / "results/rag/metrics.json")
                            .read_text(encoding="utf-8"))
         st.write(
-            "Prediction (offline, chronological test split; no live "
-            "probability is served): primary next-water-day "
+            "Prediction (offline protocol model, chronological test "
+            "split; the panel above serves the refit artifact): "
+            "primary next-water-day "
             "exceedance test average precision gradient boosting "
             f"{_pred['tasks']['primary']['test']['ml_gradient_boosting']['average_precision']:.3f}, "
             "logistic "

@@ -91,11 +91,65 @@ Beyond pooled AP/F1, each task reports (`prediction/analysis.py`):
 Test rows are never used for fitting, threshold/calibration
 selection, or hyperparameter choice.
 
+## Live serving
+
+The primary-task logistic model is exported as JSON weights
+(`../results/prediction/serving_model.json`, model version
+`severn-primary-logistic-1.0.0`, ~9.6 KB, Git-safe: weights,
+medians/means/scales, Platt parameters, operating threshold and the
+published NRFA station thresholds; no raw NRFA data). Inference is
+pure stdlib math in `serving.py`; features reuse `features.py`
+unchanged, so serving/training parity is by construction.
+
+Training/selection discipline for the artifact: operating threshold
+(max F1, raw score 0.9435) and Platt calibration
+(`p_cal = sigmoid(1.1838*logit(p_raw) - 3.8533)`; calibrated
+operating threshold 0.3727) were selected on the validation split
+using a train-only model, then the served weights were refit on
+train+validation (34,996 primary-labelled rows, label days
+1990-10-01..2019-09-16, 749 positives). Embargo rows are excluded
+and the test split was not used for fitting or selection; test
+metrics in the artifact are the offline protocol model's, labelled
+as reference skill, not artifact test metrics. The class-weighted
+raw score is not a probability — the Platt-calibrated value is the
+served probability. Regeneration is deterministic (Newton solver,
+no timestamp in the artifact) and byte-identical from the same
+derived dataset.
+
+Serving inputs are complete water days up to the feature day
+(label day − 1), each with an availability timestamp; inputs after
+the feature day or available after the issue time are rejected as
+leakage, and stale/missing core inputs return `insufficient_data`
+with reasons — a past label day is never presented as live.
+Verified source state on 2026-12-20:
+
+- `ea_realtime` (default in the CLI): EA real-time 15-minute flow
+  aggregated to complete water days (≥90% of 96 readings required;
+  partial current day dropped). Provisional/unqualified, unlike the
+  qualified training series. Level is excluded because real-time
+  level (mASD) datum differs from the EA Hydrology daily-max level
+  used in training, so level features are missing-indicator +
+  median-imputed. Haw Bridge publishes no real-time flow measure
+  (level only) and is insufficient-data on this source. The other
+  four stations served on 2026-12-20 (feature day 2026-12-19, label
+  day 2026-12-20; Bewdley calibrated probability 1.7e-9, below the
+  0.3727 threshold — flow was well below bankfull/QMED).
+- `ea_hydrology`: training-identical qualified daily series, but
+  daily-max flow/level lagged to water day 2026-11-09/10 and
+  daily-mean flow to 2026-12-18 when checked, so it correctly
+  returns insufficient-data for the current label day.
+- `warehouse`: `gold.station_daily_summary` water-day aggregates
+  (level excluded, same datum reason). The table was empty when
+  checked on 2026-12-20, so this returns insufficient-data until
+  dbt populates complete water days.
+
 ## Reproduce
 
 ```bash
 python3 scripts/build_dataset.py     # EA Hydrology + NRFA thresholds -> data/processed/
 python3 scripts/run_prediction.py    # -> results/prediction/
+.venv/bin/python scripts/train_serving_model.py   # -> results/prediction/serving_model.json
+.venv/bin/python scripts/serve_prediction.py --station bewdley --source ea_realtime
 ```
 
 Raw API responses are cached under `data/cache/` (must stay

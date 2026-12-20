@@ -68,13 +68,14 @@ threshold is a fixed 0.5 fallback. See `results/prediction/`.
 45 evidence chunks, 79 structured facts, 112-node/227-edge graph
 seed, 40-question verified benchmark (9 multi-hop,
 8 insufficient-evidence), top-k=5, extractive cited answers.
-Answer accuracy: vector 0.625, vector+SQL 0.725, vector+graph
-0.825, full hybrid 0.925; hybrid precision 0.210, recall 0.738,
-citation correctness 0.385, multi-hop 0.778, mean latency 15.41 ms
-(shared-VM timing, not a serving claim). A generic lexical grounding
-gate now refuses 7 of 8 insufficient-evidence questions in every
-configuration; the remaining unsupported-attribute case still passes
-and is answered wrongly. Historic Flood Warnings aggregates (July
+Answer accuracy (BM25 vector model): vector 0.650, vector+SQL
+0.750, vector+graph 0.850, full hybrid 0.950; multi-hop 0.778.
+A generic asked-attribute grounding gate refuses 8 of 8
+insufficient-evidence questions in every configuration. Semantic
+MiniLM embeddings (fastembed ONNX, 384-d) are integrated, the
+pgvector index is rebuilt semantic (45/45 chunks), and the same
+benchmark gives 0.625/0.775/0.800/0.900 — honestly worse in the
+hybrid merge, so BM25 remains the default vector model. Historic Flood Warnings aggregates (July
 2026 edition, OGL) cover 1,368 messages across 59 of the 64 current
 River Severn flood-area codes; rows are messages, not events.
 See `results/rag/` and `corpus/`.
@@ -115,23 +116,24 @@ record: [`docs/DOCKER_INTEGRATION_RUNBOOK.md`](docs/DOCKER_INTEGRATION_RUNBOOK.m
 Demo: [`docs/DEMO.md`](docs/DEMO.md).
 
 - **End-to-end stack ran together** in the authoring VM via Podman +
-  podman-compose: EA live-bounded ingestion (5 river stations +
-  duplicate + rainfall + malformed probe) → Kafka API topics
-  (river 7, rainfall 1, flood_reports 0, dead_letter 1 messages) →
-  consumer (received 8, inserted 6, duplicates 1, dead-lettered 1) →
-  PostgreSQL 16.4/PostGIS 3.4.3/pgvector 1.0.0 (migrations 001–007;
-  dbt `PASS=108 WARN=0 ERROR=0`) → Neo4j 5.26.35 (112 nodes /
-  227 edges, APOC 5.26.35) → Streamlit dashboard health `ok` reading
-  warehouse/graph data.
-- **Sandbox deviations, stated plainly:** host networking (bridge
-  netns blocked), Redpanda v24.2.7 for the Kafka API (Apache Kafka
-  3.9 OOMs in that sandbox), and a sandbox-equivalent Postgres image
-  (Buildah volume chown fails there). Exact Docker Engine + bridge
-  networking + Apache Kafka + repo Postgres Dockerfile build remain
-  **incomplete**; the project is therefore not called done.
-- Prediction is evaluated offline only; no live probability is
-  served. RAG vector retrieval is BM25 lexical and the pgvector
-  index uses a hashing embedder; neither is semantic embeddings.
+  podman-compose with **Apache Kafka 3.9.0** (the earlier "OOM" was
+  sandbox IPv6 TCP interception, fixed by an IPv4-stack override):
+  EA live ingestion → Kafka topics → consumer (duplicate +
+  malformed handling proven) → PostgreSQL 16.4/PostGIS 3.4.3/
+  pgvector 1.0.0 (migrations 001–007; dbt `PASS=108`) → Neo4j
+  5.26.35 (112 nodes / 227 edges) → dashboard health `ok` with a
+  live prediction panel; integration smoke failures [].
+- **Live prediction serving:** JSON logistic artifact
+  (`severn-primary-logistic-1.0.0`), EA real-time feature builder
+  with availability timestamps and leakage guard, calibrated
+  probability + threshold + freshness in the dashboard, and an
+  explicit insufficient-data state instead of fabricated inputs.
+- **Sandbox deviation, stated plainly:** host networking (bridge
+  netns blocked) and a sandbox-equivalent Postgres image. Docker
+  Engine's daemon runs in the VM but container/bridge execution is
+  blocked by the sandbox (setns/netlink EPERM); exact Docker +
+  bridge + repo Postgres Dockerfile build remain **incomplete**,
+  so the project is not called done (ACCEPTANCE.md).
 - No synthetic demo data is presented as observations anywhere;
   synthetic fixtures exist only in unit tests, labelled as such.
 

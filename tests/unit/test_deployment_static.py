@@ -48,6 +48,23 @@ class ComposeStructureTests(unittest.TestCase):
         self.assertEqual(env["KAFKA_PROCESS_ROLES"], "broker,controller")
         self.assertIn("KAFKA_CONTROLLER_QUORUM_VOTERS", env)
         self.assertNotIn("KAFKA_ZOOKEEPER_CONNECT", env)
+        # Without KAFKA_LOG_DIRS the image defaults log.dirs to
+        # /tmp/kafka-logs and the kafka_data volume stays empty.
+        self.assertEqual(env["KAFKA_LOG_DIRS"], "/var/lib/kafka/data")
+        self.assertIn(
+            "kafka_data:/var/lib/kafka/data",
+            self.services["kafka"]["volumes"],
+        )
+
+    def test_apache_kafka_sandbox_override_forces_ipv4(self):
+        # Sandbox intercepts IPv6/v4-mapped TCP with a banner whose
+        # first 4 bytes Kafka reads as a 1.8 GB response length.
+        override = yaml.safe_load(
+            (ROOT / "docker-compose.apache-kafka.yml").read_text()
+        )
+        env = override["services"]["kafka"]["environment"]
+        self.assertIn("preferIPv4Stack=true", env["KAFKA_OPTS"])
+        self.assertEqual(env["KAFKA_LOG_DIRS"], "/var/lib/kafka/data")
 
     def test_healthchecks_on_long_running_services(self):
         for name in ("kafka", "postgres", "neo4j", "dashboard"):
@@ -101,6 +118,10 @@ class DeploymentFileTests(unittest.TestCase):
         text = (ROOT / "docker" / "postgres" / "Dockerfile").read_text().lower()
         self.assertIn("postgis", text)
         self.assertIn("pgvector", text)
+        # 16-3.4 is bullseye-based and PGDG removed bullseye-pgdg,
+        # so its apt-get update now 404s on any machine.
+        self.assertIn("from postgis/postgis:16-3.7", text)
+        self.assertNotIn("from postgis/postgis:16-3.4", text)
         init = (ROOT / "docker" / "postgres" / "init" / "01_extensions.sql").read_text()
         self.assertIn("CREATE EXTENSION IF NOT EXISTS postgis", init)
         self.assertIn("CREATE EXTENSION IF NOT EXISTS vector", init)

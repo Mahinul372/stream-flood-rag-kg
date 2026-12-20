@@ -27,6 +27,9 @@ pandas>=2.2,<3
 scikit-learn>=1.5,<2
 numpy>=1.26,<3
 
+# Semantic embeddings (ONNX MiniLM; BM25 remains default vector model)
+fastembed>=0.4,<1
+
 # HTTP clients / config (EA data is OGL; NRFA raw data restricted)
 requests>=2.32,<3
 python-dotenv>=1.0,<2

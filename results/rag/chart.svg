@@ -30,23 +30,23 @@
 <rect x="328.4" y="134.0" width="25.8" height="236.0" fill="#7d3c98"/>
 <text x="341.3" y="130.0" text-anchor="middle" font-family="sans-serif" font-size="10">0.74</text>
 <text x="298.0" y="390" text-anchor="middle" font-family="sans-serif" font-size="12">retrieval recall</text>
-<rect x="389.2" y="286.8" width="25.8" height="83.2" fill="#7f8c8d"/>
-<text x="402.1" y="282.8" text-anchor="middle" font-family="sans-serif" font-size="10">0.26</text>
-<rect x="419.6" y="278.8" width="25.8" height="91.2" fill="#2471a3"/>
-<text x="432.5" y="274.8" text-anchor="middle" font-family="sans-serif" font-size="10">0.28</text>
-<rect x="450.0" y="253.2" width="25.8" height="116.8" fill="#229954"/>
-<text x="462.9" y="249.2" text-anchor="middle" font-family="sans-serif" font-size="10">0.36</text>
-<rect x="480.4" y="246.8" width="25.8" height="123.2" fill="#7d3c98"/>
-<text x="493.3" y="242.8" text-anchor="middle" font-family="sans-serif" font-size="10">0.39</text>
+<rect x="389.2" y="278.8" width="25.8" height="91.2" fill="#7f8c8d"/>
+<text x="402.1" y="274.8" text-anchor="middle" font-family="sans-serif" font-size="10">0.28</text>
+<rect x="419.6" y="270.8" width="25.8" height="99.2" fill="#2471a3"/>
+<text x="432.5" y="266.8" text-anchor="middle" font-family="sans-serif" font-size="10">0.31</text>
+<rect x="450.0" y="245.2" width="25.8" height="124.8" fill="#229954"/>
+<text x="462.9" y="241.2" text-anchor="middle" font-family="sans-serif" font-size="10">0.39</text>
+<rect x="480.4" y="238.8" width="25.8" height="131.2" fill="#7d3c98"/>
+<text x="493.3" y="234.8" text-anchor="middle" font-family="sans-serif" font-size="10">0.41</text>
 <text x="450.0" y="390" text-anchor="middle" font-family="sans-serif" font-size="12">citation correctness</text>
-<rect x="541.2" y="170.0" width="25.8" height="200.0" fill="#7f8c8d"/>
-<text x="554.1" y="166.0" text-anchor="middle" font-family="sans-serif" font-size="10">0.62</text>
-<rect x="571.6" y="138.0" width="25.8" height="232.0" fill="#2471a3"/>
-<text x="584.5" y="134.0" text-anchor="middle" font-family="sans-serif" font-size="10">0.72</text>
-<rect x="602.0" y="106.0" width="25.8" height="264.0" fill="#229954"/>
-<text x="614.9" y="102.0" text-anchor="middle" font-family="sans-serif" font-size="10">0.82</text>
-<rect x="632.4" y="74.0" width="25.8" height="296.0" fill="#7d3c98"/>
-<text x="645.3" y="70.0" text-anchor="middle" font-family="sans-serif" font-size="10">0.93</text>
+<rect x="541.2" y="162.0" width="25.8" height="208.0" fill="#7f8c8d"/>
+<text x="554.1" y="158.0" text-anchor="middle" font-family="sans-serif" font-size="10">0.65</text>
+<rect x="571.6" y="130.0" width="25.8" height="240.0" fill="#2471a3"/>
+<text x="584.5" y="126.0" text-anchor="middle" font-family="sans-serif" font-size="10">0.75</text>
+<rect x="602.0" y="98.0" width="25.8" height="272.0" fill="#229954"/>
+<text x="614.9" y="94.0" text-anchor="middle" font-family="sans-serif" font-size="10">0.85</text>
+<rect x="632.4" y="66.0" width="25.8" height="304.0" fill="#7d3c98"/>
+<text x="645.3" y="62.0" text-anchor="middle" font-family="sans-serif" font-size="10">0.95</text>
 <text x="602.0" y="390" text-anchor="middle" font-family="sans-serif" font-size="12">answer accuracy</text>
 <rect x="693.2" y="370.0" width="25.8" height="0.0" fill="#7f8c8d"/>
 <text x="706.1" y="366.0" text-anchor="middle" font-family="sans-serif" font-size="10">0.00</text>

@@ -89,6 +89,30 @@ _DEFINITION_RE = re.compile(
     r"\b(?:mean|means|meaning|definition|defined|code|codes)\b",
     re.IGNORECASE,
 )
+# Asked-attribute patterns.  A question can name a well-documented entity
+# yet ask for an attribute of it that no retrieved evidence mentions (a
+# count of people evacuated during a documented storm, a contact address
+# for a documented station).  Overall content coverage cannot catch that:
+# the entity terms ground and swamp the one missing attribute term.  So
+# the attribute phrase itself -- the counted entity and its qualifying
+# predicate in a "how many/much ..." clause, or the noun phrase in
+# "what is the <attribute> of/for/at ..." -- must be grounded term by
+# term.  Framing verbs that merely point at a source ("how many areas
+# does the plan identify") are not attributes and are excluded.
+_QUANTITY_RE = re.compile(r"\bhow\s+(?:many|much)\b", re.IGNORECASE)
+_CLAUSE_BOUNDARY_RE = re.compile(
+    r",?\s+and\s+(?:what|which|how|when|where|who)\b|;|\?",
+    re.IGNORECASE,
+)
+_ATTRIBUTE_OF_RE = re.compile(
+    r"\bwhat\s+(?:is|are|was|were)\s+the\s+(.+?)\s+"
+    r"(?:of|for|at|in|on)\b",
+    re.IGNORECASE,
+)
+_FRAMING_VERB_STEMS = frozenset(
+    {"identify", "identifi", "list", "name", "nam", "say", "state",
+     "describe", "explain", "give", "tell", "call"}
+)
 
 
 @dataclass(frozen=True)
@@ -195,6 +219,65 @@ def _named_phrases(question: str) -> list[list[str]]:
     return phrases
 
 
+def _term_grounded(term_stem: str, stemmed: set[str]) -> bool:
+    """Exact stem match, or a long shared prefix (evacuated/evacuation).
+
+    The prefix rule only fires for terms of 7+ characters sharing their
+    first 7 characters, so short look-alikes never ground each other.
+    """
+
+    if term_stem in stemmed:
+        return True
+    if len(term_stem) < 7:
+        return False
+    prefix = term_stem[:7]
+    return any(len(other) >= 7 and other[:7] == prefix for other in stemmed)
+
+
+def _asked_attribute_terms(question: str) -> list[str]:
+    """Content terms naming the attribute the question asks for.
+
+    Two generic shapes (see the pattern definitions above): the clause
+    after "how many/much" up to the next coordinated question clause,
+    and the noun phrase in "what is the <attribute> of/for/at ...".
+    Named-entity words are excluded -- they are grounded separately and
+    must not mask a missing attribute.  Returns stemmed terms.
+    """
+
+    named = {word for phrase in _named_phrases(question) for word in phrase}
+    phrases: list[str] = []
+    quantity = _QUANTITY_RE.search(question)
+    if quantity:
+        clause = question[quantity.end():]
+        boundary = _CLAUSE_BOUNDARY_RE.search(clause)
+        if boundary:
+            clause = clause[:boundary.start()]
+        phrases.append(clause)
+    attribute = _ATTRIBUTE_OF_RE.search(question)
+    if attribute:
+        # Only the first conjunct is the head attribute ("what was the
+        # overall flood risk and Severn expectation in ..." asks about
+        # the risk; the coordinated paraphrase is left to the coverage
+        # check rather than refused on a synonym).
+        phrases.append(re.split(r"\s+and\s+", attribute.group(1),
+                                flags=re.IGNORECASE)[0])
+    terms: list[str] = []
+    for phrase in phrases:
+        for token in tokenize(phrase):
+            if (
+                token in _STOPWORDS
+                or token in named
+                or token in _MONTHS_WEEKDAYS
+                or token.isdigit()
+            ):
+                continue
+            stem = _stem(token)
+            if stem in _FRAMING_VERB_STEMS or stem in terms:
+                continue
+            terms.append(stem)
+    return terms
+
+
 def insufficient_evidence_reason(
     question: str,
     evidence: Sequence[Evidence],
@@ -218,14 +301,22 @@ def insufficient_evidence_reason(
        is refused even when generic terms retrieve well.
     4. **Identifier grounding** -- every number/code in the question
        (station id, area code, year, date) must appear in the evidence.
-    5. **Content coverage** -- at least ``min_coverage`` of the
+    5. **Asked-attribute grounding** -- the attribute the question asks
+       for (the counted entity and its predicate in a "how many/much"
+       clause, or the noun phrase in "what is the <attribute> of/for/
+       at ...") must appear term by term in the evidence, so an
+       unsupported attribute of a well-documented entity is refused
+       even when the entity terms ground and overall coverage is high.
+    6. **Content coverage** -- at least ``min_coverage`` of the
        question's content tokens must appear in the evidence; below
        that the retrieved set is about something else.
 
-    This is a lexical gate, not semantic entailment: an unsupported
-    attribute of a well-grounded entity (e.g. an evacuation count for a
-    documented storm) can still pass.  That limitation is reported in
-    the benchmark results rather than hidden.
+    This is a lexical gate, not semantic entailment: an attribute
+    phrased with a synonym the evidence does not use can be refused
+    (a long-shared-prefix rule covers morphological variants such as
+    evacuated/evacuation), and an attribute mentioned only in passing
+    can pass.  Those limitations are reported in the benchmark results
+    rather than hidden.
     """
 
     if not evidence:
@@ -271,6 +362,13 @@ def insufficient_evidence_reason(
             return (
                 f"identifier {identifier!r} in the question does not "
                 "appear in the retrieved evidence"
+            )
+
+    for term in _asked_attribute_terms(question):
+        if not _term_grounded(term, stemmed):
+            return (
+                f"asked attribute term {term!r} does not appear in "
+                "the retrieved evidence"
             )
 
     content = {

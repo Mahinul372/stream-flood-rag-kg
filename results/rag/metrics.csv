@@ -1,5 +1,9 @@
-config,label,benchmark_items,top_k,retrieval_precision,retrieval_recall,citation_correctness,answer_accuracy,multi_hop_accuracy,mean_latency_ms
-A_vector,A vector,40,5,0.085,0.425,0.26,0.625,0.0,2.788
-B_vector_sql,B vector+SQL,40,5,0.11,0.5375,0.285,0.725,0.0,23.413
-C_vector_graph,C vector+graph,40,5,0.19,0.6375,0.365,0.825,0.7778,11.448
-D_full_hybrid,D full hybrid,40,5,0.21,0.7375,0.385,0.925,0.7778,15.41
+vector_model,config,label,benchmark_items,top_k,retrieval_precision,retrieval_recall,citation_correctness,answer_accuracy,answerable_accuracy,refusal_accuracy,multi_hop_accuracy,mean_latency_ms
+bm25,A_vector,A vector,40,5,0.085,0.425,0.285,0.65,0.5625,1.0,0.0,0.622
+bm25,B_vector_sql,B vector+SQL,40,5,0.11,0.5375,0.31,0.75,0.6875,1.0,0.0,4.509
+bm25,C_vector_graph,C vector+graph,40,5,0.19,0.6375,0.39,0.85,0.8125,1.0,0.7778,5.184
+bm25,D_full_hybrid,D full hybrid,40,5,0.21,0.7375,0.41,0.95,0.9375,1.0,0.7778,9.092
+semantic,A_vector,A vector,40,5,0.085,0.425,0.285,0.625,0.5312,1.0,0.0,13.804
+semantic,B_vector_sql,B vector+SQL,40,5,0.115,0.55,0.315,0.775,0.7188,1.0,0.2222,15.62
+semantic,C_vector_graph,C vector+graph,40,5,0.185,0.6125,0.385,0.8,0.75,1.0,0.7778,19.648
+semantic,D_full_hybrid,D full hybrid,40,5,0.205,0.7125,0.405,0.9,0.875,1.0,0.7778,32.787

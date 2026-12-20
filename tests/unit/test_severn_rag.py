@@ -20,6 +20,11 @@ from rag import (  # noqa: E402
     validate_benchmark,
     validate_citations,
 )
+from rag import (  # noqa: E402
+    DeterministicTestEmbedder,
+    FastEmbedEmbedder,
+    SemanticEmbedderUnavailable,
+)
 from rag.severn import (  # noqa: E402
     all_evidence_ids,
     build_severn_configurations,
@@ -143,10 +148,10 @@ class BenchmarkTests(unittest.TestCase):
                 self.assertGreaterEqual(metric, 0.0)
                 self.assertLessEqual(metric, 1.0)
         for result in results.values():
-            # Grounding gate refuses 7/8 insufficient-evidence items in
-            # every configuration (severn-40 is the known lexical miss).
-            self.assertGreaterEqual(
-                result.by_question_type["insufficient_evidence"], 0.875)
+            # Grounding gate (incl. asked-attribute grounding) refuses
+            # 8/8 insufficient-evidence items in every configuration.
+            self.assertEqual(
+                result.by_question_type["insufficient_evidence"], 1.0)
         hybrid = results[RetrievalConfig.D_FULL_HYBRID]
         vector = results[RetrievalConfig.A_VECTOR]
         self.assertGreater(hybrid.retrieval_recall, vector.retrieval_recall)
@@ -238,6 +243,75 @@ class GroundingGateTests(unittest.TestCase):
             "What is the email address and phone number for the Bewdley "
             "station operator?", [self.bewdley])
         self.assertFalse(answer.sufficient)
+
+
+    def test_unsupported_quantity_attribute_refused(self) -> None:
+        # Entity/storm terms ground and coverage is high, but the asked
+        # attribute (evacuated) appears nowhere in the evidence.
+        storm = _evidence(
+            "Storm Dennis brought severe flooding to Worcester in "
+            "February 2020; people were warned as the River Severn rose.")
+        answer = self.composer.compose(
+            "How many people were evacuated from Worcester during "
+            "Storm Dennis?", [storm])
+        self.assertFalse(answer.sufficient)
+        self.assertIn("asked attribute", answer.refusal_reason)
+
+    def test_supported_quantity_attribute_answered(self) -> None:
+        # Morphological variant grounds the attribute (evacuation ~
+        # evacuated via the long-shared-prefix rule).
+        storm = _evidence(
+            "The evacuation of 200 people from Worcester during Storm "
+            "Dennis was recorded in February 2020.")
+        answer = self.composer.compose(
+            "How many people were evacuated from Worcester during "
+            "Storm Dennis?", [storm])
+        self.assertTrue(answer.sufficient)
+
+    def test_unsupported_named_attribute_refused(self) -> None:
+        answer = self.composer.compose(
+            "What is the email address for the Bewdley station?",
+            [self.bewdley])
+        self.assertFalse(answer.sufficient)
+        self.assertIn("asked attribute", answer.refusal_reason)
+
+    def test_supported_named_attribute_answered(self) -> None:
+        station = _evidence(
+            "EA station Bewdley typical range 0.207 m to 3.3 m; "
+            "station datum 17 m.")
+        answer = self.composer.compose(
+            "What is the typical range for the Bewdley station?",
+            [station])
+        self.assertTrue(answer.sufficient)
+
+    def test_coordinated_paraphrase_attribute_not_refused(self) -> None:
+        # Only the head attribute must ground; a coordinated paraphrase
+        # ("expectation" for "expected") must not refuse the question.
+        guidance = _evidence(
+            "The overall flood risk for the River Severn was high; "
+            "flooding was expected after Storm Darragh.")
+        answer = self.composer.compose(
+            "What was the overall flood risk and Severn expectation "
+            "after Storm Darragh?", [guidance])
+        self.assertTrue(answer.sufficient)
+
+    def test_semantic_configurations_with_supplied_embedder(self) -> None:
+        # Any Embedder plugs into the semantic vector slot; SQL/graph/
+        # composer are unchanged.  (Hashing embedder here is a contract
+        # stand-in, not a semantic claim.)
+        configurations = build_severn_configurations(
+            vector_model="semantic",
+            embedder=DeterministicTestEmbedder(dimension=64))
+        self.assertEqual(set(RetrievalConfig), set(configurations))
+        with self.assertRaises(ValueError):
+            build_severn_configurations(vector_model="unknown")
+
+    def test_fastembed_unavailable_raises_for_bm25_fallback(self) -> None:
+        import sys
+        from unittest import mock
+        with mock.patch.dict(sys.modules, {"fastembed": None}):
+            with self.assertRaises(SemanticEmbedderUnavailable):
+                FastEmbedEmbedder()
 
     def test_grounding_can_be_disabled_for_comparison(self) -> None:
         composer = ExtractiveAnswerComposer(

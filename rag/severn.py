@@ -3,8 +3,12 @@
 Three evidence pools, mirroring the hybrid architecture:
 
 - **Vector** (``corpus/evidence.jsonl``): short official-document
-  snippets, retrieved with sparse BM25 (``BM25VectorRetriever``) -- a
-  transparent lexical model, not a semantic embedding model.
+  snippets, retrieved with sparse BM25 (``BM25VectorRetriever``, the
+  default -- a transparent lexical model) or, with
+  ``vector_model="semantic"``, local MiniLM embeddings via fastembed/
+  ONNX (``FastEmbedEmbedder``; optional dependency, BM25 stays the
+  offline fallback).  The benchmark reports both fairly on the same
+  questions; see ``results/rag/``.
 - **SQL/structured** (``corpus/structured_facts.jsonl``): EA station,
   flood-area, and warning-level facts with exact fields.
 - **Graph** (``knowledge_graph/seed.json``): nodes carry the evidence
@@ -26,12 +30,14 @@ from typing import Any
 from .benchmark import BenchmarkItem
 from .configurations import RetrievalConfig, build_all_configurations
 from .evidence import Evidence, SourceKind
+from .embeddings import Embedder, FastEmbedEmbedder
 from .retrievers import (
     BM25VectorRetriever,
     GraphEdge,
     GraphNode,
     InMemoryGraphRetriever,
     InMemorySqlEvidenceRetriever,
+    InMemoryVectorRetriever,
     StructuredRecord,
 )
 
@@ -200,13 +206,36 @@ def all_evidence_ids() -> set[str]:
 
 def build_severn_configurations(
         top_k_per_source: int = 5,
+        *,
+        vector_model: str = "bm25",
+        embedder: Embedder | None = None,
 ) -> dict[RetrievalConfig, Any]:
-    """Configurations A-D over the real Severn corpus/graph seed."""
+    """Configurations A-D over the real Severn corpus/graph seed.
+
+    ``vector_model="bm25"`` (default) is the lexical baseline and needs
+    no optional dependency.  ``vector_model="semantic"`` swaps only the
+    vector component for cosine retrieval over ``embedder`` (a
+    ``FastEmbedEmbedder`` by default, raising
+    ``SemanticEmbedderUnavailable`` when fastembed/the model is
+    unavailable so callers fall back to BM25 explicitly); SQL, graph,
+    merging, composer, and benchmark are identical, so the comparison
+    isolates the vector model.
+    """
+    if vector_model not in ("bm25", "semantic"):
+        raise ValueError(f"unknown vector_model {vector_model!r}")
     vector_evidence = load_vector_evidence()
     structured = load_structured_records()
     nodes, edges, pool = load_graph_components(vector_evidence=vector_evidence)
+    if vector_model == "semantic":
+        vector = InMemoryVectorRetriever(
+            vector_evidence,
+            embedder=embedder or FastEmbedEmbedder(),
+            scoring="embedding",
+        )
+    else:
+        vector = BM25VectorRetriever(vector_evidence)
     return build_all_configurations(
-        vector=BM25VectorRetriever(vector_evidence),
+        vector=vector,
         sql=InMemorySqlEvidenceRetriever(structured),
         graph=InMemoryGraphRetriever(nodes=nodes, edges=edges, evidence=pool,
                                      max_hops=2),

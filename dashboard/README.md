@@ -55,13 +55,36 @@ with an explicit reason:
   defined only when flow and bankfull are both present.
 - `build_rainfall_view` — EA gauge / NRFA catchment accumulation;
   IMERG labelled as optional ablation when supplied.
-- `build_prediction_view` — next-water-day bankfull/QMED exceedance;
-  gated by default because no live probability is served (offline
-  evaluated results are shown labelled offline in the app).
+- `build_prediction_view` — next-water-day primary bankfull/QMED
+  exceedance; gated when no serving source is configured, otherwise
+  shows the calibrated probability with operating threshold, model
+  version, source, feature/label water days and issue time, or an
+  insufficient-data reason (offline evaluated results are shown
+  labelled offline in the app).
 - `build_graph_evidence_view` / `build_rag_evidence_view` — uncited
   answers are suppressed as `insufficient_evidence`.
 - `default_access_blockers` — audit-recorded data-access and
   verification status (not live probe results).
+
+## Prediction panel serving
+
+The panel serves `../results/prediction/serving_model.json`
+(`severn-primary-logistic-1.0.0`) from complete-water-day inputs
+via `prediction/serving.py`. Source selection:
+`PREDICTION_SERVING_SOURCE=warehouse|ea_realtime|ea_hydrology`;
+by default the warehouse (`gold.station_daily_summary`) is used
+when `POSTGRES_*` is configured and the panel is gated otherwise,
+so no network fetch is sprung on the reader. EA sources fetch on
+render (explicit opt-in; `PREDICTION_CACHE_DIR` enables the bounded
+response cache, `PREDICTION_STATION` selects the station, default
+Bewdley). Verified 2026-12-20: the warehouse daily summary was
+empty and EA Hydrology daily-max lagged ~41 days, so both show
+insufficient-data; EA real-time aggregation served Bewdley
+(feature day 2026-12-19, label day 2026-12-20, calibrated
+probability 1.7e-9 vs operating threshold 0.3727). Haw Bridge has
+no EA real-time flow measure and is insufficient-data there.
+Stale/missing core inputs always show insufficient-data with
+reasons; a past label day is never presented as live.
 
 ## Run
 
@@ -85,6 +108,8 @@ polls `/_stcore/health`):
 Headless rendering smoke plus live-container health/data evidence
 are recorded in `../docs/DOCKER_INTEGRATION_RUNBOOK.md`.
 
-Tests: `tests/unit/test_dashboard_state.py` (pure helpers) and
+Tests: `tests/unit/test_dashboard_state.py` (pure helpers),
 `tests/unit/test_dashboard_apptest.py` (AppTest smoke; skipped when
-Streamlit is not installed).
+Streamlit is not installed) and
+`tests/unit/test_prediction_serving.py` (artifact, feature parity,
+leakage, insufficient-data).

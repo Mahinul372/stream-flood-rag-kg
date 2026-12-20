@@ -2,10 +2,19 @@
 # (Debian/PGDG package). Extensions are created by init/01_extensions.sql
 # on first database initialisation.
 #
-# Not build-tested in the audit VM (Docker unavailable there); verify
-# the pgvector package name resolves on the first real build.
+# Base bumped 16-3.4 -> 16-3.7 on 2026-12-20: the 16-3.4 image is
+# Debian bullseye based and PGDG has removed the bullseye-pgdg suite
+# (apt-get update fails with a 404 / "does not have a Release file"
+# on any machine, verified in the authoring VM). 16-3.7 is Debian
+# trixie based (PostgreSQL 16.16, PostGIS 3.7.0); the exact apt RUN
+# below was verified there via a sandbox chroot equivalent and the
+# resulting image initialised with postgis 3.7.0 + vector 1.0.0.
+# An exact `docker build` / `podman build` of this file is still
+# unverified: Buildah in the sandbox cannot chown the base image's
+# VOLUME mountpoint (EPERM), so it fails before the RUN step.
+# See docs/DOCKER_INTEGRATION_RUNBOOK.md.
 
-FROM postgis/postgis:16-3.4
+FROM postgis/postgis:16-3.7
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \

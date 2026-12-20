@@ -72,8 +72,9 @@ flood_reports 0, dead_letter 1 for the run above.
 
 Open <http://127.0.0.1:8501/>. The station table reads
 `gold.station_latest_observation`; graph relationships read Neo4j;
-the offline-results section is labelled offline and serves no live
-probability. Try the Hybrid Graph-RAG box with:
+the offline-results section is labelled offline, and the live
+prediction panel serves a calibrated probability (or an explicit
+insufficient-data state) from the JSON logistic artifact. Try the Hybrid Graph-RAG box with:
 
 > Which station is upstream of Bewdley?
 
@@ -99,19 +100,20 @@ docker compose down -v     # destroys Kafka/Postgres/Neo4j volumes
 
 ## Route B — authoring VM sandbox (Podman, host networking)
 
-This VM blocks bridge network namespaces and `keyctl`, has no
-`/dev/fuse`, and Apache Kafka 3.9 OOMs in its controller channel even
-standalone. The evidence run therefore used Podman + podman-compose,
-host networking, a sandbox-equivalent Postgres image (PostGIS +
-pgvector package extracted into the image because Buildah volume
-chown fails in the mapped-root user namespace), and Redpanda
-v24.2.7 for the Kafka API. The main `docker-compose.yml` keeps
-Apache Kafka and bridge networking for normal machines.
+This VM blocks bridge network namespaces and `keyctl` and has no
+`/dev/fuse`. The evidence run used Podman + podman-compose, host
+networking, a sandbox-equivalent Postgres image (Buildah volume
+chown fails in the mapped-root user namespace), and Apache Kafka
+3.9.0 with the sandbox IPv4-stack override
+(`docker-compose.apache-kafka.yml`; the earlier apparent OOM was
+sandbox IPv6 TCP interception). The main `docker-compose.yml`
+keeps bridge networking for normal Docker machines.
 
 ```bash
 sh scripts/setup_sandbox_podman.sh
 cp .env.example .env   # fill local secrets; never commit .env
 podman-compose -f docker-compose.yml -f docker-compose.hostnet.yml \
+  -f docker-compose.apache-kafka.yml \
   up -d kafka postgres neo4j dashboard
 COMPOSE_PROFILES=workers podman-compose \
   -f docker-compose.yml -f docker-compose.hostnet.yml \
@@ -135,11 +137,14 @@ Neo4j HTTP 200, `scripts/integration_smoke.py`) are the evidence.
 
 ## What the demo does not claim
 
-- No live prediction probability is served; prediction is evaluated
-  offline (`results/prediction/`).
-- RAG vector retrieval is sparse BM25; the pgvector index uses a
-  deterministic hashing embedder. Neither is semantic embedding
-  retrieval.
+- Live prediction uses a logistic artifact trained on
+  train+validation; it is not an operational flood warning, and
+  thresholds do not transfer to unseen stations without local
+  validation.
+- RAG vector retrieval defaults to sparse BM25 (best hybrid
+  accuracy); semantic MiniLM embeddings are integrated and the
+  pgvector index is semantic, with honestly worse hybrid accuracy
+  (0.900 vs 0.950) on the 40-question benchmark.
 - Raw NRFA data is never in Git or an image; only derived thresholds
   with citation are published. Data from the UK National River Flow
   Archive.

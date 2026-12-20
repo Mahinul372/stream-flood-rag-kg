@@ -4,9 +4,14 @@
 # Docker machine use docker-compose.yml alone (bridge network).
 services:
   kafka:
-    # Apache Kafka 3.9 OOMs in this sandbox (NetworkReceive heap
-    # allocation, even standalone/default heap); Redpanda provides
-    # the same Kafka API here. Main compose keeps Apache Kafka.
+    # Redpanda provides the Kafka API for the running sandbox
+    # stack (data continuity). Apache Kafka 3.9.0 also runs here
+    # once the JVM is kept off the sandbox-intercepted IPv6 path
+    # (-Djava.net.preferIPv4Stack=true; without it the intercept
+    # banner "muse: ..." is read as a 1.8 GB response length and
+    # the broker OOMs in NetworkReceive). See
+    # docker-compose.apache-kafka.yml, verified 2026-12-20.
+    # Main compose keeps Apache Kafka.
     image: docker.io/redpandadata/redpanda:v24.2.7
     command: ["redpanda", "start", "--overprovisioned", "--smp", "1",
               "--memory", "512M", "--reserve-memory", "0M",

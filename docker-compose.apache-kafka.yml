@@ -1,0 +1,60 @@
+# Sandbox Apache Kafka override: use together with the host-network
+# override, e.g.
+#   podman-compose -f docker-compose.yml \
+#     -f docker-compose.hostnet.yml \
+#     -f docker-compose.apache-kafka.yml up -d kafka
+#
+# Why this exists: Apache Kafka 3.9.0 appeared to OOM in this VM
+# (OutOfMemoryError in NetworkReceive at every heap size). Root
+# cause found 2026-12-20: the JVM connects to the controller via
+# an IPv6/v4-mapped address, the sandbox intercepts such TCP
+# connections and replies with a banner starting "muse: ...", and
+# Kafka reads the first 4 bytes ("muse" = 1836413797) as the
+# response length and tries to allocate a 1.8 GB heap buffer.
+# -Djava.net.preferIPv4Stack=true avoids the intercepted path.
+# With it, the exact apache/kafka:3.9.0 image starts in this VM
+# (verified standalone on 127.0.0.1:29092, produce/consume OK,
+# both with the tuned settings below and with main-Compose-like
+# heap/default buffers). On a normal Docker machine none of this
+# override is needed: docker-compose.yml alone is the deployment.
+#
+# Data: uses its own kafka_apache_data volume so the Redpanda
+# kafka_data volume from docker-compose.hostnet.yml is untouched.
+# Note: Docker Compose rejects the hostnet override combination
+# ("network_mode and networks are mutually exclusive"); it is a
+# podman-compose-only sandbox route. Main Compose alone validates
+# cleanly with `docker compose config -q` (verified 2026-12-20).
+services:
+  kafka:
+    image: docker.io/apache/kafka:3.9.0
+    command: ["/etc/kafka/docker/run"]
+    network_mode: host
+    mem_limit: "0"  # cgroup memory.max unavailable in sandbox
+    ports: []
+    volumes:
+      - kafka_apache_data:/var/lib/kafka/data
+    environment:
+      KAFKA_LISTENERS: PLAINTEXT://127.0.0.1:19092,CONTROLLER://127.0.0.1:19093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://127.0.0.1:19092
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@127.0.0.1:19093
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_OPTS: "-Djava.net.preferIPv4Stack=true"
+      # Sandbox RAM tuning only (main Compose keeps 256m/768m and
+      # default buffers, which also started standalone here).
+      KAFKA_HEAP_OPTS: "-Xms64m -Xmx384m"
+      KAFKA_LOG_CLEANER_DEDUPE_BUFFER_SIZE: "4194304"
+      KAFKA_LOG_CLEANER_THREADS: "1"
+      KAFKA_OFFSETS_TOPIC_NUM_PARTITIONS: "1"
+      KAFKA_TRANSACTION_STATE_LOG_NUM_PARTITIONS: "1"
+      KAFKA_SOCKET_REQUEST_MAX_BYTES: "1048576"
+      KAFKA_MESSAGE_MAX_BYTES: "1048576"
+    # Healthcheck exec (setns) is blocked in this sandbox and
+    # podman-compose concatenates healthcheck.test lists when
+    # merging overrides, so disable it here and probe externally:
+    #   kafka-topics.sh --bootstrap-server 127.0.0.1:19092 --list
+    # (with KAFKA_OPTS=-Djava.net.preferIPv4Stack=true for JVM tools)
+    healthcheck:
+      disable: true
+
+volumes:
+  kafka_apache_data:

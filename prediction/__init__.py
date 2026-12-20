@@ -41,6 +41,12 @@ from prediction.model import (
     train_logistic,
 )
 from prediction.records import PredictionRow, issue_time_for
+from prediction.serving import (
+    ServingArtifact,
+    ServingResult,
+    load_artifact,
+    serve_from_daily_series,
+)
 from prediction.splits import assign_split, count_positive_events, split_rows
 
 __all__ = [
@@ -53,6 +59,8 @@ __all__ = [
     "LeakageError",
     "LogisticModel",
     "PredictionRow",
+    "ServingArtifact",
+    "ServingResult",
     "apply_platt",
     "assign_split",
     "average_precision",
@@ -67,6 +75,8 @@ __all__ = [
     "evaluate_label_gate",
     "evaluate_scores",
     "evaluate_task",
+    "load_artifact",
+    "serve_from_daily_series",
     "event_blocked_evaluation",
     "expected_calibration_error",
     "fit_platt",

@@ -30,6 +30,27 @@ def _producer(bootstrap):
     return Producer({"bootstrap.servers": bootstrap, "acks": "all",
                      "enable.idempotence": True})
 
+def ensure_topics(bootstrap):
+    """Create all pipeline topics explicitly.
+
+    Auto-creation only creates topics that receive a message, so
+    flood_reports would not exist on a quiet day with no Severn
+    warnings; downstream consumers/smoke checks expect it present.
+    """
+    from confluent_kafka.admin import AdminClient, NewTopic
+    admin = AdminClient({"bootstrap.servers": bootstrap})
+    topics = [RIVER_OBSERVATIONS, RAINFALL_OBSERVATIONS,
+              FLOOD_REPORTS, DEAD_LETTER]
+    futures = admin.create_topics(
+        [NewTopic(t, num_partitions=1, replication_factor=1)
+         for t in topics])
+    for topic, future in futures.items():
+        try:
+            future.result(timeout=30)
+        except Exception as exc:  # already exists is fine
+            if "already exists" not in str(exc).lower():
+                raise RuntimeError(f"creating topic {topic}: {exc}") from exc
+
 def _send(producer, topic, key, value):
     errors = []
     def cb(err, _msg):
@@ -119,6 +140,7 @@ def main(argv=None):
     bootstrap = os.environ.get("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
     river, reports, rainfall = (sample_envelopes() if args.mode == "sample"
                                 else live_envelopes())
+    ensure_topics(bootstrap)
     producer = _producer(bootstrap)
     errors, sent = [], {}
     for env in river:

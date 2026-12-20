@@ -2,9 +2,12 @@
 #
 # Status: stack ran 2026-12-20 via Podman + podman-compose in the
 # authoring VM with documented sandbox deviations (host networking,
-# Redpanda Kafka API, sandbox Postgres image). Exact Docker Engine /
-# bridge / Apache Kafka / repo Postgres Dockerfile verification is
-# incomplete. See docs/DOCKER_INTEGRATION_RUNBOOK.md + ACCEPTANCE.md.
+# Redpanda Kafka API, sandbox Postgres image). Apache Kafka 3.9.0
+# was subsequently verified standalone in that VM (see
+# docker-compose.apache-kafka.yml); exact Docker Engine container
+# run / bridge networking / repo Postgres Dockerfile build remain
+# blocked there by sandbox setns/netlink restrictions.
+# See docs/DOCKER_INTEGRATION_RUNBOOK.md + ACCEPTANCE.md.
 #
 # Stack: Kafka (KRaft) + PostgreSQL/PostGIS/pgvector + dbt (warehouse
 # models) + Neo4j + Streamlit dashboard.
@@ -42,6 +45,9 @@ services:
       # KRaft cluster id (not a secret). Override in .env for any
       # non-throwaway deployment; changing it requires wiping kafka_data.
       KAFKA_HEAP_OPTS: "-Xms256m -Xmx768m"
+      # Without this the image defaults log.dirs to /tmp/kafka-logs
+      # and the kafka_data volume below would stay empty.
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
       CLUSTER_ID: ${KAFKA_CLUSTER_ID:-MkU3OEVBNTcwNTJENDM2Qk}
     ports:
       - "127.0.0.1:${KAFKA_HOST_PORT:-9092}:9092"
@@ -126,6 +132,8 @@ services:
       NEO4J_USER: neo4j
       NEO4J_PASSWORD: ${NEO4J_PASSWORD:?Set NEO4J_PASSWORD in .env (see .env.example)}
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PREDICTION_SERVING_SOURCE: ${PREDICTION_SERVING_SOURCE:-ea_realtime}
+      PREDICTION_CACHE_DIR: /tmp/prediction-cache
     ports:
       - "127.0.0.1:${DASHBOARD_HOST_PORT:-8501}:8501"
     depends_on:

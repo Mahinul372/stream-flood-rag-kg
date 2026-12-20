@@ -255,6 +255,9 @@ def build_rainfall_view(
 PREDICTION_TASKS = (
     "next_water_day_bankfull_exceedance",
     "next_water_day_qmed_exceedance",
+    # Primary served task: daily-max flow >= min(bankfull, QMED)
+    # where both published, else the published threshold.
+    "next_water_day_primary_bankfull_qmed_exceedance",
 )
 
 
@@ -262,11 +265,21 @@ PREDICTION_TASKS = (
 class PredictionAvailabilityView:
     available: bool
     task: str
-    probability: Optional[float]
+    probability: Optional[float]  # Platt-calibrated when served
     station_id: Optional[str]
     station_name: Optional[str]
     reason: str
     blockers: Tuple[str, ...] = ()
+    # Live-serving metadata (None for gated/synthetic records).
+    model_version: Optional[str] = None
+    operating_threshold: Optional[float] = None
+    above_operating_threshold: Optional[bool] = None
+    raw_score: Optional[float] = None
+    source: Optional[str] = None
+    issue_time: Optional[datetime] = None
+    feature_day: Optional[str] = None
+    label_day: Optional[str] = None
+    warnings: Tuple[str, ...] = ()
 
 
 def build_prediction_view(
@@ -277,11 +290,13 @@ def build_prediction_view(
 ) -> PredictionAvailabilityView:
     """Next-water-day bankfull/QMED exceedance prediction availability.
 
-    While ``gated`` is true (the default until evaluated prediction
-    results are supplied), any probability in the record is discarded
-    and the prediction is reported unavailable. A probability is only
-    shown for an ungated record with a value in [0, 1] and a known
-    task. Tidal-reach stations are outside the prediction scope.
+    While ``gated`` is true (no serving source configured), any
+    probability in the record is discarded and the prediction is
+    reported unavailable.  Ungated, a probability is shown only for a
+    ``served`` record with a value in [0, 1] and a known task; an
+    ``insufficient_data`` record (stale/missing core inputs at serving
+    time) shows its reasons and no probability.  Tidal-reach stations
+    are outside the prediction scope.
     """
     station_id = (record or {}).get("station_id")
     station_name = (record or {}).get("station_name") or DEFAULT_STATION_NAME
@@ -299,17 +314,22 @@ def build_prediction_view(
             station_id=station_id,
             station_name=station_name,
             reason=(
-                "No live prediction probability is served: the model "
-                "was evaluated offline (see the offline results "
-                "section and results/prediction/) and no trained "
-                "artifact/inference path is deployed in this "
-                "dashboard. The task is next-water-day bankfull/QMED "
+                "No live prediction probability is served in this "
+                "state: no prediction serving source is configured "
+                "for this dashboard process. The served model "
+                "artifact (results/prediction/serving_model.json) "
+                "and scripts/serve_prediction.py provide the live "
+                "path; set PREDICTION_SERVING_SOURCE=warehouse "
+                "(default when POSTGRES_* is configured), "
+                "ea_realtime or ea_hydrology to enable the panel. "
+                "The task is next-water-day primary bankfull/QMED "
                 "exceedance on the non-tidal Severn (Montford to Haw "
                 "Bridge); the tidal Gloucester-Sharpness reach is "
                 "excluded from prediction."
             ),
             blockers=(
-                "Offline evaluation only; no live probability is fabricated",
+                "Serving source not configured; no live probability "
+                "is fabricated",
             ),
         )
     if not record:
@@ -317,7 +337,35 @@ def build_prediction_view(
             False, record_task, None, None, station_name,
             "No prediction record available.", (),
         )
-    probability = _as_float(record.get("probability"))
+    metadata = {
+        "model_version": record.get("model_version"),
+        "operating_threshold": _as_float(
+            record.get("operating_threshold_calibrated",
+                       record.get("operating_threshold"))),
+        "above_operating_threshold": record.get(
+            "above_operating_threshold"),
+        "raw_score": _as_float(record.get("raw_score")),
+        "source": record.get("source"),
+        "issue_time": record.get("issue_time"),
+        "feature_day": record.get("feature_day"),
+        "label_day": record.get("label_day"),
+        "warnings": tuple(record.get("warnings") or ()),
+    }
+    if record.get("status") == "insufficient_data":
+        reasons = tuple(record.get("reasons") or ())
+        return PredictionAvailabilityView(
+            False, record_task, None, station_id, station_name,
+            "Insufficient data: no live prediction probability is "
+            "served for "
+            f"{station_name} (feature water day "
+            f"{record.get('feature_day')}, label water day "
+            f"{record.get('label_day')}, source "
+            f"{record.get('source')}).",
+            blockers=reasons + tuple(record.get("source_notes") or ()),
+            **metadata,
+        )
+    probability = _as_float(record.get("probability_calibrated",
+                                     record.get("probability")))
     if probability is None or not 0.0 <= probability <= 1.0:
         return PredictionAvailabilityView(
             False, record_task, None, station_id, station_name,
@@ -325,7 +373,8 @@ def build_prediction_view(
         )
     return PredictionAvailabilityView(
         True, record_task, probability, station_id, station_name,
-        "Prediction supplied by model record.", (),
+        "Calibrated probability served by the prediction artifact "
+        "from complete-water-day inputs.", (), **metadata,
     )
 
 
@@ -513,9 +562,12 @@ def default_access_blockers() -> Tuple[AccessBlockerView, ...]:
         AccessBlockerView(
             "Prediction and RAG results", "available",
             "Offline evaluated results are committed in "
-            "results/prediction/ and results/rag/ (2026-12-20); "
-            "the dashboard shows them labelled offline and serves "
-            "no live probability.",
+            "results/prediction/ and results/rag/ (2026-12-20) and "
+            "shown labelled offline. Live serving uses the "
+            "exported logistic artifact "
+            "(results/prediction/serving_model.json) from "
+            "complete-water-day inputs; stale/missing core inputs "
+            "show insufficient-data instead of a probability.",
             "Read REPORT.md for caveats before operational use.",
         ),
         AccessBlockerView(
