@@ -5,9 +5,9 @@ from {{ ref('river_observations') }} o
 left join {{ ref('stations') }} s on s.station_id = o.station_id
 where s.station_id is null
 union all
-select 'danger_level', d.danger_level_id::text
-from {{ ref('danger_level_history') }} d
-left join {{ ref('stations') }} s on s.station_id = d.station_id
+select 'threshold', t.threshold_id::text
+from {{ ref('threshold_history') }} t
+left join {{ ref('stations') }} s on s.station_id = t.station_id
 where s.station_id is null
 union all
 select 'rainfall_station', r.rainfall_id::text

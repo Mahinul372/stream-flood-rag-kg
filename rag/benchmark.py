@@ -1,7 +1,8 @@
 """Benchmark schema and evaluation harness for the four configurations.
 
-No benchmark items exist yet: questions, reference answers, and gold
-evidence IDs must be authored against the real (gated) corpus, never
+The River Severn benchmark items live in ``corpus/benchmark.json`` and are
+authored against the verified corpus/graph/structured facts in
+``corpus/`` -- gold evidence IDs must resolve to real evidence, never
 invented.  This module defines the schema/validation and a deterministic
 harness so the *same* items are scored identically for configurations
 A-D.  Synthetic items in unit tests verify the harness arithmetic only.
@@ -43,6 +44,10 @@ class BenchmarkItem:
     multi_hop: bool = False
     acceptable_answers: tuple[str, ...] = ()
     station_id: str | None = None
+    # Phrases an extractive answer must contain (normalized substring
+    # match).  This is the defensible automatic scorer for verbatim-excerpt
+    # answers, where normalized exact match would mark every excerpt wrong.
+    key_phrases: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if not isinstance(self.item_id, str) or not self.item_id.strip():
@@ -59,6 +64,9 @@ class BenchmarkItem:
         if any(not str(g).strip() for g in gold):
             raise ValueError(f"item {self.item_id!r}: gold evidence ids must be non-empty")
         object.__setattr__(self, "gold_evidence_ids", gold)
+        object.__setattr__(self, "key_phrases", tuple(self.key_phrases))
+        if any(not str(k).strip() for k in self.key_phrases):
+            raise ValueError(f"item {self.item_id!r}: key phrases must be non-empty")
         if (
             self.question_type is not QuestionType.INSUFFICIENT_EVIDENCE
             and not gold
@@ -105,10 +113,13 @@ def answer_is_correct(
 ) -> float:
     """1.0/0.0 (or a manual partial score) for one item.
 
-    Supplied manual labels win -- they are the defensible route for
-    extractive answers.  Otherwise normalized exact match against the
-    reference/acceptable answers is used; it is strict by design and will
-    mark paraphrases wrong, which must be reported, not hidden.
+    Supplied manual labels win.  Otherwise, when the item carries
+    ``key_phrases``, the answer is correct iff every normalized key phrase
+    appears in it (the extractive-answer route).  Failing both, normalized
+    exact match against the reference/acceptable answers is used; it is
+    strict by design and will mark paraphrases wrong, which must be
+    reported, not hidden.  An insufficient-evidence item is correct iff
+    the composer refused (no citations) -- key phrases are not used there.
     """
 
     if manual_labels is not None and item.item_id in manual_labels:
@@ -116,6 +127,13 @@ def answer_is_correct(
         if not 0.0 <= value <= 1.0:
             raise ValueError(f"manual label for {item.item_id!r} must be within [0, 1]")
         return value
+    if item.question_type is QuestionType.INSUFFICIENT_EVIDENCE:
+        return 1.0 if not answer.citations else 0.0
+    if item.key_phrases:
+        normalized = normalize_answer(answer.text)
+        return 1.0 if all(
+            normalize_answer(phrase) in normalized for phrase in item.key_phrases
+        ) else 0.0
     candidates = {normalize_answer(item.reference_answer)}
     candidates.update(normalize_answer(a) for a in item.acceptable_answers)
     return 1.0 if normalize_answer(answer.text) in candidates else 0.0

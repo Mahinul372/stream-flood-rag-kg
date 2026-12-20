@@ -1,0 +1,521 @@
+{
+  "licence": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+  "water_day_range": [
+    "2024-02-01",
+    "2024-02-10"
+  ],
+  "series": {
+    "flow_mean_daily": {
+      "measure": "8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified",
+      "count": 10,
+      "records": [
+        {
+          "station_key": "bewdley",
+          "series": "flow_mean_daily",
+          "water_day": "2024-02-01",
+          "value": 80.873,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-01T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:33.518739+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "c8303bd245139a51713d18bd98b071aa8d21f797b964d78d55bd12817d8277b7"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_mean_daily",
+          "water_day": "2024-02-02",
+          "value": 76.977,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-02T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:33.518739+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "c8303bd245139a51713d18bd98b071aa8d21f797b964d78d55bd12817d8277b7"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_mean_daily",
+          "water_day": "2024-02-03",
+          "value": 69.216,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-03T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:33.518739+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "c8303bd245139a51713d18bd98b071aa8d21f797b964d78d55bd12817d8277b7"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_mean_daily",
+          "water_day": "2024-02-04",
+          "value": 68.319,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-04T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:33.518739+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "c8303bd245139a51713d18bd98b071aa8d21f797b964d78d55bd12817d8277b7"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_mean_daily",
+          "water_day": "2024-02-05",
+          "value": 75.341,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-05T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:33.518739+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "c8303bd245139a51713d18bd98b071aa8d21f797b964d78d55bd12817d8277b7"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_mean_daily",
+          "water_day": "2024-02-06",
+          "value": 88.104,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-06T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:33.518739+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "c8303bd245139a51713d18bd98b071aa8d21f797b964d78d55bd12817d8277b7"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_mean_daily",
+          "water_day": "2024-02-07",
+          "value": 145.658,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-07T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:33.518739+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "c8303bd245139a51713d18bd98b071aa8d21f797b964d78d55bd12817d8277b7"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_mean_daily",
+          "water_day": "2024-02-08",
+          "value": 247.162,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-08T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:33.518739+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "c8303bd245139a51713d18bd98b071aa8d21f797b964d78d55bd12817d8277b7"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_mean_daily",
+          "water_day": "2024-02-09",
+          "value": 263.531,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-09T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:33.518739+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "c8303bd245139a51713d18bd98b071aa8d21f797b964d78d55bd12817d8277b7"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_mean_daily",
+          "water_day": "2024-02-10",
+          "value": 266.219,
+          "unit": "m3/s",
+          "quality": "Good",
+          "completeness": "Complete",
+          "observed_at": "2024-02-10T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:33.518739+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "c8303bd245139a51713d18bd98b071aa8d21f797b964d78d55bd12817d8277b7"
+          }
+        }
+      ]
+    },
+    "flow_max_daily": {
+      "measure": "8820d897-a09e-4857-8095-5834fee6962f-flow-max-86400-m3s-qualified",
+      "count": 8,
+      "records": [
+        {
+          "station_key": "bewdley",
+          "series": "flow_max_daily",
+          "water_day": "2024-02-01",
+          "value": 91.053,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-01T09:15:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-max-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:34.913957+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "5b2391dd5a7d166ef36c7e82587cfbc717ef85f901402dbdf6e1c40b759f02fd"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_max_daily",
+          "water_day": "2024-02-02",
+          "value": 79.039,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-02T17:15:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-max-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:34.913957+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "5b2391dd5a7d166ef36c7e82587cfbc717ef85f901402dbdf6e1c40b759f02fd"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_max_daily",
+          "water_day": "2024-02-03",
+          "value": 73.191,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-03T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-max-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:34.913957+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "5b2391dd5a7d166ef36c7e82587cfbc717ef85f901402dbdf6e1c40b759f02fd"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_max_daily",
+          "water_day": "2024-02-05",
+          "value": 74.652,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-05T08:15:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-max-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:34.913957+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "5b2391dd5a7d166ef36c7e82587cfbc717ef85f901402dbdf6e1c40b759f02fd"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_max_daily",
+          "water_day": "2024-02-06",
+          "value": 77.909,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-06T01:15:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-max-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:34.913957+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "5b2391dd5a7d166ef36c7e82587cfbc717ef85f901402dbdf6e1c40b759f02fd"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_max_daily",
+          "water_day": "2024-02-07",
+          "value": 111.187,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-07T08:45:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-max-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:34.913957+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "5b2391dd5a7d166ef36c7e82587cfbc717ef85f901402dbdf6e1c40b759f02fd"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_max_daily",
+          "water_day": "2024-02-08",
+          "value": 178.096,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-08T08:45:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-max-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:34.913957+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "5b2391dd5a7d166ef36c7e82587cfbc717ef85f901402dbdf6e1c40b759f02fd"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "flow_max_daily",
+          "water_day": "2024-02-09",
+          "value": 296.713,
+          "unit": "m3/s",
+          "quality": "Unchecked",
+          "completeness": "Complete",
+          "observed_at": "2024-02-09T05:30:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-flow-max-86400-m3s-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:34.913957+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "5b2391dd5a7d166ef36c7e82587cfbc717ef85f901402dbdf6e1c40b759f02fd"
+          }
+        }
+      ]
+    },
+    "level_max_daily": {
+      "measure": "8820d897-a09e-4857-8095-5834fee6962f-level-max-86400-m-qualified",
+      "count": 8,
+      "records": [
+        {
+          "station_key": "bewdley",
+          "series": "level_max_daily",
+          "water_day": "2024-02-01",
+          "value": 1.517,
+          "unit": "m",
+          "quality": "Good",
+          "completeness": "Complete",
+          "observed_at": "2024-02-01T09:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-level-max-86400-m-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:36.058287+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "86c0f0addab697025fb3dd9c0196b01510547a25785167da82f35403c93eec65"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "level_max_daily",
+          "water_day": "2024-02-02",
+          "value": 1.342,
+          "unit": "m",
+          "quality": "Good",
+          "completeness": "Complete",
+          "observed_at": "2024-02-02T19:00:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-level-max-86400-m-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:36.058287+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "86c0f0addab697025fb3dd9c0196b01510547a25785167da82f35403c93eec65"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "level_max_daily",
+          "water_day": "2024-02-03",
+          "value": 1.278,
+          "unit": "m",
+          "quality": "Good",
+          "completeness": "Complete",
+          "observed_at": "2024-02-03T09:15:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-level-max-86400-m-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:36.058287+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "86c0f0addab697025fb3dd9c0196b01510547a25785167da82f35403c93eec65"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "level_max_daily",
+          "water_day": "2024-02-05",
+          "value": 1.288,
+          "unit": "m",
+          "quality": "Good",
+          "completeness": "Complete",
+          "observed_at": "2024-02-05T07:45:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-level-max-86400-m-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:36.058287+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "86c0f0addab697025fb3dd9c0196b01510547a25785167da82f35403c93eec65"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "level_max_daily",
+          "water_day": "2024-02-06",
+          "value": 1.34,
+          "unit": "m",
+          "quality": "Good",
+          "completeness": "Complete",
+          "observed_at": "2024-02-06T00:45:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-level-max-86400-m-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:36.058287+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "86c0f0addab697025fb3dd9c0196b01510547a25785167da82f35403c93eec65"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "level_max_daily",
+          "water_day": "2024-02-07",
+          "value": 1.761,
+          "unit": "m",
+          "quality": "Good",
+          "completeness": "Complete",
+          "observed_at": "2024-02-07T08:45:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-level-max-86400-m-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:36.058287+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "86c0f0addab697025fb3dd9c0196b01510547a25785167da82f35403c93eec65"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "level_max_daily",
+          "water_day": "2024-02-08",
+          "value": 2.513,
+          "unit": "m",
+          "quality": "Good",
+          "completeness": "Complete",
+          "observed_at": "2024-02-08T08:45:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-level-max-86400-m-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:36.058287+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "86c0f0addab697025fb3dd9c0196b01510547a25785167da82f35403c93eec65"
+          }
+        },
+        {
+          "station_key": "bewdley",
+          "series": "level_max_daily",
+          "water_day": "2024-02-09",
+          "value": 3.718,
+          "unit": "m",
+          "quality": "Good",
+          "completeness": "Complete",
+          "observed_at": "2024-02-09T04:45:00+00:00",
+          "data_mode": "historical_replay",
+          "provenance": {
+            "source": "ea_hydrology",
+            "source_url": "https://environment.data.gov.uk/hydrology/id/measures/8820d897-a09e-4857-8095-5834fee6962f-level-max-86400-m-qualified/readings.json?_limit=20&maxeq-date=2024-02-10&mineq-date=2024-02-01",
+            "fetched_at": "2026-12-20T09:25:36.058287+00:00",
+            "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+            "from_cache": false,
+            "response_sha256": "86c0f0addab697025fb3dd9c0196b01510547a25785167da82f35403c93eec65"
+          }
+        }
+      ]
+    }
+  }
+}

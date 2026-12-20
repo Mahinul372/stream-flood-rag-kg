@@ -4,12 +4,14 @@ Streamlit is imported lazily inside :func:`main`, so this module (and the
 pure helpers it uses) can be imported and unit-tested in environments
 without Streamlit installed.
 
-Default behaviour is an honest empty/blocked state: no station rows, no
-rainfall value, no prediction probability, no graph relationships, and no
-RAG answer are shown, because the Phase 1 audit gates (FFWC registration,
-NASA Earthdata authorization, ReliefWeb approved appname) are unresolved.
-There is deliberately **no synthetic demo mode and no demo data** in this
-app; synthetic fixtures exist only in unit tests, labelled as such.
+Default behaviour is an honest empty state for the River Severn study
+reach (non-tidal, Montford to Haw Bridge; default station Bewdley): no
+station rows, no rainfall value, no prediction probability, no graph
+relationships, and no RAG answer are shown until real records are
+supplied. There is deliberately **no synthetic demo mode and no demo
+data** in this app; synthetic fixtures exist only in unit tests,
+labelled as such. Service integration is unverified (no Docker in
+the VM); see DATA_AUDIT.md.
 
 Run (after installing requirements and on a suitable machine)::
 
@@ -32,7 +34,7 @@ else:
     from .view_models import DashboardState, empty_dashboard_state
 
 TITLE = (
-    "River Flood Intelligence — Jamuna River Basin "
+    "River Flood Intelligence — River Severn, England "
     "(streaming + Hybrid Graph-RAG research prototype)"
 )
 
@@ -71,20 +73,22 @@ def thresholds_from_env(env: Optional[dict] = None) -> FreshnessThresholds:
 
 
 def current_state() -> DashboardState:
-    """State shown by the app today: honestly empty/blocked.
+    """State shown by the app today: honestly empty.
 
-    Wiring this to the warehouse/graph/RAG layers is future work gated on
-    source access; until then no rows are fabricated to fill the page.
+    Wiring this to the warehouse/graph/RAG layers supplies real Severn
+    records; until then no rows are fabricated to fill the page.
     """
     return empty_dashboard_state()
 
 
 def _render(st: Any, state: DashboardState) -> None:
-    st.set_page_config(page_title="Jamuna Flood Intelligence", layout="wide")
+    st.set_page_config(page_title="Severn Flood Intelligence", layout="wide")
     st.title(TITLE)
     st.caption(
-        "Research prototype. Historical replay, when it exists, will "
-        "always be labelled as replay and never as live data."
+        f"Research prototype — {state.study_reach}. Default station: "
+        f"{state.default_station_name}. The tidal Gloucester-Sharpness "
+        "reach is excluded from prediction. Historical replay is "
+        "always labelled as replay and never as live data."
     )
 
     # Freshness banner — the single most important honesty signal.
@@ -96,10 +100,10 @@ def _render(st: Any, state: DashboardState) -> None:
     else:
         st.info(banner)
 
-    st.header("Access blockers (Phase 1 audit gates)")
+    st.header("Data access and verification status")
     st.write(
-        "Recorded in DATA_AUDIT.md; these are audit findings, not live "
-        "probe results."
+        "Recorded in DATA_AUDIT.md and docs/DATA_ACCESS_AND_LICENCES.md; "
+        "these are audit findings, not live probe results."
     )
     for blocker in state.blockers:
         st.write(
@@ -109,22 +113,24 @@ def _render(st: Any, state: DashboardState) -> None:
 
     st.header("Monitoring")
     st.write(
-        "No streaming metrics yet: no producer/consumer is running "
-        "against a verified source. Throughput, latency, consumer-lag, "
-        "duplicate/malformed-rate, and recovery checks are implemented "
-        "as pure helpers in the monitoring package and will be wired "
-        "here once ingestion exists."
+        "No streaming metrics shown: service integration is "
+        "unverified (no Docker in the VM). Throughput, latency, "
+        "consumer-lag, duplicate/malformed-rate, and recovery checks "
+        "are implemented as pure helpers in the monitoring package."
     )
 
-    st.header("Station danger-level comparison")
+    st.header("Station flow vs bankfull / QMED / Q05 thresholds")
     if state.stations:
         st.table(
             [
                 {
                     "Station": s.station_name or s.station_id or "unknown",
+                    "Flow (m3/s)": s.flow_m3s,
                     "Water level (m)": s.water_level_m,
-                    "Danger level (m)": s.danger_level_m,
-                    "Margin to danger (m)": s.margin_m,
+                    "Bankfull (m3/s)": s.bankfull_flow_m3s,
+                    "QMED (m3/s)": s.qmed_flow_m3s,
+                    "Q05 (m3/s)": s.q05_flow_m3s,
+                    "Margin to bankfull (m3/s)": s.margin_to_bankfull_m3s,
                     "Status": s.status_label,
                     "Freshness": s.freshness.label,
                 }
@@ -133,8 +139,8 @@ def _render(st: Any, state: DashboardState) -> None:
         )
     else:
         st.write(
-            "No station observations available. FFWC/BWDB access is "
-            "registration-gated; no rows are shown rather than invented."
+            "No station observations supplied yet. EA Severn data is "
+            "open (OGL); no rows are shown rather than invented."
         )
 
     st.header("Rainfall")
@@ -150,11 +156,11 @@ def _render(st: Any, state: DashboardState) -> None:
     else:
         st.write(state.rainfall.reason)
 
-    st.header("24-hour danger-level prediction")
+    st.header("Next-water-day bankfull/QMED exceedance prediction")
     if state.prediction.available:
         st.metric(
-            "Probability of reaching danger level within "
-            f"{state.prediction.horizon_hours} h",
+            "Probability of exceedance on the next water day "
+            f"({state.prediction.task})",
             state.prediction.probability,
         )
     else:
@@ -197,8 +203,8 @@ def main(argv: Optional[list] = None) -> int:
             "Streamlit is not installed in this environment, so the "
             "dashboard cannot start here. Install requirements.txt on a "
             "suitable machine, then run: streamlit run dashboard/app.py\n"
-            "No data is being shown or claimed in the meantime; source "
-            "access remains gated (see DATA_AUDIT.md).",
+            "No data is being shown or claimed in the meantime "
+            "(see DATA_AUDIT.md).",
             file=sys.stderr,
         )
         return 2

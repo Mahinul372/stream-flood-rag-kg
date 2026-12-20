@@ -1,5 +1,6 @@
-"""Warehouse slice: migrations, dbt models and validation helpers.
+"""River Severn warehouse: migrations, dbt models and validation helpers.
 
 Static artifacts only until PostgreSQL/PostGIS/pgvector and dbt are
-available in a Docker-capable environment (DATA_AUDIT.md section 8).
+run in a Docker-capable environment; service integration is
+unverified (no Docker in the VM; see DATA_AUDIT.md).
 """

@@ -71,7 +71,7 @@ class ComposeStructureTests(unittest.TestCase):
             service = self.services[name]
             self.assertEqual(service["profiles"], ["workers"])
             command = " ".join(service["command"])
-            self.assertIn("gated", command)
+            self.assertIn("unverified", command)
             self.assertIn("Nothing was", command)
 
     def test_no_hardcoded_secrets_in_compose(self):
@@ -95,7 +95,7 @@ class DeploymentFileTests(unittest.TestCase):
         self.assertTrue(users)
         self.assertNotIn(users[-1], ("root", "0"))
         self.assertIn("streamlit", text)
-        self.assertIn("gated", text)  # does not claim ingestion works
+        self.assertIn("unverified", text)  # does not claim integration works
 
     def test_postgres_image_has_postgis_and_pgvector(self):
         text = (ROOT / "docker" / "postgres" / "Dockerfile").read_text().lower()
@@ -113,17 +113,31 @@ class DeploymentFileTests(unittest.TestCase):
                 key, _, value = line.partition("=")
                 values[key] = value
         for var in (
-            "FFWC_API_BASE_URL", "FFWC_API_KEY", "NASA_EARTHDATA_USERNAME",
-            "NASA_EARTHDATA_PASSWORD", "RELIEFWEB_APPNAME", "POSTGRES_PASSWORD",
-            "NEO4J_PASSWORD", "KAFKA_BOOTSTRAP_SERVERS",
+            "EA_FLOOD_MONITORING_BASE_URL", "EA_HYDROLOGY_BASE_URL",
+            "SEVERN_DEFAULT_STATION_NAME", "NRFA_CACHE_DIR",
+            "NASA_EARTHDATA_USERNAME", "NASA_EARTHDATA_PASSWORD",
+            "POSTGRES_PASSWORD", "NEO4J_PASSWORD", "KAFKA_BOOTSTRAP_SERVERS",
         ):
             self.assertIn(var, values)
-        # Gated external endpoints/credentials must be blank, not guessed.
-        self.assertEqual(values["FFWC_API_BASE_URL"], "")
-        self.assertEqual(values["FFWC_API_KEY"], "")
-        self.assertEqual(values["RELIEFWEB_APPNAME"], "")
+        # EA data is OGL (no key); default station is Bewdley; raw NRFA
+        # cache is the gitignored local cache path.
+        self.assertEqual(values["SEVERN_DEFAULT_STATION_NAME"], "Bewdley")
+        self.assertEqual(values["NRFA_CACHE_DIR"], "data/cache/nrfa")
+        self.assertIn("environment.data.gov.uk",
+                      values["EA_FLOOD_MONITORING_BASE_URL"])
         self.assertIn("change-me", values["POSTGRES_PASSWORD"])
         self.assertIn("change-me", values["NEO4J_PASSWORD"])
+
+    def test_gitignore_covers_cache_raw_nrfa_and_secrets(self):
+        lines = {
+            line.strip()
+            for line in (ROOT / ".gitignore").read_text().splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        }
+        for pattern in ("data/cache/", "data/raw/", "nrfa_raw/", "raw_nrfa/",
+                        ".venv/", "__pycache__/", ".env"):
+            self.assertIn(pattern, lines)
+        self.assertIn("!.env.example", lines)
 
     def test_requirements_cover_stack_with_bounds(self):
         text = (ROOT / "requirements.txt").read_text().lower()

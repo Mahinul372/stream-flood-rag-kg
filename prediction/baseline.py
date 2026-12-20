@@ -1,56 +1,37 @@
-"""Persistence / distance-to-danger baseline.
+"""Persistence and upstream baselines -- the references to beat.
 
-The honest reference any learned model must beat: predict danger in 24h if
-the station is already at/above danger (persistence), optionally widened by
-a stated ``margin_m`` ("approaching danger").  The margin is configuration
-to justify on validation data, not a tuned result.
+Scores are unitless ratios to the relevant published threshold, so a
+score of 1.0 is the natural decision threshold: "already at/above
+threshold today (or upstream today), so predict exceedance tomorrow".
+For the Q05 task the persistence ratio uses daily-mean flow over Q05;
+for the peak tasks it uses daily-max flow over the primary threshold.
+The upstream baseline falls back to persistence at Montford (no
+upstream station in the reach) and when upstream data are missing;
+the fallback is counted in evaluation output.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Sequence
+import math
 
-from .features import FeatureRow, validate_no_leakage
-from .records import StationObservation
+from prediction.records import PredictionRow
 
 
-@dataclass(frozen=True)
-class DistanceToDangerBaseline:
-    margin_m: float = 0.0
-
-    def __post_init__(self) -> None:
-        if self.margin_m < 0:
-            raise ValueError("margin_m must be >= 0")
-
-    def score_observation(self, observation: StationObservation) -> float:
-        """Monotone risk score: level minus danger level (metres)."""
-
-        return observation.water_level_m - observation.danger_level_m
-
-    def predict_observation(self, observation: StationObservation) -> int:
-        return 1 if observation.distance_to_danger_m <= self.margin_m else 0
-
-    def score_row(self, row: FeatureRow) -> float:
-        validate_no_leakage(row)
-        distance = row.features.get("distance_to_danger_m")
-        if distance is None:
-            raise ValueError("feature row lacks distance_to_danger_m")
-        return -distance
-
-    def predict_row(self, row: FeatureRow) -> int:
-        validate_no_leakage(row)
-        distance = row.features.get("distance_to_danger_m")
-        if distance is None:
-            raise ValueError("feature row lacks distance_to_danger_m")
-        return 1 if distance <= self.margin_m else 0
-
-    def predict(self, rows: Sequence[FeatureRow]) -> list[int]:
-        return [self.predict_row(row) for row in rows]
-
-    def scores(self, rows: Sequence[FeatureRow]) -> list[float]:
-        return [self.score_row(row) for row in rows]
+def persistence_score(row: PredictionRow, label: str) -> float:
+    if label == "q05":
+        log_ratio = row.features["log_flow_mean_over_q05"]
+    else:
+        log_ratio = row.features["log_flow_max_over_primary"]
+    assert log_ratio is not None  # core feature, enforced at build time
+    return math.exp(log_ratio)
 
 
-# Persistence is the zero-margin special case, named for readability.
-PersistenceBaseline = DistanceToDangerBaseline
+def upstream_score(row: PredictionRow, label: str) -> tuple[float, bool]:
+    """Return (score, used_persistence_fallback)."""
+    if label == "q05":
+        log_ratio = row.features.get("log_upstream_flow_mean_over_q05")
+    else:
+        log_ratio = row.features.get("log_upstream_flow_max_over_primary")
+    if log_ratio is None:
+        return persistence_score(row, label), True
+    return math.exp(log_ratio), False

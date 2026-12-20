@@ -1,8 +1,14 @@
-"""Cross-component contract tests.
+"""Cross-component contract tests for the River Severn system.
 
-ALL records below are SYNTHETIC UNIT-TEST FIXTURES ONLY. They verify that the
-source-agnostic interfaces agree with each other; they are not FFWC, NASA, or
-ReliefWeb data and must never support research claims.
+All fixtures are SYNTHETIC unit-test data only. They verify that the
+owned components' interfaces agree with each other — event envelope,
+streaming producer/consumer, warehouse validation, dashboard view
+models and monitoring helpers. They are not EA/NRFA data and must
+never support research claims.
+
+Prediction, knowledge-graph and RAG interfaces are parallel work;
+their contracts are exercised by their own test files, and the
+coordinator can extend this file once those interfaces land.
 """
 
 from __future__ import annotations
@@ -14,261 +20,134 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from common import DataMode, EventEnvelope
-from dashboard import classify_freshness
-from dashboard.view_models import build_station_danger_view
-from ingestion import replay_event
-from knowledge_graph import Edge, InMemoryGraph, Node, NodeLabel, Provenance, RelationshipType
-from prediction import StationObservation, build_features, make_label
-from rag import (
-    Evidence,
-    ExtractiveAnswerComposer,
-    GraphEdge,
-    GraphNode,
-    InMemoryGraphRetriever,
-    InMemorySqlEvidenceRetriever,
-    InMemoryVectorRetriever,
-    RetrievalConfig,
-    SourceKind,
-    StructuredRecord,
-    build_all_configurations,
+from common import DataMode, EventEnvelope  # noqa: E402
+from dashboard import classify_freshness  # noqa: E402
+from dashboard.view_models import (  # noqa: E402
+    DEFAULT_STATION_NAME,
+    build_dashboard_state,
+    build_station_threshold_view,
 )
-from streaming import Consumer, ConsumeStatus, InMemoryProducer, RIVER_OBSERVATIONS
-from warehouse.validation import validate_observation_times
+from monitoring.metrics import message_quality_summary  # noqa: E402
+from streaming import (  # noqa: E402
+    Consumer,
+    ConsumeStatus,
+    InMemoryProducer,
+    RIVER_OBSERVATIONS,
+)
+from warehouse.validation import (  # noqa: E402
+    above_threshold,
+    in_prediction_scope,
+    margin_to_threshold_m3s,
+    validate_observation_times,
+    validate_threshold,
+)
 
 UTC = timezone.utc
-T0 = datetime(2026, 7, 1, 9, 0, tzinfo=UTC)  # synthetic fixture time
+T0 = datetime(2026, 1, 1, 9, 0, tzinfo=UTC)  # synthetic instant
 
 
-def synthetic_river_event() -> EventEnvelope:
+def synthetic_river_event(mode=DataMode.HISTORICAL_REPLAY) -> EventEnvelope:
+    """Synthetic fixture only — invented station and values."""
     return EventEnvelope(
-        source="synthetic_unit_test_source",
-        source_record_id="synthetic-record-1",
+        source="unit_test_fixture_source",
+        source_record_id="unit-test-severn-record-1",
         event_type="river_observation",
         observed_at=T0,
-        ingested_at=T0 + timedelta(minutes=5),
-        data_mode=DataMode.SYNTHETIC_TEST,
+        published_at=T0 + timedelta(minutes=15),
+        ingested_at=T0 + timedelta(days=30),
+        data_mode=mode,
         payload={
-            "station_id": "SYN-A",
-            "station_name": "Synthetic fixture station",
-            "river_name": "Synthetic fixture river",
-            "water_level_m": 9.5,
-            "danger_level_m": 10.0,
-            "datum": "mMSL",
+            "station_id": "SYNTHETIC-STATION-1",
+            "station_name": "Synthetic unit-test station",
+            "river_name": "River Severn",
+            "flow_m3s": 100.0,
+            "water_level_m": 2.0,
+            "datum": "station_datum",
+            "bankfull_flow_m3s": 200.0,
+            "qmed_flow_m3s": 150.0,
+            "q05_flow_m3s": 90.0,
+            "water_day": "2026-01-01",
+            "is_tidal": False,
         },
-        provenance="synthetic unit-test fixture; not a real observation",
-        licence_note="synthetic fixture; no source licence applies",
+        provenance="unit-test fixture; historical replay of invented data",
+        licence_note="unit-test fixture; no licence applies",
     )
 
 
 class CrossComponentContractTests(unittest.TestCase):
-    def test_event_streaming_warehouse_dashboard_prediction_graph_agree(self) -> None:
+    def test_event_streaming_warehouse_dashboard_agree(self) -> None:
         event = synthetic_river_event()
+        payload = event.payload
 
+        # Streaming: producer routes by event type; consumer dedups.
         producer = InMemoryProducer()
-        producer.publish_event(event)
-        self.assertEqual((event,), producer.messages_on(RIVER_OBSERVATIONS))
+        topic = producer.publish_event(event)
+        self.assertEqual(topic, RIVER_OBSERVATIONS)
+        self.assertEqual(len(producer.messages), 1)
+        self.assertEqual(producer.messages[0][0], RIVER_OBSERVATIONS)
 
-        handled: list[EventEnvelope] = []
-        consumer = Consumer(handled.append, sleeper=lambda _: None)
-        result = consumer.handle(event.to_json(), topic=RIVER_OBSERVATIONS)
-        self.assertEqual(ConsumeStatus.PROCESSED, result.status)
-        self.assertEqual([event], handled)
-        self.assertEqual(
-            ConsumeStatus.DUPLICATE,
-            consumer.handle(event.to_json(), topic=RIVER_OBSERVATIONS).status,
-        )
+        handled = []
+        consumer = Consumer(handler=handled.append)
+        first = consumer.handle(event.to_json(), topic=RIVER_OBSERVATIONS)
+        second = consumer.handle(event.to_json(), topic=RIVER_OBSERVATIONS)
+        self.assertEqual(first.status, ConsumeStatus.PROCESSED)
+        self.assertEqual(second.status, ConsumeStatus.DUPLICATE)
+        self.assertEqual(len(handled), 1)
+        self.assertEqual(handled[0].event_id, event.event_id)
 
-        # Canonical mode strings must be accepted by warehouse validation.
+        # Warehouse validation agrees with the payload contract.
         validate_observation_times(
-            event.observed_at, event.ingested_at, event.data_mode.value
+            event.observed_at, event.ingested_at, event.data_mode.value)
+        for threshold_type, field in (
+                ("bankfull", "bankfull_flow_m3s"),
+                ("qmed", "qmed_flow_m3s"),
+                ("q05", "q05_flow_m3s")):
+            validate_threshold(threshold_type, payload[field])
+        self.assertFalse(above_threshold(payload["flow_m3s"],
+                                         payload["bankfull_flow_m3s"]))
+        self.assertTrue(above_threshold(payload["flow_m3s"],
+                                        payload["q05_flow_m3s"]))
+        self.assertEqual(
+            margin_to_threshold_m3s(payload["flow_m3s"],
+                                    payload["bankfull_flow_m3s"]),
+            100.0,
         )
+        self.assertTrue(in_prediction_scope(payload["is_tidal"]))
+        self.assertFalse(in_prediction_scope(True))  # tidal reach excluded
 
-        station_view = build_station_danger_view(
-            {
-                **event.payload,
-                "mode": event.data_mode.value,
-                "observed_at": event.observed_at,
-                "ingested_at": event.ingested_at,
-            },
-            now=event.ingested_at,
-        )
-        self.assertEqual("below_danger", station_view.status)
-        self.assertEqual(0.5, station_view.margin_m)
-        self.assertEqual("synthetic_test", station_view.freshness.status.value)
+        # Dashboard view model consumes the same record shape.
+        record = dict(payload)
+        record["mode"] = event.data_mode.value
+        record["observed_at"] = event.observed_at
+        record["ingested_at"] = event.ingested_at
+        view = build_station_threshold_view(record, now=event.ingested_at)
+        self.assertEqual(view.status, "below_bankfull")
+        self.assertEqual(view.margin_to_bankfull_m3s, 100.0)
+        self.assertEqual(view.flow_to_bankfull_ratio, 0.5)
+        self.assertFalse(view.freshness.is_live)  # replay is never live
 
-        current = StationObservation(
-            station_id="SYN-A",
-            observed_at=T0,
-            available_at=T0 + timedelta(minutes=5),
-            water_level_m=9.5,
-            danger_level_m=10.0,
-            datum="mMSL",
-            source="synthetic fixture",
-        )
-        future = StationObservation(
-            station_id="SYN-A",
-            observed_at=T0 + timedelta(hours=24),
-            available_at=T0 + timedelta(hours=24, minutes=5),
-            water_level_m=10.1,
-            danger_level_m=10.0,
-            datum="mMSL",
-            source="synthetic fixture",
-        )
-        features = build_features(
-            station_id="SYN-A",
-            issue_time=T0 + timedelta(minutes=5),
-            observations=[current, future],
-        )
-        self.assertEqual(0.5, features.features["distance_to_danger_m"])
-        label = make_label(
-            [current, future], station_id="SYN-A", issue_time=T0
-        )
-        self.assertEqual(1, label.label)
+        state = build_dashboard_state([record], now=event.ingested_at)
+        self.assertEqual(state.default_station_name, DEFAULT_STATION_NAME)
+        self.assertEqual(DEFAULT_STATION_NAME, "Bewdley")
+        self.assertIn("Montford", state.study_reach)
+        self.assertFalse(state.prediction.available)  # results pending
 
-        graph = InMemoryGraph()
-        station = Node(
-            NodeLabel.RIVER_STATION,
-            {"station_id": "SYN-A", "station_name": "Synthetic fixture station"},
-        )
-        condition = Node(
-            NodeLabel.OBSERVED_CONDITION,
-            {
-                "condition_id": "synthetic-condition-1",
-                "station_id": "SYN-A",
-                "observed_at": T0,
-                "evidence_ref": event.event_id,
-                "water_level_m": 9.5,
-                "danger_level_m": 10.0,
-                "datum": "mMSL",
-                "margin_to_danger_m": 0.5,
-                "ingestion_mode": event.data_mode.value,
-            },
-        )
-        graph.add_edge(
-            Edge(
-                RelationshipType.OBSERVED_AT,
-                condition,
-                station,
-                Provenance(
-                    source_id="synthetic_unit_test_source",
-                    source_timestamp=T0,
-                    evidence_ref=event.event_id,
-                    ingestion_mode=event.data_mode.value,
-                ),
-            )
-        )
-        # Synthetic conditions are excluded from research-style graph queries.
-        self.assertEqual([], graph.stations_approaching_danger(1.0, T0))
+        # Monitoring summary over the consumer counters.
+        summary = message_quality_summary(
+            total_received=2, duplicates=1, malformed=0)
+        self.assertEqual(summary.duplicate_rate, 0.5)
 
     def test_replay_mode_is_never_live_across_components(self) -> None:
-        original = EventEnvelope(
-            source="synthetic_unit_test_source",
-            source_record_id="synthetic-replay-source",
-            event_type="river_observation",
-            observed_at=T0,
-            ingested_at=T0 + timedelta(minutes=5),
-            data_mode=DataMode.SYNTHETIC_TEST,
-            payload={
-                "station_id": "SYN-A",
-                "water_level_m": 9.5,
-                "danger_level_m": 10.0,
-                "datum": "mMSL",
-            },
-            provenance="synthetic unit-test fixture",
-            licence_note="synthetic fixture",
+        event = synthetic_river_event()
+        freshness = classify_freshness(
+            event.data_mode.value, event.observed_at, event.ingested_at,
+            now=event.ingested_at,
         )
-        # Synthetic data cannot be laundered into historical replay.
-        with self.assertRaises(ValueError):
-            replay_event(original, ingested_at=T0 + timedelta(days=30))
-
-        assessment = classify_freshness(
-            "historical_replay",
-            T0,
-            T0 + timedelta(days=30),
-            now=T0 + timedelta(days=30),
-        )
-        self.assertEqual("historical_replay", assessment.status.value)
-        self.assertFalse(assessment.is_live)
-        validate_observation_times(T0, T0 + timedelta(days=30), "historical_replay")
-
-    def test_four_rag_configurations_share_evidence_contract(self) -> None:
-        vector = InMemoryVectorRetriever(
-            [
-                Evidence(
-                    "synthetic-vector-1",
-                    SourceKind.VECTOR,
-                    "Synthetic fixture station level evidence",
-                    station_id="SYN-A",
-                    timestamp=T0,
-                )
-            ],
-            scoring="lexical",
-        )
-        sql = InMemorySqlEvidenceRetriever(
-            [
-                StructuredRecord(
-                    evidence_id="synthetic-sql-1",
-                    text="Synthetic fixture station level record",
-                    station_id="SYN-A",
-                    timestamp=T0,
-                    fields={"water_level_m": "9.5"},
-                )
-            ]
-        )
-        graph = InMemoryGraphRetriever(
-            nodes=[
-                GraphNode(
-                    "synthetic-station",
-                    "Station",
-                    "synthetic fixture station",
-                    station_id="SYN-A",
-                    evidence_ids=("synthetic-graph-1",),
-                )
-            ],
-            edges=[],
-            evidence=[
-                Evidence(
-                    "synthetic-graph-1",
-                    SourceKind.GRAPH,
-                    "Synthetic fixture station graph evidence",
-                    station_id="SYN-A",
-                    timestamp=T0,
-                )
-            ],
-        )
-        configs = build_all_configurations(vector=vector, sql=sql, graph=graph)
-        kinds = {
-            config: {
-                item.source_kind
-                for item in retriever.retrieve(
-                    "synthetic fixture station level", top_k=10
-                )
-            }
-            for config, retriever in configs.items()
-        }
-        self.assertEqual({SourceKind.VECTOR}, kinds[RetrievalConfig.A_VECTOR])
-        self.assertEqual(
-            {SourceKind.VECTOR, SourceKind.SQL},
-            kinds[RetrievalConfig.B_VECTOR_SQL],
-        )
-        self.assertEqual(
-            {SourceKind.VECTOR, SourceKind.GRAPH},
-            kinds[RetrievalConfig.C_VECTOR_GRAPH],
-        )
-        self.assertEqual(
-            {SourceKind.VECTOR, SourceKind.SQL, SourceKind.GRAPH},
-            kinds[RetrievalConfig.D_FULL_HYBRID],
-        )
-
-        evidence = configs[RetrievalConfig.D_FULL_HYBRID].retrieve(
-            "synthetic fixture station level", top_k=10
-        )
-        answer = ExtractiveAnswerComposer().compose(
-            "What does the synthetic fixture say?", evidence
-        )
-        self.assertTrue(answer.sufficient)
-        self.assertEqual(len(evidence), len(answer.citations))
+        self.assertFalse(freshness.is_live)
+        self.assertEqual(freshness.status.value, "historical_replay")
+        # The envelope itself refuses to relabel replay as live.
+        with self.assertRaises(Exception):
+            synthetic_river_event(mode=DataMode.LIVE)
 
 
 if __name__ == "__main__":

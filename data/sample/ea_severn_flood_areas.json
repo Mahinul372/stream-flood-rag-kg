@@ -1,0 +1,1162 @@
+{
+  "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+  "fetched_at_utc": "2026-12-20T09:25:32.412581+00:00",
+  "licence": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+  "filter": "riverOrSea exactly 'River Severn'",
+  "count": 64,
+  "note": "Verified 2026-12-20: 64 exact-match areas; 3 further non-tidal areas list 'River Severn, ...' and 18 list 'Severn Estuary' (tidal, out of scope) in the full list.",
+  "flood_areas": [
+    {
+      "flood_area_id": "031FWFSE545",
+      "label": "River Severn at Deerhurst",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "River Severn at Deerhurst",
+      "latitude": 51.96755,
+      "longitude": -2.18759,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE545/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWBSE590",
+      "label": "River Severn at Gloucester",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "River Severn at Gloucester",
+      "latitude": 51.87063,
+      "longitude": -2.24891,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE590/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE540",
+      "label": "River Severn at Abbots Court, Deerhurst",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "River Severn at Abbots Court, Deerhurst",
+      "latitude": 51.96677,
+      "longitude": -2.19367,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE540/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE450",
+      "label": "River Severn in South Worcester",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn in South Worcester",
+      "latitude": 52.18092,
+      "longitude": -2.22459,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE450/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031WAF108",
+      "label": "River Severn in Worcestershire",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire, Shropshire, Worcestershire",
+      "description": "River Severn in Worcestershire",
+      "latitude": 52.17335,
+      "longitude": -2.23989,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF108/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE360",
+      "label": "River Severn at Severnside, Bewdley",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Severnside, Bewdley",
+      "latitude": 52.37482,
+      "longitude": -2.31301,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE360/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWTSE690",
+      "label": "Slimbridge on the Severn Estuary",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "Slimbridge on the Severn Estuary",
+      "latitude": 51.73875,
+      "longitude": -2.39635,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE690/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE270",
+      "label": "River Severn at Sutton Wharf",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at Sutton Wharf",
+      "latitude": 52.60761,
+      "longitude": -2.4293,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE270/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031WAF103",
+      "label": "River Severn in Shropshire",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire, Telford and Wrekin, Worcestershire",
+      "description": "River Severn in Shropshire",
+      "latitude": 52.68705,
+      "longitude": -2.6954,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031WAF103/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE180",
+      "label": "River Severn at Pentre",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at Pentre",
+      "latitude": 52.75071,
+      "longitude": -2.94215,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE180/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE510",
+      "label": "River Severn at Bushley",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire, Worcestershire",
+      "description": "River Severn at Bushley",
+      "latitude": 52.00775,
+      "longitude": -2.17786,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE510/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE330",
+      "label": "River Severn at Upper Arley",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Upper Arley",
+      "latitude": 52.41619,
+      "longitude": -2.34447,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE330/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWTSE660",
+      "label": "Framilode and Priding on the Severn Estuary",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "Framilode and Priding on the Severn Estuary",
+      "latitude": 51.79245,
+      "longitude": -2.37406,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE660/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE240",
+      "label": "River Severn at Buildwas",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at Buildwas",
+      "latitude": 52.63585,
+      "longitude": -2.54058,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE240/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWBSE620",
+      "label": "River Severn at Minsterworth and Stonebench",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "River Severn at Minsterworth and Stonebench including Corn Ham, Calcotts Green and Main Road, Minsterworth",
+      "latitude": 51.84758,
+      "longitude": -2.3348,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE620/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE580",
+      "label": "River Severn at Twigworth and Longford",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "River Severn at Twigworth and Longford",
+      "latitude": 51.88596,
+      "longitude": -2.23584,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE580/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE495",
+      "label": "River Severn at Dunns Lane, Upton upon Severn",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Dunns Lane, Upton upon Severn",
+      "latitude": 52.06353,
+      "longitude": -2.21405,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE495/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE490",
+      "label": "River Severn at East Waterside, Upton upon Severn",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at East Waterside, Upton upon Severn",
+      "latitude": 52.06599,
+      "longitude": -2.21221,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE490/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE300",
+      "label": "River Severn at Wellmeadow Estate, Bridgnorth",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at Wellmeadow Estate, Bridgnorth",
+      "latitude": 52.5298,
+      "longitude": -2.41401,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE300/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWTSE630",
+      "label": "Tidal Severn from Elmore to Rodley",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "Tidal Severn from Elmore to Rodley including Elmore Back, Bollow, and Longney",
+      "latitude": 51.82049,
+      "longitude": -2.35489,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE630/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE210",
+      "label": "River Severn at Frankwell, Shrewsbury",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at Frankwell, Shrewsbury",
+      "latitude": 52.71095,
+      "longitude": -2.75791,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE210/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE550",
+      "label": "River Severn at Apperley and The Leigh",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "River Severn at Apperley and The Leigh including Deerhurst Walton and Prior's Norton",
+      "latitude": 51.93953,
+      "longitude": -2.19669,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE550/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE465",
+      "label": "River Severn at Court Meadow, Kempsey and Callow End",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Court Meadow, Kempsey and Callow End",
+      "latitude": 52.14844,
+      "longitude": -2.22818,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE465/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE370",
+      "label": "River Severn at Wribbenhall, Bewdley",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Wribbenhall, Bewdley",
+      "latitude": 52.37618,
+      "longitude": -2.31198,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE370/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE280",
+      "label": "River Severn at Fort Pendlestone and Severn Hall",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at Fort Pendlestone and Severn Hall",
+      "latitude": 52.55133,
+      "longitude": -2.40851,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE280/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE190",
+      "label": "River Severn at Shrawardine, Montford Bridge and Mytton",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at Shrawardine, Montford Bridge and Mytton",
+      "latitude": 52.72559,
+      "longitude": -2.87002,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE190/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE525",
+      "label": "River Severn at Severn Ham, Tewkesbury",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire, Worcestershire",
+      "description": "River Severn at Severn Ham, including Abbey Mill, Upper and Lower Lode and Shakespeare Court",
+      "latitude": 51.9939,
+      "longitude": -2.16923,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE525/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWBSE570",
+      "label": "River Severn at Sandhurst and Maisemore",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "River Severn at Sandhurst and Maisemore including Walham and Severnside Farm",
+      "latitude": 51.89378,
+      "longitude": -2.25333,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE570/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE520",
+      "label": "River Severn at Tewkesbury",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire, Worcestershire",
+      "description": "River Severn at Tewkesbury",
+      "latitude": 51.99171,
+      "longitude": -2.14531,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE520/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE435",
+      "label": "River Severn at Pitchcroft, North Worcester",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Pitchcroft, North Worcester",
+      "latitude": 52.20012,
+      "longitude": -2.23335,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE435/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE430",
+      "label": "River Severn in North Worcester",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn in North Worcester",
+      "latitude": 52.20997,
+      "longitude": -2.23918,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE430/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE340",
+      "label": "River Severn at Northwood, Bewdley",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Northwood, Bewdley",
+      "latitude": 52.39321,
+      "longitude": -2.32878,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE340/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWTSE670",
+      "label": "Arlingham on the Severn Estuary",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "Arlingham on the Severn Estuary",
+      "latitude": 51.79699,
+      "longitude": -2.42488,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE670/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE250",
+      "label": "River Severn at Ironbridge and Jackfield",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire, Telford and Wrekin",
+      "description": "River Severn at Ironbridge and Jackfield including Coalport",
+      "latitude": 52.62102,
+      "longitude": -2.45658,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE250/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE400",
+      "label": "River Severn at Larford, Riverlands and Holt Fleet",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Larford, Riverlands, Holt Heath and Holt Fleet",
+      "latitude": 52.27049,
+      "longitude": -2.26556,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE400/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE310",
+      "label": "River Severn at Quatford",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at Quatford",
+      "latitude": 52.51459,
+      "longitude": -2.39137,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE310/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWTSE640",
+      "label": "Epney on the Severn Estuary",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "Epney on the Severn Estuary",
+      "latitude": 51.79671,
+      "longitude": -2.33036,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE640/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE220",
+      "label": "River Severn at the Showground and The Quarry, Shrewsbury",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at the Showground and The Quarry, Shrewsbury",
+      "latitude": 52.71575,
+      "longitude": -2.76337,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE220/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWBSE600",
+      "label": "River Severn at Alney Island, Gloucester",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "River Severn at Alney Island, Gloucester",
+      "latitude": 51.87218,
+      "longitude": -2.2597,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE600/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE475",
+      "label": "River Severn at Hanley Road, Upton upon Severn",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Hanley Road, Upton upon Severn",
+      "latitude": 52.06701,
+      "longitude": -2.22287,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE475/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE470",
+      "label": "River Severn at Clifton and Severn Stoke",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Clifton and Severn Stoke including Clevelode and Rhydd",
+      "latitude": 52.10933,
+      "longitude": -2.22762,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE470/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE380",
+      "label": "River Severn at Severn Bank Park",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Severn Bank Park",
+      "latitude": 52.35489,
+      "longitude": -2.31193,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE380/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWTSE700",
+      "label": "Purton on the Severn Estuary",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "Purton on the Severn Estuary",
+      "latitude": 51.73813,
+      "longitude": -2.44594,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE700/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE290",
+      "label": "River Severn at Bridgnorth",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at Bridgnorth",
+      "latitude": 52.53449,
+      "longitude": -2.41435,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE290/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE530",
+      "label": "River Severn at Chaceley and Haw Bridge",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "River Severn at Chaceley and Haw Bridge including Tirley and Town Street",
+      "latitude": 51.9567,
+      "longitude": -2.22099,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE530/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE440",
+      "label": "River Severn at Hylton Road, Worcester",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Hylton Road, Worcester",
+      "latitude": 52.19393,
+      "longitude": -2.23341,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE440/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE350",
+      "label": "River Severn at Bewdley, Blackstone and Stourport",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Bewdley, Blackstone and Stourport",
+      "latitude": 52.33271,
+      "longitude": -2.2771,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE350/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWTSE680",
+      "label": "Westbury, Broadoak and Newnham on the Severn Estuary",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "Westbury, Broadoak and Newnham on the Severn Estuary",
+      "latitude": 51.82195,
+      "longitude": -2.41894,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE680/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE260",
+      "label": "River Severn at the Wharfage, Ironbridge",
+      "river_or_sea": "River Severn",
+      "county": "Telford and Wrekin",
+      "description": "River Severn at the Wharfage, Ironbridge",
+      "latitude": 52.62892,
+      "longitude": -2.48956,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE260/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE505",
+      "label": "River Severn at New Street and Backfields Lane, Upton upon Severn",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at New Street and Backfields Lane, Upton upon Severn",
+      "latitude": 52.06255,
+      "longitude": -2.21936,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE505/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE500",
+      "label": "River Severn at Uckinghall",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Uckinghall",
+      "latitude": 52.04039,
+      "longitude": -2.1952,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE500/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE410",
+      "label": "River Severn at Hawford Wood and Bevere",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Hawford Wood and Bevere",
+      "latitude": 52.23807,
+      "longitude": -2.23878,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE410/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE320",
+      "label": "River Severn at Hampton Loade and Highley",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire, Worcestershire",
+      "description": "River Severn at Hampton Loade and Highley",
+      "latitude": 52.44014,
+      "longitude": -2.36585,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE320/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWTSE650",
+      "label": "Severn Estuary at Frampton, Upper Framilode & Saul",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "Frampton, Upper Framilode and Saul on the Severn Estuary",
+      "latitude": 51.7781,
+      "longitude": -2.36546,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE650/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE230",
+      "label": "River Severn at Coleham Head, Shrewsbury",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at Coleham Head, Shrewsbury",
+      "latitude": 52.70773,
+      "longitude": -2.74419,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE230/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWBSE610",
+      "label": "River Severn at Hempsted",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "River Severn at Hempsted",
+      "latitude": 51.85586,
+      "longitude": -2.27226,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWBSE610/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE485",
+      "label": "River Severn at Waterside, Upton upon Severn",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Waterside, Upton upon Severn",
+      "latitude": 52.06377,
+      "longitude": -2.21626,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE485/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE480",
+      "label": "R Severn - Hanley Castle, Rectory Rd & Saxons Lode",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Hanley Castle, Rectory Road in Upton upon Severn, Saxons Lode and riverside properties in Uckinghall",
+      "latitude": 52.0562,
+      "longitude": -2.21454,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE480/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE390",
+      "label": "River Severn Sandy Lane and Severnside, Stourport",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn Sandy Lane Industrial Estate, Moor Hall Lane and Severnside Cottages, Stourport",
+      "latitude": 52.32627,
+      "longitude": -2.26762,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE390/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWTSE710",
+      "label": "Sharpness and Lydney Harbour on the Severn Estuary",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "Sharpness and Lydney Harbour on the Severn Estuary",
+      "latitude": 51.71315,
+      "longitude": -2.50278,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWTSE710/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE200",
+      "label": "River Severn at Shrewsbury",
+      "river_or_sea": "River Severn",
+      "county": "Shropshire",
+      "description": "River Severn at Shrewsbury",
+      "latitude": 52.71383,
+      "longitude": -2.76053,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE200/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE560",
+      "label": "River Severn at Ashleworth",
+      "river_or_sea": "River Severn",
+      "county": "Gloucestershire",
+      "description": "River Severn at Ashleworth",
+      "latitude": 51.92776,
+      "longitude": -2.25724,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE560/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE515",
+      "label": "River Severn at Ryall",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Ryall including properties in The Beeches and Ryall Meadow",
+      "latitude": 52.06327,
+      "longitude": -2.20347,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE515/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    },
+    {
+      "flood_area_id": "031FWFSE535",
+      "label": "River Severn at Upton upon Severn",
+      "river_or_sea": "River Severn",
+      "county": "Worcestershire",
+      "description": "River Severn at Upton upon Severn including properties in Church Street, High Street, Old Street, Longfield, Ham View, William Tennant Way, Lancaster Close and Upton Gardens",
+      "latitude": 52.05962,
+      "longitude": -2.21178,
+      "polygon_url": "http://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE535/polygon",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas.json?_limit=200&riverOrSea=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:32.412581+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "e50ff416c226a9e03a222bde101e69ba42ad52dff9b1e72a2ffb87490310b80f"
+      }
+    }
+  ]
+}

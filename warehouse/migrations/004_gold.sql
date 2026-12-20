@@ -1,8 +1,10 @@
 -- 004_gold.sql
--- Feature-ready / serving / evaluation objects.
+-- Feature-ready / serving / evaluation objects (River Severn).
 -- Synthetic unit-test rows are excluded from every gold view below.
--- Prediction tables exist so the experiment, IF the historical-data gate
--- passes, has a leakage-safe home; their existence claims no model or result.
+-- Prediction task: next-water-day bankfull/QMED exceedance on the
+-- non-tidal Montford to Haw Bridge reach. Prediction tables exist so
+-- evaluated runs have a leakage-safe home; their existence claims no
+-- model or result (metrics are supplied separately; see REPORT.md).
 
 BEGIN;
 
@@ -12,21 +14,28 @@ SELECT DISTINCT ON (o.station_id)
     o.station_id,
     s.station_name,
     s.river_name,
-    s.district,
-    s.upazila,
+    s.catchment,
+    s.flood_area_id,
+    s.flood_area_name,
+    s.is_tidal,
+    s.in_prediction_scope,
     s.latitude,
     s.longitude,
     o.observed_at,
+    o.water_day,
+    o.flow_m3s,
     o.water_level_m,
     o.datum,
-    o.danger_level_m_at_observation,
-    o.above_danger_level,
-    CASE WHEN o.water_level_m IS NULL
-              OR o.danger_level_m_at_observation IS NULL
-              OR o.danger_level_datum IS DISTINCT FROM o.datum
+    o.bankfull_flow_m3s_at_observation,
+    o.qmed_flow_m3s_at_observation,
+    o.q05_flow_m3s_at_observation,
+    o.above_bankfull,
+    o.above_qmed,
+    CASE WHEN o.flow_m3s IS NULL
+              OR o.bankfull_flow_m3s_at_observation IS NULL
          THEN NULL
-         ELSE o.danger_level_m_at_observation - o.water_level_m
-    END AS margin_to_danger_m,
+         ELSE o.bankfull_flow_m3s_at_observation - o.flow_m3s
+    END AS margin_to_bankfull_m3s,
     o.ingestion_mode,
     o.quality_flag,
     o.source_id,
@@ -37,61 +46,77 @@ WHERE o.quality_flag <> 'quarantined'
   AND o.ingestion_mode <> 'synthetic_test'
 ORDER BY o.station_id, o.observed_at DESC, o.ingested_at DESC;
 
--- Daily station summary (dbt incremental model populates this table).
+-- Daily (water-day) station summary; dbt incremental model populates it.
 CREATE TABLE IF NOT EXISTS gold.station_daily_summary (
     station_id          text NOT NULL REFERENCES silver.stations (station_id),
-    summary_date        date NOT NULL,       -- UTC date of observed_at; revisit once TZ confirmed
-    datum               text NOT NULL CHECK (datum IN ('mMSL', 'mPWD', 'unknown')),
+    water_day           date NOT NULL,       -- source-defined day label
     observation_count   integer NOT NULL CHECK (observation_count >= 0),
     missing_count       integer NOT NULL CHECK (missing_count >= 0),
-    min_water_level_m   numeric(8, 3),
+    min_flow_m3s        numeric(10, 3),
+    max_flow_m3s        numeric(10, 3),
+    mean_flow_m3s       numeric(10, 3),
     max_water_level_m   numeric(8, 3),
-    mean_water_level_m  numeric(8, 3),
-    max_exceedance_m    numeric(8, 3),       -- max(level - contemporaneous danger level)
-    any_above_danger    boolean,
+    bankfull_flow_m3s   numeric(10, 3),
+    qmed_flow_m3s       numeric(10, 3),
+    any_above_bankfull  boolean,
+    any_above_qmed      boolean,
     rainfall_accumulation_mm numeric(12, 4)
         CHECK (rainfall_accumulation_mm IS NULL OR rainfall_accumulation_mm >= 0),
     rainfall_matching_method text,
     computed_at         timestamptz NOT NULL DEFAULT now(),
-    PRIMARY KEY (station_id, summary_date, datum),
-    CHECK (min_water_level_m IS NULL OR max_water_level_m IS NULL
-           OR min_water_level_m <= max_water_level_m),
+    PRIMARY KEY (station_id, water_day),
+    CHECK (min_flow_m3s IS NULL OR max_flow_m3s IS NULL
+           OR min_flow_m3s <= max_flow_m3s),
     CHECK (missing_count <= observation_count)
 );
 
 -- Feature-ready station observations with leakage guards:
 -- * rainfall antecedents only count rows available_at <= issue time;
--- * the 24h label is filled ONLY on an exact t+24h observation with a
---   same-datum danger level. No tolerance is guessed: cadence/timezone are
---   unverified, so the label stays NULL until real history justifies one.
+-- * next-water-day labels aggregate the following water day at the
+--   same station/mode: label is true if any observation that day is at
+--   or above the threshold in force, NULL if that day has no usable
+--   flow/threshold pair. No tolerance is guessed.
+-- * tidal stations are flagged in_prediction_scope = false and must
+--   be excluded from prediction training/evaluation.
 CREATE OR REPLACE VIEW gold.feature_ready_station_observations AS
 SELECT
     o.observation_id,
     o.station_id,
+    s.in_prediction_scope,
     o.observed_at AS issue_at,
+    o.water_day AS issue_water_day,
+    o.flow_m3s,
     o.water_level_m,
     o.datum,
-    o.danger_level_m_at_observation,
-    CASE WHEN o.water_level_m IS NULL
-              OR o.danger_level_m_at_observation IS NULL
-              OR o.danger_level_datum IS DISTINCT FROM o.datum
+    o.bankfull_flow_m3s_at_observation,
+    o.qmed_flow_m3s_at_observation,
+    o.q05_flow_m3s_at_observation,
+    CASE WHEN o.flow_m3s IS NULL
+              OR o.bankfull_flow_m3s_at_observation IS NULL
          THEN NULL
-         ELSE o.danger_level_m_at_observation - o.water_level_m
-    END AS margin_to_danger_m,
-    o.trend_3h_m,
-    o.change_24h_m,
+         ELSE o.bankfull_flow_m3s_at_observation - o.flow_m3s
+    END AS margin_to_bankfull_m3s,
+    CASE WHEN o.flow_m3s IS NULL
+              OR o.bankfull_flow_m3s_at_observation IS NULL
+              OR o.bankfull_flow_m3s_at_observation <= 0
+         THEN NULL
+         ELSE o.flow_m3s / o.bankfull_flow_m3s_at_observation
+    END AS flow_to_bankfull_ratio,
+    lag(o.flow_m3s) OVER w AS previous_flow_m3s,
     lag(o.water_level_m) OVER w AS previous_water_level_m,
-    lag(o.observed_at)   OVER w AS previous_observed_at,
+    lag(o.observed_at) OVER w AS previous_observed_at,
     rain.rainfall_1d_mm,
     rain.rainfall_3d_mm,
     rain.rainfall_7d_mm,
-    label.label_observed_at,
-    label.label_24h_danger_exceeded,
+    label.label_water_day,
+    label.label_next_water_day_bankfull_exceeded,
+    label.label_next_water_day_qmed_exceeded,
     o.ingestion_mode,
     o.timezone_confirmed,
     o.source_id,
     o.source_record_id
 FROM silver.river_observations o
+JOIN silver.stations s ON s.station_id = o.station_id
 LEFT JOIN LATERAL (
     SELECT
         sum(r.accumulation_mm) FILTER
@@ -108,18 +133,19 @@ LEFT JOIN LATERAL (
       AND r.ingestion_mode <> 'synthetic_test'
 ) rain ON true
 LEFT JOIN LATERAL (
-    SELECT f.observed_at AS label_observed_at,
-           f.above_danger_level AS label_24h_danger_exceeded
+    SELECT (o.water_day + 1) AS label_water_day,
+           bool_or(f.above_bankfull) AS label_next_water_day_bankfull_exceeded,
+           bool_or(f.above_qmed) AS label_next_water_day_qmed_exceeded
     FROM silver.river_observations f
     WHERE f.station_id = o.station_id
-      AND f.observed_at = o.observed_at + interval '24 hours'
+      AND o.water_day IS NOT NULL
+      AND f.water_day = o.water_day + 1
       AND f.quality_flag <> 'quarantined'
       AND f.ingestion_mode = o.ingestion_mode
-    LIMIT 1
 ) label ON true
 WHERE o.quality_flag <> 'quarantined'
   AND o.ingestion_mode <> 'synthetic_test'
-WINDOW w AS (PARTITION BY o.station_id, o.datum ORDER BY o.observed_at);
+WINDOW w AS (PARTITION BY o.station_id ORDER BY o.observed_at);
 
 -- ------------------------------------------------------------- document chunks
 -- Embedding dimension 384 is a placeholder design choice for a CPU-lightweight
@@ -155,18 +181,20 @@ CREATE TABLE IF NOT EXISTS gold.prediction_runs (
     run_id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     model_name        text NOT NULL,
     model_version     text NOT NULL,
-    task              text NOT NULL DEFAULT 'danger_level_exceeded_24h'
-        CHECK (task IN ('danger_level_exceeded_24h')),
+    task              text NOT NULL
+        DEFAULT 'next_water_day_bankfull_exceedance'
+        CHECK (task IN ('next_water_day_bankfull_exceedance',
+                        'next_water_day_qmed_exceedance')),
     training_window_start timestamptz,
     training_window_end   timestamptz,
     evaluation_split  text
         CHECK (evaluation_split IS NULL OR evaluation_split IN
                ('chronological', 'chronological_station_aware')),
-    -- Random row splitting is prohibited by the audit; there is no such value.
+    -- Random row splitting is prohibited; there is no such value.
     data_mode         text NOT NULL
         CHECK (data_mode IN ('live', 'delayed', 'historical_replay', 'historical_backfill',
                              'synthetic_test')),
-    gate_evidence_ref text,                  -- link to go/redesign decision record
+    gate_evidence_ref text,                  -- link to evaluation decision record
     created_at        timestamptz NOT NULL DEFAULT now(),
     CHECK (training_window_end IS NULL OR training_window_start IS NULL
            OR training_window_end > training_window_start)
@@ -177,16 +205,17 @@ CREATE TABLE IF NOT EXISTS gold.predictions (
     run_id            uuid NOT NULL REFERENCES gold.prediction_runs (run_id),
     station_id        text NOT NULL REFERENCES silver.stations (station_id),
     issue_at          timestamptz NOT NULL,
-    target_at         timestamptz NOT NULL,
-    CHECK (target_at = issue_at + interval '24 hours'),
+    issue_water_day   date,
+    target_water_day  date NOT NULL,         -- the next water day being predicted
+    CHECK (issue_water_day IS NULL OR target_water_day = issue_water_day + 1),
     feature_cutoff_at timestamptz NOT NULL,
     CHECK (feature_cutoff_at <= issue_at),   -- no future information
-    probability_danger_exceeded numeric(6, 5)
-        CHECK (probability_danger_exceeded IS NULL
-               OR (probability_danger_exceeded >= 0
-                   AND probability_danger_exceeded <= 1)),
+    probability_exceedance numeric(6, 5)
+        CHECK (probability_exceedance IS NULL
+               OR (probability_exceedance >= 0
+                   AND probability_exceedance <= 1)),
     predicted_label   boolean,
-    actual_label      boolean,               -- filled only from real t+24h observation
+    actual_label      boolean,               -- filled only from real next-day observations
     actual_observed_at timestamptz,
     CHECK (actual_label IS NULL OR actual_observed_at IS NOT NULL),
     created_at        timestamptz NOT NULL DEFAULT now()

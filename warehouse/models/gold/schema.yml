@@ -14,16 +14,18 @@ models:
         tests:
           - not_null
           - relationships: {to: ref('stations'), field: station_id}
-      - name: summary_date
+      - name: water_day
         tests: [not_null]
       - name: observation_count
         tests: [non_negative]
       - name: missing_count
         tests: [non_negative]
+      - name: max_flow_m3s
+        tests: [non_negative]
       - name: rainfall_accumulation_mm
         tests: [non_negative]
   - name: feature_ready_station_observations
-    description: Leakage-guarded features; 24h label only on exact t+24h observation.
+    description: Leakage-guarded features; next-water-day bankfull/QMED labels.
     columns:
       - name: observation_id
         tests: [unique, not_null]

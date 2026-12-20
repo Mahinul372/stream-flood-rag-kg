@@ -1,4 +1,4 @@
-"""Source-agnostic event envelope and payload validation (stdlib only)."""
+"""River Severn event envelope and payload validation (stdlib only)."""
 
 from common.events import (
     EVENT_TYPES,
@@ -11,6 +11,7 @@ from common.events import (
     compute_event_id,
 )
 from common.validation import (
+    THRESHOLD_FLOW_FIELDS,
     ValidationError,
     accumulate_half_hourly_rates_mm,
     half_hourly_rate_to_accumulation_mm,
@@ -25,6 +26,7 @@ __all__ = [
     "EVENT_TYPES",
     "LIVE_MAX_INGESTION_LAG",
     "SCHEMA_VERSION",
+    "THRESHOLD_FLOW_FIELDS",
     "DataMode",
     "DedupStore",
     "EventEnvelope",

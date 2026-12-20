@@ -1,0 +1,1724 @@
+{
+  "generated_at_utc": "2026-12-20T09:29:38.678747+00:00",
+  "dataset": "severn_prediction_dataset.csv",
+  "reach": "Montford -> Buildwas -> Bewdley -> Saxons Lode -> Haw Bridge (non-tidal River Severn, England)",
+  "licences": {
+    "ea": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+    "nrfa": "Acknowledgement: Data from the UK National River Flow Archive"
+  },
+  "summary": {
+    "rows_total": 51138,
+    "by_split": {
+      "train": {
+        "rows": 37014,
+        "label_day_min": "1990-10-01",
+        "label_day_max": "2015-09-16",
+        "positives": {
+          "primary": 696,
+          "bankfull": 664,
+          "qmed": 153,
+          "q05": 1904
+        },
+        "labelled": {
+          "primary": 30063,
+          "bankfull": 30063,
+          "qmed": 24143,
+          "q05": 36997
+        },
+        "positive_events": {
+          "primary": 51,
+          "bankfull": 51,
+          "qmed": 25,
+          "q05": 76
+        }
+      },
+      "validation": {
+        "rows": 6071,
+        "label_day_min": "2015-10-01",
+        "label_day_max": "2019-09-16",
+        "positives": {
+          "primary": 53,
+          "bankfull": 53,
+          "qmed": 0,
+          "q05": 238
+        },
+        "labelled": {
+          "primary": 4933,
+          "bankfull": 4933,
+          "qmed": 3946,
+          "q05": 6068
+        },
+        "positive_events": {
+          "primary": 8,
+          "bankfull": 8,
+          "qmed": 0,
+          "q05": 11
+        }
+      },
+      "test": {
+        "rows": 7947,
+        "label_day_min": "2019-10-01",
+        "label_day_max": "2025-06-29",
+        "positives": {
+          "primary": 229,
+          "bankfull": 216,
+          "qmed": 94,
+          "q05": 653
+        },
+        "labelled": {
+          "primary": 6509,
+          "bankfull": 6509,
+          "qmed": 5436,
+          "q05": 7935
+        },
+        "positive_events": {
+          "primary": 16,
+          "bankfull": 16,
+          "qmed": 12,
+          "q05": 19
+        }
+      },
+      "embargo_excluded": {
+        "rows": 106,
+        "label_day_min": "2015-09-17",
+        "label_day_max": "2019-09-30",
+        "positives": {
+          "primary": 0,
+          "bankfull": 0,
+          "qmed": 0,
+          "q05": 1
+        },
+        "labelled": {
+          "primary": 79,
+          "bankfull": 79,
+          "qmed": 65,
+          "q05": 106
+        },
+        "positive_events": {
+          "primary": 0,
+          "bankfull": 0,
+          "qmed": 0,
+          "q05": 1
+        }
+      }
+    },
+    "by_station": {
+      "montford": {
+        "rows": 9290,
+        "positives_by_split": {
+          "train": {
+            "primary": 86,
+            "bankfull": 86,
+            "qmed": 15,
+            "q05": 318
+          },
+          "validation": {
+            "primary": 6,
+            "bankfull": 6,
+            "qmed": 0,
+            "q05": 45
+          },
+          "test": {
+            "primary": 19,
+            "bankfull": 19,
+            "qmed": 1,
+            "q05": 95
+          }
+        }
+      },
+      "buildwas": {
+        "rows": 10198,
+        "positives_by_split": {
+          "train": {
+            "primary": 118,
+            "bankfull": 118,
+            "qmed": 30,
+            "q05": 364
+          },
+          "validation": {
+            "primary": 12,
+            "bankfull": 12,
+            "qmed": 0,
+            "q05": 55
+          },
+          "test": {
+            "primary": 47,
+            "bankfull": 47,
+            "qmed": 20,
+            "q05": 132
+          }
+        }
+      },
+      "bewdley": {
+        "rows": 10826,
+        "positives_by_split": {
+          "train": {
+            "primary": 40,
+            "bankfull": 8,
+            "qmed": 40,
+            "q05": 335
+          },
+          "validation": {
+            "primary": 0,
+            "bankfull": 0,
+            "qmed": 0,
+            "q05": 29
+          },
+          "test": {
+            "primary": 21,
+            "bankfull": 8,
+            "qmed": 21,
+            "q05": 148
+          }
+        }
+      },
+      "saxons_lode": {
+        "rows": 10045,
+        "positives_by_split": {
+          "train": {
+            "primary": 264,
+            "bankfull": 264,
+            "qmed": 0,
+            "q05": 487
+          },
+          "validation": {
+            "primary": 21,
+            "bankfull": 21,
+            "qmed": 0,
+            "q05": 67
+          },
+          "test": {
+            "primary": 36,
+            "bankfull": 36,
+            "qmed": 0,
+            "q05": 89
+          }
+        }
+      },
+      "haw_bridge": {
+        "rows": 10779,
+        "positives_by_split": {
+          "train": {
+            "primary": 188,
+            "bankfull": 188,
+            "qmed": 68,
+            "q05": 400
+          },
+          "validation": {
+            "primary": 14,
+            "bankfull": 14,
+            "qmed": 0,
+            "q05": 42
+          },
+          "test": {
+            "primary": 106,
+            "bankfull": 106,
+            "qmed": 52,
+            "q05": 189
+          }
+        }
+      }
+    }
+  },
+  "protocol": {
+    "split": "chronological by label day; train <2015-10-01, validation 2015-10-01..2019-09-30, test >=2019-10-01; 14-day embargo before each boundary (event blocking)",
+    "issue_time": "09:00 UTC at start of label water day",
+    "features": "complete water days <= feature day only",
+    "threshold_selection": "ML threshold by max F1 on validation only",
+    "baselines": "persistence and upstream ratios to published thresholds, natural decision threshold 1.0"
+  },
+  "tasks": {
+    "primary": {
+      "label": "primary",
+      "definition": "next water day daily-max flow >= min(bankfull, QMED) where both published, else the published threshold",
+      "series": "flow_max_daily",
+      "counts": {
+        "train": {
+          "labelled": 30063,
+          "positives": 696,
+          "positive_events": 51
+        },
+        "validation": {
+          "labelled": 4933,
+          "positives": 53,
+          "positive_events": 8
+        },
+        "test": {
+          "labelled": 6509,
+          "positives": 229,
+          "positive_events": 16
+        }
+      },
+      "positives_by_station_split": {
+        "montford": {
+          "train": 86,
+          "validation": 6,
+          "test": 19
+        },
+        "buildwas": {
+          "train": 118,
+          "validation": 12,
+          "test": 47
+        },
+        "bewdley": {
+          "train": 40,
+          "validation": 0,
+          "test": 21
+        },
+        "saxons_lode": {
+          "train": 264,
+          "validation": 21,
+          "test": 36
+        },
+        "haw_bridge": {
+          "train": 188,
+          "validation": 14,
+          "test": 106
+        }
+      },
+      "warnings": [],
+      "gate": {
+        "label": "primary",
+        "feasible": true,
+        "positives_by_split": {
+          "train": 696,
+          "validation": 53,
+          "test": 229
+        },
+        "labelled_by_split": {
+          "train": 30063,
+          "validation": 4933,
+          "test": 6509
+        },
+        "positive_events_by_split": {
+          "train": 51,
+          "validation": 8,
+          "test": 16
+        },
+        "warnings": []
+      },
+      "model_backend": "numpy_logistic_regression",
+      "ml_threshold_source": "max F1 on validation",
+      "ml_threshold_chosen_on_validation": 0.9439076444887762,
+      "validation": {
+        "ml_logistic": {
+          "n": 4933,
+          "positives": 53,
+          "prevalence": 0.010743969187107237,
+          "threshold": 0.9439076444887762,
+          "tp": 40,
+          "fp": 12,
+          "tn": 4868,
+          "fn": 13,
+          "precision": 0.7692307692307693,
+          "recall": 0.7547169811320755,
+          "f1": 0.7619047619047619,
+          "average_precision": 0.742871129110513,
+          "roc_auc": 0.9952714197339932,
+          "brier": 0.040871523233570795
+        },
+        "ml_logistic_threshold_0p5": {
+          "n": 4933,
+          "positives": 53,
+          "prevalence": 0.010743969187107237,
+          "threshold": 0.5,
+          "tp": 52,
+          "fp": 299,
+          "tn": 4581,
+          "fn": 1,
+          "precision": 0.14814814814814814,
+          "recall": 0.9811320754716981,
+          "f1": 0.25742574257425743,
+          "average_precision": 0.742871129110513,
+          "roc_auc": 0.9952714197339932,
+          "brier": 0.040871523233570795
+        },
+        "persistence_baseline": {
+          "n": 4933,
+          "positives": 53,
+          "prevalence": 0.010743969187107237,
+          "threshold": 1.0,
+          "tp": 35,
+          "fp": 19,
+          "tn": 4861,
+          "fn": 18,
+          "precision": 0.6481481481481481,
+          "recall": 0.660377358490566,
+          "f1": 0.6542056074766356,
+          "average_precision": 0.6906113550573528,
+          "roc_auc": 0.9917452830188679,
+          "brier": null
+        },
+        "upstream_baseline": {
+          "n": 4933,
+          "positives": 53,
+          "prevalence": 0.010743969187107237,
+          "threshold": 1.0,
+          "tp": 21,
+          "fp": 30,
+          "tn": 4850,
+          "fn": 32,
+          "precision": 0.4117647058823529,
+          "recall": 0.39622641509433965,
+          "f1": 0.40384615384615385,
+          "average_precision": 0.2845564971212731,
+          "roc_auc": 0.9665964274667491,
+          "brier": null
+        },
+        "upstream_fallback_rows": 1282
+      },
+      "test": {
+        "ml_logistic": {
+          "n": 6509,
+          "positives": 229,
+          "prevalence": 0.03518205561530189,
+          "threshold": 0.9439076444887762,
+          "tp": 161,
+          "fp": 26,
+          "tn": 6254,
+          "fn": 68,
+          "precision": 0.8609625668449198,
+          "recall": 0.7030567685589519,
+          "f1": 0.7740384615384615,
+          "average_precision": 0.8680080990216061,
+          "roc_auc": 0.9949990265068284,
+          "brier": 0.058504818014325645
+        },
+        "ml_logistic_threshold_0p5": {
+          "n": 6509,
+          "positives": 229,
+          "prevalence": 0.03518205561530189,
+          "threshold": 0.5,
+          "tp": 229,
+          "fp": 566,
+          "tn": 5714,
+          "fn": 0,
+          "precision": 0.2880503144654088,
+          "recall": 1.0,
+          "f1": 0.447265625,
+          "average_precision": 0.8680080990216061,
+          "roc_auc": 0.9949990265068284,
+          "brier": 0.058504818014325645
+        },
+        "persistence_baseline": {
+          "n": 6509,
+          "positives": 229,
+          "prevalence": 0.03518205561530189,
+          "threshold": 1.0,
+          "tp": 183,
+          "fp": 65,
+          "tn": 6215,
+          "fn": 46,
+          "precision": 0.7379032258064516,
+          "recall": 0.7991266375545851,
+          "f1": 0.7672955974842767,
+          "average_precision": 0.8121090248589683,
+          "roc_auc": 0.9883111284176563,
+          "brier": null
+        },
+        "upstream_baseline": {
+          "n": 6509,
+          "positives": 229,
+          "prevalence": 0.03518205561530189,
+          "threshold": 1.0,
+          "tp": 156,
+          "fp": 70,
+          "tn": 6210,
+          "fn": 73,
+          "precision": 0.6902654867256637,
+          "recall": 0.6812227074235808,
+          "f1": 0.6857142857142857,
+          "average_precision": 0.6730806037862539,
+          "roc_auc": 0.9769563735988652,
+          "brier": null
+        },
+        "upstream_fallback_rows": 2273
+      },
+      "test_by_station": {
+        "montford": {
+          "ml_logistic": {
+            "n": 1340,
+            "positives": 19,
+            "prevalence": 0.014179104477611941,
+            "threshold": 0.9439076444887762,
+            "tp": 17,
+            "fp": 18,
+            "tn": 1303,
+            "fn": 2,
+            "precision": 0.4857142857142857,
+            "recall": 0.8947368421052632,
+            "f1": 0.6296296296296297,
+            "average_precision": 0.7320448280294014,
+            "roc_auc": 0.9947408263277422,
+            "brier": 0.0675080391700488
+          },
+          "persistence_baseline": {
+            "n": 1340,
+            "positives": 19,
+            "prevalence": 0.014179104477611941,
+            "threshold": 1.0,
+            "tp": 13,
+            "fp": 10,
+            "tn": 1311,
+            "fn": 6,
+            "precision": 0.5652173913043478,
+            "recall": 0.6842105263157895,
+            "f1": 0.6190476190476191,
+            "average_precision": 0.7112204823861639,
+            "roc_auc": 0.9803577831786127,
+            "brier": null
+          }
+        },
+        "buildwas": {
+          "ml_logistic": {
+            "n": 1082,
+            "positives": 47,
+            "prevalence": 0.04343807763401109,
+            "threshold": 0.9439076444887762,
+            "tp": 32,
+            "fp": 1,
+            "tn": 1034,
+            "fn": 15,
+            "precision": 0.9696969696969697,
+            "recall": 0.6808510638297872,
+            "f1": 0.7999999999999999,
+            "average_precision": 0.9566308860423477,
+            "roc_auc": 0.9970603350806866,
+            "brier": 0.05802720664852384
+          },
+          "persistence_baseline": {
+            "n": 1082,
+            "positives": 47,
+            "prevalence": 0.04343807763401109,
+            "threshold": 1.0,
+            "tp": 37,
+            "fp": 15,
+            "tn": 1020,
+            "fn": 10,
+            "precision": 0.7115384615384616,
+            "recall": 0.7872340425531915,
+            "f1": 0.7474747474747475,
+            "average_precision": 0.8503966683545027,
+            "roc_auc": 0.9879227053140096,
+            "brier": null
+          }
+        },
+        "bewdley": {
+          "ml_logistic": {
+            "n": 1463,
+            "positives": 21,
+            "prevalence": 0.014354066985645933,
+            "threshold": 0.9439076444887762,
+            "tp": 14,
+            "fp": 3,
+            "tn": 1439,
+            "fn": 7,
+            "precision": 0.8235294117647058,
+            "recall": 0.6666666666666666,
+            "f1": 0.7368421052631577,
+            "average_precision": 0.8684625546223635,
+            "roc_auc": 0.9976553728287432,
+            "brier": 0.02727878026131697
+          },
+          "persistence_baseline": {
+            "n": 1463,
+            "positives": 21,
+            "prevalence": 0.014354066985645933,
+            "threshold": 1.0,
+            "tp": 16,
+            "fp": 9,
+            "tn": 1433,
+            "fn": 5,
+            "precision": 0.64,
+            "recall": 0.7619047619047619,
+            "f1": 0.6956521739130435,
+            "average_precision": 0.7496630252306804,
+            "roc_auc": 0.995046562314246,
+            "brier": null
+          }
+        },
+        "saxons_lode": {
+          "ml_logistic": {
+            "n": 1073,
+            "positives": 36,
+            "prevalence": 0.033550792171481825,
+            "threshold": 0.9439076444887762,
+            "tp": 27,
+            "fp": 1,
+            "tn": 1036,
+            "fn": 9,
+            "precision": 0.9642857142857143,
+            "recall": 0.75,
+            "f1": 0.8437499999999999,
+            "average_precision": 0.9332197789933792,
+            "roc_auc": 0.9950712525447337,
+            "brier": 0.06888798347498357
+          },
+          "persistence_baseline": {
+            "n": 1073,
+            "positives": 36,
+            "prevalence": 0.033550792171481825,
+            "threshold": 1.0,
+            "tp": 25,
+            "fp": 11,
+            "tn": 1026,
+            "fn": 11,
+            "precision": 0.6944444444444444,
+            "recall": 0.6944444444444444,
+            "f1": 0.6944444444444444,
+            "average_precision": 0.7728210413976109,
+            "roc_auc": 0.9827092039001393,
+            "brier": null
+          }
+        },
+        "haw_bridge": {
+          "ml_logistic": {
+            "n": 1551,
+            "positives": 106,
+            "prevalence": 0.06834300451321727,
+            "threshold": 0.9439076444887762,
+            "tp": 71,
+            "fp": 3,
+            "tn": 1442,
+            "fn": 35,
+            "precision": 0.9594594594594594,
+            "recall": 0.6698113207547169,
+            "f1": 0.7888888888888889,
+            "average_precision": 0.9550054918183898,
+            "roc_auc": 0.9961872429326891,
+            "brier": 0.07333074699078874
+          },
+          "persistence_baseline": {
+            "n": 1551,
+            "positives": 106,
+            "prevalence": 0.06834300451321727,
+            "threshold": 1.0,
+            "tp": 92,
+            "fp": 20,
+            "tn": 1425,
+            "fn": 14,
+            "precision": 0.8214285714285714,
+            "recall": 0.8679245283018868,
+            "f1": 0.8440366972477065,
+            "average_precision": 0.9080804659790065,
+            "roc_auc": 0.9894169876607691,
+            "brier": null
+          }
+        }
+      }
+    },
+    "bankfull": {
+      "label": "bankfull",
+      "definition": "next water day daily-max flow >= bankfull flow",
+      "series": "flow_max_daily",
+      "counts": {
+        "train": {
+          "labelled": 30063,
+          "positives": 664,
+          "positive_events": 51
+        },
+        "validation": {
+          "labelled": 4933,
+          "positives": 53,
+          "positive_events": 8
+        },
+        "test": {
+          "labelled": 6509,
+          "positives": 216,
+          "positive_events": 16
+        }
+      },
+      "positives_by_station_split": {
+        "montford": {
+          "train": 86,
+          "validation": 6,
+          "test": 19
+        },
+        "buildwas": {
+          "train": 118,
+          "validation": 12,
+          "test": 47
+        },
+        "bewdley": {
+          "train": 8,
+          "validation": 0,
+          "test": 8
+        },
+        "saxons_lode": {
+          "train": 264,
+          "validation": 21,
+          "test": 36
+        },
+        "haw_bridge": {
+          "train": 188,
+          "validation": 14,
+          "test": 106
+        }
+      },
+      "warnings": [],
+      "gate": {
+        "label": "bankfull",
+        "feasible": true,
+        "positives_by_split": {
+          "train": 664,
+          "validation": 53,
+          "test": 216
+        },
+        "labelled_by_split": {
+          "train": 30063,
+          "validation": 4933,
+          "test": 6509
+        },
+        "positive_events_by_split": {
+          "train": 51,
+          "validation": 8,
+          "test": 16
+        },
+        "warnings": []
+      },
+      "model_backend": "numpy_logistic_regression",
+      "ml_threshold_source": "max F1 on validation",
+      "ml_threshold_chosen_on_validation": 0.9299679096309402,
+      "validation": {
+        "ml_logistic": {
+          "n": 4933,
+          "positives": 53,
+          "prevalence": 0.010743969187107237,
+          "threshold": 0.9299679096309402,
+          "tp": 43,
+          "fp": 19,
+          "tn": 4861,
+          "fn": 10,
+          "precision": 0.6935483870967742,
+          "recall": 0.8113207547169812,
+          "f1": 0.7478260869565218,
+          "average_precision": 0.7408119400496366,
+          "roc_auc": 0.9952868852459016,
+          "brier": 0.0397089858831784
+        },
+        "ml_logistic_threshold_0p5": {
+          "n": 4933,
+          "positives": 53,
+          "prevalence": 0.010743969187107237,
+          "threshold": 0.5,
+          "tp": 52,
+          "fp": 291,
+          "tn": 4589,
+          "fn": 1,
+          "precision": 0.15160349854227406,
+          "recall": 0.9811320754716981,
+          "f1": 0.26262626262626265,
+          "average_precision": 0.7408119400496366,
+          "roc_auc": 0.9952868852459016,
+          "brier": 0.0397089858831784
+        },
+        "persistence_baseline": {
+          "n": 4933,
+          "positives": 53,
+          "prevalence": 0.010743969187107237,
+          "threshold": 1.0,
+          "tp": 35,
+          "fp": 19,
+          "tn": 4861,
+          "fn": 18,
+          "precision": 0.6481481481481481,
+          "recall": 0.660377358490566,
+          "f1": 0.6542056074766356,
+          "average_precision": 0.6906113550573528,
+          "roc_auc": 0.9917452830188679,
+          "brier": null
+        },
+        "upstream_baseline": {
+          "n": 4933,
+          "positives": 53,
+          "prevalence": 0.010743969187107237,
+          "threshold": 1.0,
+          "tp": 21,
+          "fp": 30,
+          "tn": 4850,
+          "fn": 32,
+          "precision": 0.4117647058823529,
+          "recall": 0.39622641509433965,
+          "f1": 0.40384615384615385,
+          "average_precision": 0.2845564971212731,
+          "roc_auc": 0.9665964274667491,
+          "brier": null
+        },
+        "upstream_fallback_rows": 1282
+      },
+      "test": {
+        "ml_logistic": {
+          "n": 6509,
+          "positives": 216,
+          "prevalence": 0.03318482101705331,
+          "threshold": 0.9299679096309402,
+          "tp": 187,
+          "fp": 46,
+          "tn": 6247,
+          "fn": 29,
+          "precision": 0.8025751072961373,
+          "recall": 0.8657407407407407,
+          "f1": 0.8329621380846326,
+          "average_precision": 0.8749581245569756,
+          "roc_auc": 0.9955057353555685,
+          "brier": 0.057789067651715875
+        },
+        "ml_logistic_threshold_0p5": {
+          "n": 6509,
+          "positives": 216,
+          "prevalence": 0.03318482101705331,
+          "threshold": 0.5,
+          "tp": 216,
+          "fp": 552,
+          "tn": 5741,
+          "fn": 0,
+          "precision": 0.28125,
+          "recall": 1.0,
+          "f1": 0.43902439024390244,
+          "average_precision": 0.8749581245569756,
+          "roc_auc": 0.9955057353555685,
+          "brier": 0.057789067651715875
+        },
+        "persistence_baseline": {
+          "n": 6509,
+          "positives": 216,
+          "prevalence": 0.03318482101705331,
+          "threshold": 1.0,
+          "tp": 174,
+          "fp": 74,
+          "tn": 6219,
+          "fn": 42,
+          "precision": 0.7016129032258065,
+          "recall": 0.8055555555555556,
+          "f1": 0.75,
+          "average_precision": 0.7797141428973017,
+          "roc_auc": 0.9873956071119586,
+          "brier": null
+        },
+        "upstream_baseline": {
+          "n": 6509,
+          "positives": 216,
+          "prevalence": 0.03318482101705331,
+          "threshold": 1.0,
+          "tp": 144,
+          "fp": 82,
+          "tn": 6211,
+          "fn": 72,
+          "precision": 0.6371681415929203,
+          "recall": 0.6666666666666666,
+          "f1": 0.6515837104072398,
+          "average_precision": 0.5584307449221311,
+          "roc_auc": 0.9738193819117067,
+          "brier": null
+        },
+        "upstream_fallback_rows": 2273
+      },
+      "test_by_station": {
+        "montford": {
+          "ml_logistic": {
+            "n": 1340,
+            "positives": 19,
+            "prevalence": 0.014179104477611941,
+            "threshold": 0.9299679096309402,
+            "tp": 17,
+            "fp": 22,
+            "tn": 1299,
+            "fn": 2,
+            "precision": 0.4358974358974359,
+            "recall": 0.8947368421052632,
+            "f1": 0.5862068965517242,
+            "average_precision": 0.7300245806824753,
+            "roc_auc": 0.9946212996533726,
+            "brier": 0.06853797096822659
+          },
+          "persistence_baseline": {
+            "n": 1340,
+            "positives": 19,
+            "prevalence": 0.014179104477611941,
+            "threshold": 1.0,
+            "tp": 13,
+            "fp": 10,
+            "tn": 1311,
+            "fn": 6,
+            "precision": 0.5652173913043478,
+            "recall": 0.6842105263157895,
+            "f1": 0.6190476190476191,
+            "average_precision": 0.7112204823861639,
+            "roc_auc": 0.9803577831786127,
+            "brier": null
+          }
+        },
+        "buildwas": {
+          "ml_logistic": {
+            "n": 1082,
+            "positives": 47,
+            "prevalence": 0.04343807763401109,
+            "threshold": 0.9299679096309402,
+            "tp": 34,
+            "fp": 1,
+            "tn": 1034,
+            "fn": 13,
+            "precision": 0.9714285714285714,
+            "recall": 0.723404255319149,
+            "f1": 0.8292682926829269,
+            "average_precision": 0.953130959725465,
+            "roc_auc": 0.996854764107308,
+            "brier": 0.06023571248085856
+          },
+          "persistence_baseline": {
+            "n": 1082,
+            "positives": 47,
+            "prevalence": 0.04343807763401109,
+            "threshold": 1.0,
+            "tp": 37,
+            "fp": 15,
+            "tn": 1020,
+            "fn": 10,
+            "precision": 0.7115384615384616,
+            "recall": 0.7872340425531915,
+            "f1": 0.7474747474747475,
+            "average_precision": 0.8503966683545027,
+            "roc_auc": 0.9879227053140096,
+            "brier": null
+          }
+        },
+        "bewdley": {
+          "ml_logistic": {
+            "n": 1463,
+            "positives": 8,
+            "prevalence": 0.005468215994531784,
+            "threshold": 0.9299679096309402,
+            "tp": 6,
+            "fp": 2,
+            "tn": 1453,
+            "fn": 2,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "average_precision": 0.8533549783549783,
+            "roc_auc": 0.9987972508591065,
+            "brier": 0.01634762685738429
+          },
+          "persistence_baseline": {
+            "n": 1463,
+            "positives": 8,
+            "prevalence": 0.005468215994531784,
+            "threshold": 1.0,
+            "tp": 7,
+            "fp": 18,
+            "tn": 1437,
+            "fn": 1,
+            "precision": 0.28,
+            "recall": 0.875,
+            "f1": 0.42424242424242425,
+            "average_precision": 0.617038027332145,
+            "roc_auc": 0.995446735395189,
+            "brier": null
+          },
+          "warning": "only 8 test positives at this station; stratified metrics are unstable"
+        },
+        "saxons_lode": {
+          "ml_logistic": {
+            "n": 1073,
+            "positives": 36,
+            "prevalence": 0.033550792171481825,
+            "threshold": 0.9299679096309402,
+            "tp": 32,
+            "fp": 6,
+            "tn": 1031,
+            "fn": 4,
+            "precision": 0.8421052631578947,
+            "recall": 0.8888888888888888,
+            "f1": 0.8648648648648649,
+            "average_precision": 0.9316079792769184,
+            "roc_auc": 0.9948569591771135,
+            "brier": 0.0712262154051338
+          },
+          "persistence_baseline": {
+            "n": 1073,
+            "positives": 36,
+            "prevalence": 0.033550792171481825,
+            "threshold": 1.0,
+            "tp": 25,
+            "fp": 11,
+            "tn": 1026,
+            "fn": 11,
+            "precision": 0.6944444444444444,
+            "recall": 0.6944444444444444,
+            "f1": 0.6944444444444444,
+            "average_precision": 0.7728210413976109,
+            "roc_auc": 0.9827092039001393,
+            "brier": null
+          }
+        },
+        "haw_bridge": {
+          "ml_logistic": {
+            "n": 1551,
+            "positives": 106,
+            "prevalence": 0.06834300451321727,
+            "threshold": 0.9299679096309402,
+            "tp": 98,
+            "fp": 15,
+            "tn": 1430,
+            "fn": 8,
+            "precision": 0.8672566371681416,
+            "recall": 0.9245283018867925,
+            "f1": 0.8949771689497716,
+            "average_precision": 0.9614902663833986,
+            "roc_auc": 0.9967421818894039,
+            "brier": 0.07658982083897116
+          },
+          "persistence_baseline": {
+            "n": 1551,
+            "positives": 106,
+            "prevalence": 0.06834300451321727,
+            "threshold": 1.0,
+            "tp": 92,
+            "fp": 20,
+            "tn": 1425,
+            "fn": 14,
+            "precision": 0.8214285714285714,
+            "recall": 0.8679245283018868,
+            "f1": 0.8440366972477065,
+            "average_precision": 0.9080804659790065,
+            "roc_auc": 0.9894169876607691,
+            "brier": null
+          }
+        }
+      }
+    },
+    "qmed": {
+      "label": "qmed",
+      "definition": "next water day daily-max flow >= QMED",
+      "series": "flow_max_daily",
+      "counts": {
+        "train": {
+          "labelled": 24143,
+          "positives": 153,
+          "positive_events": 25
+        },
+        "validation": {
+          "labelled": 3946,
+          "positives": 0,
+          "positive_events": 0
+        },
+        "test": {
+          "labelled": 5436,
+          "positives": 94,
+          "positive_events": 12
+        }
+      },
+      "positives_by_station_split": {
+        "montford": {
+          "train": 15,
+          "validation": 0,
+          "test": 1
+        },
+        "buildwas": {
+          "train": 30,
+          "validation": 0,
+          "test": 20
+        },
+        "bewdley": {
+          "train": 40,
+          "validation": 0,
+          "test": 21
+        },
+        "saxons_lode": {
+          "train": 0,
+          "validation": 0,
+          "test": 0
+        },
+        "haw_bridge": {
+          "train": 68,
+          "validation": 0,
+          "test": 52
+        }
+      },
+      "warnings": [
+        "no validation positives; ML decision threshold cannot be chosen on validation, fixed 0.5 fallback used"
+      ],
+      "gate": {
+        "label": "qmed",
+        "feasible": true,
+        "positives_by_split": {
+          "train": 153,
+          "validation": 0,
+          "test": 94
+        },
+        "labelled_by_split": {
+          "train": 24143,
+          "validation": 3946,
+          "test": 5436
+        },
+        "positive_events_by_split": {
+          "train": 25,
+          "validation": 0,
+          "test": 12
+        },
+        "warnings": [
+          "no validation positives; ML decision threshold cannot be chosen on validation, fixed 0.5 fallback used"
+        ]
+      },
+      "model_backend": "numpy_logistic_regression",
+      "ml_threshold_source": "fixed 0.5 fallback (no validation positives)",
+      "ml_threshold_chosen_on_validation": 0.5,
+      "validation": {
+        "ml_logistic": {
+          "n": 3946,
+          "positives": 0,
+          "prevalence": 0.0,
+          "threshold": 0.5,
+          "tp": 0,
+          "fp": 161,
+          "tn": 3785,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_precision": null,
+          "roc_auc": null,
+          "brier": 0.029038532495221262
+        },
+        "ml_logistic_threshold_0p5": {
+          "n": 3946,
+          "positives": 0,
+          "prevalence": 0.0,
+          "threshold": 0.5,
+          "tp": 0,
+          "fp": 161,
+          "tn": 3785,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_precision": null,
+          "roc_auc": null,
+          "brier": 0.029038532495221262
+        },
+        "persistence_baseline": {
+          "n": 3946,
+          "positives": 0,
+          "prevalence": 0.0,
+          "threshold": 1.0,
+          "tp": 0,
+          "fp": 33,
+          "tn": 3913,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_precision": null,
+          "roc_auc": null,
+          "brier": null
+        },
+        "upstream_baseline": {
+          "n": 3946,
+          "positives": 0,
+          "prevalence": 0.0,
+          "threshold": 1.0,
+          "tp": 0,
+          "fp": 48,
+          "tn": 3898,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_precision": null,
+          "roc_auc": null,
+          "brier": null
+        },
+        "upstream_fallback_rows": 1195
+      },
+      "test": {
+        "ml_logistic": {
+          "n": 5436,
+          "positives": 94,
+          "prevalence": 0.017292126563649743,
+          "threshold": 0.5,
+          "tp": 94,
+          "fp": 435,
+          "tn": 4907,
+          "fn": 0,
+          "precision": 0.1776937618147448,
+          "recall": 1.0,
+          "f1": 0.30176565008025685,
+          "average_precision": 0.7397624254452284,
+          "roc_auc": 0.9950671913459777,
+          "brier": 0.05682973202334989
+        },
+        "ml_logistic_threshold_0p5": {
+          "n": 5436,
+          "positives": 94,
+          "prevalence": 0.017292126563649743,
+          "threshold": 0.5,
+          "tp": 94,
+          "fp": 435,
+          "tn": 4907,
+          "fn": 0,
+          "precision": 0.1776937618147448,
+          "recall": 1.0,
+          "f1": 0.30176565008025685,
+          "average_precision": 0.7397624254452284,
+          "roc_auc": 0.9950671913459777,
+          "brier": 0.05682973202334989
+        },
+        "persistence_baseline": {
+          "n": 5436,
+          "positives": 94,
+          "prevalence": 0.017292126563649743,
+          "threshold": 1.0,
+          "tp": 88,
+          "fp": 124,
+          "tn": 5218,
+          "fn": 6,
+          "precision": 0.41509433962264153,
+          "recall": 0.9361702127659575,
+          "f1": 0.5751633986928105,
+          "average_precision": 0.6699258321919538,
+          "roc_auc": 0.9926436030811633,
+          "brier": null
+        },
+        "upstream_baseline": {
+          "n": 5436,
+          "positives": 94,
+          "prevalence": 0.017292126563649743,
+          "threshold": 1.0,
+          "tp": 92,
+          "fp": 129,
+          "tn": 5213,
+          "fn": 2,
+          "precision": 0.416289592760181,
+          "recall": 0.9787234042553191,
+          "f1": 0.5841269841269842,
+          "average_precision": 0.7008972843508506,
+          "roc_auc": 0.9939380421708341,
+          "brier": null
+        },
+        "upstream_fallback_rows": 2181
+      },
+      "test_by_station": {
+        "montford": {
+          "ml_logistic": {
+            "n": 1340,
+            "positives": 1,
+            "prevalence": 0.0007462686567164179,
+            "threshold": 0.5,
+            "tp": 1,
+            "fp": 89,
+            "tn": 1250,
+            "fn": 0,
+            "precision": 0.011111111111111112,
+            "recall": 1.0,
+            "f1": 0.02197802197802198,
+            "average_precision": 0.2,
+            "roc_auc": 0.9970126960418223,
+            "brier": 0.045688948525474365
+          },
+          "persistence_baseline": {
+            "n": 1340,
+            "positives": 1,
+            "prevalence": 0.0007462686567164179,
+            "threshold": 1.0,
+            "tp": 1,
+            "fp": 22,
+            "tn": 1317,
+            "fn": 0,
+            "precision": 0.043478260869565216,
+            "recall": 1.0,
+            "f1": 0.08333333333333333,
+            "average_precision": 0.5,
+            "roc_auc": 0.9992531740104555,
+            "brier": null
+          },
+          "warning": "only 1 test positives at this station; stratified metrics are unstable"
+        },
+        "buildwas": {
+          "ml_logistic": {
+            "n": 1082,
+            "positives": 20,
+            "prevalence": 0.018484288354898338,
+            "threshold": 0.5,
+            "tp": 20,
+            "fp": 59,
+            "tn": 1003,
+            "fn": 0,
+            "precision": 0.25316455696202533,
+            "recall": 1.0,
+            "f1": 0.4040404040404041,
+            "average_precision": 0.949422735202534,
+            "roc_auc": 0.9987288135593221,
+            "brier": 0.036285322584019244
+          },
+          "persistence_baseline": {
+            "n": 1082,
+            "positives": 20,
+            "prevalence": 0.018484288354898338,
+            "threshold": 1.0,
+            "tp": 19,
+            "fp": 33,
+            "tn": 1029,
+            "fn": 1,
+            "precision": 0.36538461538461536,
+            "recall": 0.95,
+            "f1": 0.5277777777777778,
+            "average_precision": 0.8272906346394386,
+            "roc_auc": 0.9947269303201507,
+            "brier": null
+          }
+        },
+        "bewdley": {
+          "ml_logistic": {
+            "n": 1463,
+            "positives": 21,
+            "prevalence": 0.014354066985645933,
+            "threshold": 0.5,
+            "tp": 21,
+            "fp": 88,
+            "tn": 1354,
+            "fn": 0,
+            "precision": 0.1926605504587156,
+            "recall": 1.0,
+            "f1": 0.3230769230769231,
+            "average_precision": 0.8086953072748546,
+            "roc_auc": 0.9966316623736874,
+            "brier": 0.044287786488061774
+          },
+          "persistence_baseline": {
+            "n": 1463,
+            "positives": 21,
+            "prevalence": 0.014354066985645933,
+            "threshold": 1.0,
+            "tp": 16,
+            "fp": 9,
+            "tn": 1433,
+            "fn": 5,
+            "precision": 0.64,
+            "recall": 0.7619047619047619,
+            "f1": 0.6956521739130435,
+            "average_precision": 0.7496630252306804,
+            "roc_auc": 0.995046562314246,
+            "brier": null
+          }
+        },
+        "saxons_lode": {
+          "n": 0,
+          "positives": 0
+        },
+        "haw_bridge": {
+          "ml_logistic": {
+            "n": 1551,
+            "positives": 52,
+            "prevalence": 0.03352675693101225,
+            "threshold": 0.5,
+            "tp": 52,
+            "fp": 199,
+            "tn": 1300,
+            "fn": 0,
+            "precision": 0.20717131474103587,
+            "recall": 1.0,
+            "f1": 0.3432343234323432,
+            "average_precision": 0.7946015722500301,
+            "roc_auc": 0.9935084928413814,
+            "brier": 0.0926173317774669
+          },
+          "persistence_baseline": {
+            "n": 1551,
+            "positives": 52,
+            "prevalence": 0.03352675693101225,
+            "threshold": 1.0,
+            "tp": 52,
+            "fp": 60,
+            "tn": 1439,
+            "fn": 0,
+            "precision": 0.4642857142857143,
+            "recall": 1.0,
+            "f1": 0.6341463414634146,
+            "average_precision": 0.9052973897911702,
+            "roc_auc": 0.9960101606199004,
+            "brier": null
+          }
+        }
+      }
+    },
+    "q05": {
+      "label": "q05",
+      "definition": "next water day daily-mean flow >= Q05",
+      "series": "flow_mean_daily",
+      "counts": {
+        "train": {
+          "labelled": 36997,
+          "positives": 1904,
+          "positive_events": 76
+        },
+        "validation": {
+          "labelled": 6068,
+          "positives": 238,
+          "positive_events": 11
+        },
+        "test": {
+          "labelled": 7935,
+          "positives": 653,
+          "positive_events": 19
+        }
+      },
+      "positives_by_station_split": {
+        "montford": {
+          "train": 318,
+          "validation": 45,
+          "test": 95
+        },
+        "buildwas": {
+          "train": 364,
+          "validation": 55,
+          "test": 132
+        },
+        "bewdley": {
+          "train": 335,
+          "validation": 29,
+          "test": 148
+        },
+        "saxons_lode": {
+          "train": 487,
+          "validation": 67,
+          "test": 89
+        },
+        "haw_bridge": {
+          "train": 400,
+          "validation": 42,
+          "test": 189
+        }
+      },
+      "warnings": [],
+      "gate": {
+        "label": "q05",
+        "feasible": true,
+        "positives_by_split": {
+          "train": 1904,
+          "validation": 238,
+          "test": 653
+        },
+        "labelled_by_split": {
+          "train": 36997,
+          "validation": 6068,
+          "test": 7935
+        },
+        "positive_events_by_split": {
+          "train": 76,
+          "validation": 11,
+          "test": 19
+        },
+        "warnings": []
+      },
+      "model_backend": "numpy_logistic_regression",
+      "ml_threshold_source": "max F1 on validation",
+      "ml_threshold_chosen_on_validation": 0.8775629866975674,
+      "validation": {
+        "ml_logistic": {
+          "n": 6068,
+          "positives": 238,
+          "prevalence": 0.03922214897824654,
+          "threshold": 0.8775629866975674,
+          "tp": 207,
+          "fp": 100,
+          "tn": 5730,
+          "fn": 31,
+          "precision": 0.6742671009771987,
+          "recall": 0.8697478991596639,
+          "f1": 0.7596330275229357,
+          "average_precision": 0.8387299835488112,
+          "roc_auc": 0.992483820286262,
+          "brier": 0.04966461424532867
+        },
+        "ml_logistic_threshold_0p5": {
+          "n": 6068,
+          "positives": 238,
+          "prevalence": 0.03922214897824654,
+          "threshold": 0.5,
+          "tp": 237,
+          "fp": 440,
+          "tn": 5390,
+          "fn": 1,
+          "precision": 0.3500738552437223,
+          "recall": 0.9957983193277311,
+          "f1": 0.5180327868852459,
+          "average_precision": 0.8387299835488112,
+          "roc_auc": 0.992483820286262,
+          "brier": 0.04966461424532867
+        },
+        "persistence_baseline": {
+          "n": 6068,
+          "positives": 238,
+          "prevalence": 0.03922214897824654,
+          "threshold": 1.0,
+          "tp": 190,
+          "fp": 66,
+          "tn": 5764,
+          "fn": 48,
+          "precision": 0.7421875,
+          "recall": 0.7983193277310925,
+          "f1": 0.7692307692307693,
+          "average_precision": 0.8603165855232661,
+          "roc_auc": 0.9928470530579299,
+          "brier": null
+        },
+        "upstream_baseline": {
+          "n": 6068,
+          "positives": 238,
+          "prevalence": 0.03922214897824654,
+          "threshold": 1.0,
+          "tp": 173,
+          "fp": 86,
+          "tn": 5744,
+          "fn": 65,
+          "precision": 0.667953667953668,
+          "recall": 0.726890756302521,
+          "f1": 0.6961770623742455,
+          "average_precision": 0.7917418894467226,
+          "roc_auc": 0.9871989275984836,
+          "brier": null
+        },
+        "upstream_fallback_rows": 1197
+      },
+      "test": {
+        "ml_logistic": {
+          "n": 7935,
+          "positives": 653,
+          "prevalence": 0.08229363579080025,
+          "threshold": 0.8775629866975674,
+          "tp": 561,
+          "fp": 143,
+          "tn": 7139,
+          "fn": 92,
+          "precision": 0.796875,
+          "recall": 0.8591117917304747,
+          "f1": 0.8268238761974944,
+          "average_precision": 0.9059915523525267,
+          "roc_auc": 0.9908286727684071,
+          "brier": 0.06039398528144501
+        },
+        "ml_logistic_threshold_0p5": {
+          "n": 7935,
+          "positives": 653,
+          "prevalence": 0.08229363579080025,
+          "threshold": 0.5,
+          "tp": 648,
+          "fp": 705,
+          "tn": 6577,
+          "fn": 5,
+          "precision": 0.4789356984478936,
+          "recall": 0.9923430321592649,
+          "f1": 0.646061814556331,
+          "average_precision": 0.9059915523525267,
+          "roc_auc": 0.9908286727684071,
+          "brier": 0.06039398528144501
+        },
+        "persistence_baseline": {
+          "n": 7935,
+          "positives": 653,
+          "prevalence": 0.08229363579080025,
+          "threshold": 1.0,
+          "tp": 563,
+          "fp": 130,
+          "tn": 7152,
+          "fn": 90,
+          "precision": 0.8124098124098124,
+          "recall": 0.8621745788667687,
+          "f1": 0.8365527488855868,
+          "average_precision": 0.9193257501397113,
+          "roc_auc": 0.9905071263847629,
+          "brier": null
+        },
+        "upstream_baseline": {
+          "n": 7935,
+          "positives": 653,
+          "prevalence": 0.08229363579080025,
+          "threshold": 1.0,
+          "tp": 525,
+          "fp": 103,
+          "tn": 7179,
+          "fn": 128,
+          "precision": 0.8359872611464968,
+          "recall": 0.8039816232771823,
+          "f1": 0.8196721311475409,
+          "average_precision": 0.909123255088561,
+          "roc_auc": 0.9881356955180767,
+          "brier": null
+        },
+        "upstream_fallback_rows": 2527
+      },
+      "test_by_station": {
+        "montford": {
+          "ml_logistic": {
+            "n": 1681,
+            "positives": 95,
+            "prevalence": 0.05651397977394408,
+            "threshold": 0.8775629866975674,
+            "tp": 87,
+            "fp": 59,
+            "tn": 1527,
+            "fn": 8,
+            "precision": 0.5958904109589042,
+            "recall": 0.9157894736842105,
+            "f1": 0.7219917012448133,
+            "average_precision": 0.8366881085123076,
+            "roc_auc": 0.9873299263290635,
+            "brier": 0.07678295999237332
+          },
+          "persistence_baseline": {
+            "n": 1681,
+            "positives": 95,
+            "prevalence": 0.05651397977394408,
+            "threshold": 1.0,
+            "tp": 80,
+            "fp": 29,
+            "tn": 1557,
+            "fn": 15,
+            "precision": 0.7339449541284404,
+            "recall": 0.8421052631578947,
+            "f1": 0.7843137254901961,
+            "average_precision": 0.8954270720598255,
+            "roc_auc": 0.9859759739828765,
+            "brier": null
+          }
+        },
+        "buildwas": {
+          "ml_logistic": {
+            "n": 1355,
+            "positives": 132,
+            "prevalence": 0.0974169741697417,
+            "threshold": 0.8775629866975674,
+            "tp": 108,
+            "fp": 16,
+            "tn": 1207,
+            "fn": 24,
+            "precision": 0.8709677419354839,
+            "recall": 0.8181818181818182,
+            "f1": 0.84375,
+            "average_precision": 0.948497056758694,
+            "roc_auc": 0.9939232884858396,
+            "brier": 0.057948636090655356
+          },
+          "persistence_baseline": {
+            "n": 1355,
+            "positives": 132,
+            "prevalence": 0.0974169741697417,
+            "threshold": 1.0,
+            "tp": 114,
+            "fp": 28,
+            "tn": 1195,
+            "fn": 18,
+            "precision": 0.8028169014084507,
+            "recall": 0.8636363636363636,
+            "f1": 0.832116788321168,
+            "average_precision": 0.9129679322006496,
+            "roc_auc": 0.9892650957655046,
+            "brier": null
+          }
+        },
+        "bewdley": {
+          "ml_logistic": {
+            "n": 1779,
+            "positives": 148,
+            "prevalence": 0.08319280494659921,
+            "threshold": 0.8775629866975674,
+            "tp": 114,
+            "fp": 14,
+            "tn": 1617,
+            "fn": 34,
+            "precision": 0.890625,
+            "recall": 0.7702702702702703,
+            "f1": 0.8260869565217391,
+            "average_precision": 0.9177486273977143,
+            "roc_auc": 0.9918968631414984,
+            "brier": 0.04874972065758106
+          },
+          "persistence_baseline": {
+            "n": 1779,
+            "positives": 148,
+            "prevalence": 0.08319280494659921,
+            "threshold": 1.0,
+            "tp": 126,
+            "fp": 29,
+            "tn": 1602,
+            "fn": 22,
+            "precision": 0.8129032258064516,
+            "recall": 0.8513513513513513,
+            "f1": 0.8316831683168316,
+            "average_precision": 0.923791642724702,
+            "roc_auc": 0.9912050309046018,
+            "brier": null
+          }
+        },
+        "saxons_lode": {
+          "ml_logistic": {
+            "n": 1304,
+            "positives": 89,
+            "prevalence": 0.06825153374233128,
+            "threshold": 0.8775629866975674,
+            "tp": 75,
+            "fp": 22,
+            "tn": 1193,
+            "fn": 14,
+            "precision": 0.7731958762886598,
+            "recall": 0.8426966292134831,
+            "f1": 0.8064516129032259,
+            "average_precision": 0.9021257653565128,
+            "roc_auc": 0.9903916400795302,
+            "brier": 0.060095655486116804
+          },
+          "persistence_baseline": {
+            "n": 1304,
+            "positives": 89,
+            "prevalence": 0.06825153374233128,
+            "threshold": 1.0,
+            "tp": 73,
+            "fp": 20,
+            "tn": 1195,
+            "fn": 16,
+            "precision": 0.7849462365591398,
+            "recall": 0.8202247191011236,
+            "f1": 0.8021978021978021,
+            "average_precision": 0.9027297313658629,
+            "roc_auc": 0.9896703195080224,
+            "brier": null
+          }
+        },
+        "haw_bridge": {
+          "ml_logistic": {
+            "n": 1816,
+            "positives": 189,
+            "prevalence": 0.10407488986784141,
+            "threshold": 0.8775629866975674,
+            "tp": 177,
+            "fp": 32,
+            "tn": 1595,
+            "fn": 12,
+            "precision": 0.84688995215311,
+            "recall": 0.9365079365079365,
+            "f1": 0.8894472361809045,
+            "average_precision": 0.9707518051240431,
+            "roc_auc": 0.9956520749391062,
+            "brier": 0.05866917827891826
+          },
+          "persistence_baseline": {
+            "n": 1816,
+            "positives": 189,
+            "prevalence": 0.10407488986784141,
+            "threshold": 1.0,
+            "tp": 170,
+            "fp": 24,
+            "tn": 1603,
+            "fn": 19,
+            "precision": 0.8762886597938144,
+            "recall": 0.8994708994708994,
+            "f1": 0.887728459530026,
+            "average_precision": 0.9646785838916084,
+            "roc_auc": 0.9945366386669399,
+            "brier": null
+          }
+        }
+      }
+    }
+  }
+}

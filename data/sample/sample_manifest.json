@@ -1,0 +1,128 @@
+{
+  "fetched_at_utc": "2026-12-20T09:25:39.074924+00:00",
+  "reach": [
+    "montford",
+    "buildwas",
+    "bewdley",
+    "saxons_lode",
+    "haw_bridge"
+  ],
+  "ea_realtime": {
+    "licence": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+    "severn_stations": 22,
+    "severn_stations_active": 20,
+    "bewdley_latest_readings": 2,
+    "bewdley_latest_observed_at": "2026-12-20T09:00:00+00:00",
+    "current_severn_warnings": 0,
+    "severn_flood_areas_exact_river_or_sea": 64
+  },
+  "ea_hydrology_bewdley_sample": {
+    "flow_mean_daily": 10,
+    "flow_max_daily": 8,
+    "level_max_daily": 8
+  },
+  "nrfa": {
+    "acknowledgement": "Acknowledgement: Data from the UK National River Flow Archive",
+    "licence_guard": "raw NRFA responses cached only under data/cache/nrfa with <=30-day TTL; never committed or made available for download",
+    "thresholds_fetched_at_utc": "2026-12-20T09:25:37.078303+00:00",
+    "thresholds": [
+      {
+        "nrfa_id": 54005,
+        "station_key": "montford",
+        "name": "Severn at Montford",
+        "bankfull_flow_m3s": 220.0,
+        "qmed_flow_m3s": 304.525,
+        "q05_flow_m3s": 153.0,
+        "primary_threshold_m3s": 220.0,
+        "primary_threshold_definition": "min(bankfull, QMED) where both published, else the published one",
+        "catchment_area_km2": 2025.0,
+        "gdf_start_date": "1953-10-01",
+        "gdf_end_date": "2025-06-29"
+      },
+      {
+        "nrfa_id": 54095,
+        "station_key": "buildwas",
+        "name": "Severn at Buildwas",
+        "bankfull_flow_m3s": 285.0,
+        "qmed_flow_m3s": 380.733,
+        "q05_flow_m3s": 208.9,
+        "primary_threshold_m3s": 285.0,
+        "primary_threshold_definition": "min(bankfull, QMED) where both published, else the published one",
+        "catchment_area_km2": 3722.67,
+        "gdf_start_date": "1984-03-01",
+        "gdf_end_date": "2025-09-30"
+      },
+      {
+        "nrfa_id": 54001,
+        "station_key": "bewdley",
+        "name": "Severn at Bewdley",
+        "bankfull_flow_m3s": 420.0,
+        "qmed_flow_m3s": 341.471,
+        "q05_flow_m3s": 207.0,
+        "primary_threshold_m3s": 341.471,
+        "primary_threshold_definition": "min(bankfull, QMED) where both published, else the published one",
+        "catchment_area_km2": 4325.0,
+        "gdf_start_date": "1921-04-01",
+        "gdf_end_date": "2025-06-29"
+      },
+      {
+        "nrfa_id": 54032,
+        "station_key": "saxons_lode",
+        "name": "Severn at Saxons Lode",
+        "bankfull_flow_m3s": 340.0,
+        "qmed_flow_m3s": null,
+        "q05_flow_m3s": 298.0,
+        "primary_threshold_m3s": 340.0,
+        "primary_threshold_definition": "min(bankfull, QMED) where both published, else the published one",
+        "catchment_area_km2": 6850.0,
+        "gdf_start_date": "1970-10-01",
+        "gdf_end_date": "2025-06-29"
+      },
+      {
+        "nrfa_id": 54057,
+        "station_key": "haw_bridge",
+        "name": "Severn at Haw Bridge",
+        "bankfull_flow_m3s": 460.0,
+        "qmed_flow_m3s": 495.0,
+        "q05_flow_m3s": 387.0,
+        "primary_threshold_m3s": 460.0,
+        "primary_threshold_definition": "min(bankfull, QMED) where both published, else the published one",
+        "catchment_area_km2": 9895.0,
+        "gdf_start_date": "1971-07-01",
+        "gdf_end_date": "2025-06-29"
+      }
+    ],
+    "sample_windows_counts_only": {
+      "gdf": {
+        "station_nrfa_id": 54001,
+        "water_day_range": [
+          "2024-02-01",
+          "2024-02-10"
+        ],
+        "records": 10,
+        "values_present": 10,
+        "quality_counts": {
+          "not_flagged": 10
+        },
+        "raw_location": "data/cache/nrfa (gitignored; values not committed)",
+        "fetched_at_utc": "2026-12-20T09:25:37.864912+00:00",
+        "from_cache": false
+      },
+      "cdr": {
+        "station_nrfa_id": 54001,
+        "water_day_range": [
+          "2024-02-01",
+          "2024-02-10"
+        ],
+        "records": 10,
+        "values_present": 10,
+        "quality_counts": {
+          "not_flagged": 10
+        },
+        "raw_location": "data/cache/nrfa (gitignored; values not committed)",
+        "fetched_at_utc": "2026-12-20T09:25:39.074054+00:00",
+        "from_cache": false
+      }
+    }
+  }
+}

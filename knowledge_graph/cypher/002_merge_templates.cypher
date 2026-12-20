@@ -5,6 +5,10 @@
 // Every relationship property set MUST include provenance_source_id,
 // provenance_source_timestamp, provenance_evidence_ref and
 // provenance_ingestion_mode -- the Python guard rejects edges without them.
+// Derived edges (UPSTREAM_OF, NEARBY_STATION, ASSOCIATED_FLOOD_AREA) must
+// also carry derived=true and a method; NEARBY_STATION additionally
+// requires distance_km, distance_method and coordinates_verified=true,
+// with provenanced EA API coordinates on both stations.
 
 // Node template (example label; identity property per schema.NODE_ID_PROPERTY)
 MERGE (n:RiverStation {station_id: $node_id})
@@ -17,8 +21,3 @@ MATCH (b:River {river_id: $end_id})
 MERGE (a)-[r:STATION_ON_RIVER]->(b)
 SET r += $properties
 RETURN r;
-
-// NEARBY_STATION additionally requires $properties to contain distance_km,
-// distance_method and coordinates_verified = true, with provenanced
-// coordinates on both stations. Until station coordinates are reconciled,
-// no NEARBY_STATION edge may be created.

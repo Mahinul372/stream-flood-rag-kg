@@ -1,0 +1,46 @@
+{
+  "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001/readings.json?_limit=500&latest",
+  "fetched_at_utc": "2026-12-20T09:25:20.506181+00:00",
+  "licence": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+  "count": 2,
+  "readings": [
+    {
+      "station_id": "2001",
+      "measure_id": "2001-level-stage-i-15_min-mASD",
+      "parameter": "level",
+      "qualifier": "",
+      "unit": "mASD",
+      "observed_at": "2026-12-20T09:00:00+00:00",
+      "value": 1.808,
+      "quality": "not_reported",
+      "data_mode": "live",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001/readings.json?_limit=500&latest",
+        "fetched_at": "2026-12-20T09:25:20.506181+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "41bc51881c2f661d7cc7e6a790ff7c45901bcce894802d8d639b150b4405f7e4"
+      }
+    },
+    {
+      "station_id": "2001",
+      "measure_id": "2001-flow--i-15_min-m3_s",
+      "parameter": "flow",
+      "qualifier": "",
+      "unit": "m3/s",
+      "observed_at": "2026-12-20T09:00:00+00:00",
+      "value": 112.061,
+      "quality": "not_reported",
+      "data_mode": "live",
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001/readings.json?_limit=500&latest",
+        "fetched_at": "2026-12-20T09:25:20.506181+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "41bc51881c2f661d7cc7e6a790ff7c45901bcce894802d8d639b150b4405f7e4"
+      }
+    }
+  ]
+}

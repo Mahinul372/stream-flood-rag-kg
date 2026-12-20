@@ -1,4 +1,4 @@
-"""Unit tests for the Phase 1 audit artifacts."""
+"""Unit tests for the River Severn Phase 1 audit artifacts."""
 
 from __future__ import annotations
 
@@ -32,11 +32,18 @@ class Phase1ArtifactTests(unittest.TestCase):
         self.assertEqual(len(source_ids), len(set(source_ids)))
         self.assertTrue(VALIDATOR.REQUIRED_SOURCE_IDS.issubset(source_ids))
 
-    def test_audit_lists_all_jamuna_station_ids(self) -> None:
+    def test_audit_states_all_audited_severn_facts(self) -> None:
         audit = (ROOT / "DATA_AUDIT.md").read_text(encoding="utf-8")
-        for station_id in VALIDATOR.JAMUNA_STATION_IDS:
-            with self.subTest(station_id=station_id):
-                self.assertIn(station_id, audit)
+        for fact in VALIDATOR.REQUIRED_FACTS:
+            with self.subTest(fact=fact):
+                self.assertIn(fact, audit)
+
+    def test_result_placeholders_are_clearly_marked(self) -> None:
+        for name in ("README.md", "DATA_AUDIT.md", "REPORT.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            with self.subTest(file=name):
+                self.assertIn("Prediction results (real data", text)
+                self.assertIn("RAG results (2026-12-20)", text)
 
     def test_no_unsupported_performance_claims(self) -> None:
         combined = "\n".join(

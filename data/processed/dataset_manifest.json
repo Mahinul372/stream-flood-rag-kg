@@ -1,0 +1,615 @@
+{
+  "dataset": "severn_prediction_dataset.csv",
+  "built_at_utc": "2026-12-20T09:30:00.218657+00:00",
+  "reach": [
+    "montford",
+    "buildwas",
+    "bewdley",
+    "saxons_lode",
+    "haw_bridge"
+  ],
+  "tidal_reach_excluded": true,
+  "label_day_range": [
+    "1990-10-01",
+    "2025-06-29"
+  ],
+  "fetch_water_day_range": [
+    "1990-09-20",
+    "2025-06-29"
+  ],
+  "issue_time": "09:00 UTC at start of label water day",
+  "features_use": "complete water days <= feature day (label day - 1) only",
+  "sources": {
+    "ea_hydrology": {
+      "base_url": "https://environment.data.gov.uk/hydrology",
+      "licence": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+      "series": {
+        "montford:flow_mean_daily": {
+          "measure": "7237e282-1104-4e3a-bb60-795c90646313-flow-m-86400-m3s-qualified",
+          "records_returned": 11212,
+          "values_present": 11212,
+          "first_water_day": "1994-10-19",
+          "last_water_day": "2025-06-29",
+          "quality_counts": {
+            "Good": 9138,
+            "Estimated": 260,
+            "Unchecked": 1738,
+            "Suspect": 76
+          },
+          "completeness_counts": {
+            "Incomplete": 2,
+            "Complete": 11210
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "montford:flow_max_daily": {
+          "measure": "7237e282-1104-4e3a-bb60-795c90646313-flow-max-86400-m3s-qualified",
+          "records_returned": 9361,
+          "values_present": 9361,
+          "first_water_day": "1994-10-20",
+          "last_water_day": "2025-06-29",
+          "quality_counts": {
+            "Good": 7524,
+            "Estimated": 206,
+            "Unchecked": 1631
+          },
+          "completeness_counts": {
+            "Incomplete": 5325,
+            "Complete": 4036
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "montford:level_max_daily": {
+          "measure": "7237e282-1104-4e3a-bb60-795c90646313-level-max-86400-m-qualified",
+          "records_returned": 10426,
+          "values_present": 10426,
+          "first_water_day": "1990-09-20",
+          "last_water_day": "2025-02-18",
+          "quality_counts": {
+            "Good": 10167,
+            "Suspect": 35,
+            "Estimated": 12,
+            "Unchecked": 212
+          },
+          "completeness_counts": {
+            "Complete": 10423,
+            "Incomplete": 3
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "buildwas:flow_mean_daily": {
+          "measure": "57e8d163-310e-4d4c-a0f2-86055cc91da0-flow-m-86400-m3s-qualified",
+          "records_returned": 12702,
+          "values_present": 12702,
+          "first_water_day": "1990-09-20",
+          "last_water_day": "2025-06-29",
+          "quality_counts": {
+            "Good": 11184,
+            "Estimated": 64,
+            "Suspect": 472,
+            "Unchecked": 982
+          },
+          "completeness_counts": {
+            "Complete": 12700,
+            "Incomplete": 2
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "buildwas:flow_max_daily": {
+          "measure": "57e8d163-310e-4d4c-a0f2-86055cc91da0-flow-max-86400-m3s-qualified",
+          "records_returned": 10599,
+          "values_present": 10598,
+          "first_water_day": "1990-09-21",
+          "last_water_day": "2025-06-28",
+          "quality_counts": {
+            "Good": 9334,
+            "Estimated": 42,
+            "Suspect": 224,
+            "Unchecked": 998,
+            "Missing": 1
+          },
+          "completeness_counts": {
+            "Incomplete": 6215,
+            "Complete": 4384
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "buildwas:level_max_daily": {
+          "measure": "57e8d163-310e-4d4c-a0f2-86055cc91da0-level-max-86400-m-qualified",
+          "records_returned": 10553,
+          "values_present": 10553,
+          "first_water_day": "1990-09-21",
+          "last_water_day": "2024-12-11",
+          "quality_counts": {
+            "Good": 10002,
+            "Estimated": 63,
+            "Suspect": 441,
+            "Unchecked": 47
+          },
+          "completeness_counts": {
+            "Incomplete": 6241,
+            "Complete": 4312
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "bewdley:flow_mean_daily": {
+          "measure": "8820d897-a09e-4857-8095-5834fee6962f-flow-m-86400-m3s-qualified",
+          "records_returned": 12702,
+          "values_present": 12702,
+          "first_water_day": "1990-09-20",
+          "last_water_day": "2025-06-29",
+          "quality_counts": {
+            "Good": 11950,
+            "Estimated": 271,
+            "Suspect": 14,
+            "Unchecked": 467
+          },
+          "completeness_counts": {
+            "Complete": 12701,
+            "Incomplete": 1
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "bewdley:flow_max_daily": {
+          "measure": "8820d897-a09e-4857-8095-5834fee6962f-flow-max-86400-m3s-qualified",
+          "records_returned": 10850,
+          "values_present": 10850,
+          "first_water_day": "1990-09-21",
+          "last_water_day": "2025-06-29",
+          "quality_counts": {
+            "Good": 10329,
+            "Estimated": 113,
+            "Suspect": 7,
+            "Unchecked": 401
+          },
+          "completeness_counts": {
+            "Incomplete": 6395,
+            "Complete": 4455
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "bewdley:level_max_daily": {
+          "measure": "8820d897-a09e-4857-8095-5834fee6962f-level-max-86400-m-qualified",
+          "records_returned": 10755,
+          "values_present": 10754,
+          "first_water_day": "1990-09-21",
+          "last_water_day": "2025-04-27",
+          "quality_counts": {
+            "Good": 10702,
+            "Estimated": 1,
+            "Unchecked": 51,
+            "Missing": 1
+          },
+          "completeness_counts": {
+            "Complete": 10753,
+            "Incomplete": 2
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "saxons_lode:flow_mean_daily": {
+          "measure": "f120647f-1a02-4597-8ba7-3cd7a1c90635-flow-m-86400-m3s-qualified",
+          "records_returned": 12702,
+          "values_present": 12702,
+          "first_water_day": "1990-09-20",
+          "last_water_day": "2025-06-29",
+          "quality_counts": {
+            "Good": 11975,
+            "Estimated": 92,
+            "Suspect": 576,
+            "Unchecked": 59
+          },
+          "completeness_counts": {
+            "Complete": 12702
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "saxons_lode:flow_max_daily": {
+          "measure": "f120647f-1a02-4597-8ba7-3cd7a1c90635-flow-max-86400-m3s-qualified",
+          "records_returned": 10562,
+          "values_present": 10562,
+          "first_water_day": "1990-09-20",
+          "last_water_day": "2025-06-29",
+          "quality_counts": {
+            "Good": 9434,
+            "Estimated": 586,
+            "Suspect": 477,
+            "Unchecked": 65
+          },
+          "completeness_counts": {
+            "Incomplete": 6123,
+            "Complete": 4439
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "saxons_lode:level_max_daily": {
+          "measure": "f120647f-1a02-4597-8ba7-3cd7a1c90635-level-max-86400-m-qualified",
+          "records_returned": 10568,
+          "values_present": 10568,
+          "first_water_day": "1990-09-20",
+          "last_water_day": "2025-06-25",
+          "quality_counts": {
+            "Good": 10013,
+            "Estimated": 75,
+            "Unchecked": 71,
+            "Suspect": 409
+          },
+          "completeness_counts": {
+            "Incomplete": 6130,
+            "Complete": 4438
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "haw_bridge:flow_mean_daily": {
+          "measure": "a1136eb6-a447-4f77-89f6-5cb8d556898c-flow-m-86400-m3s-qualified",
+          "records_returned": 12702,
+          "values_present": 12702,
+          "first_water_day": "1990-09-20",
+          "last_water_day": "2025-06-29",
+          "quality_counts": {
+            "Good": 12510,
+            "Suspect": 77,
+            "Estimated": 113,
+            "Unchecked": 2
+          },
+          "completeness_counts": {
+            "Complete": 12702
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "haw_bridge:flow_max_daily": {
+          "measure": "a1136eb6-a447-4f77-89f6-5cb8d556898c-flow-max-86400-m3s-qualified",
+          "records_returned": 10874,
+          "values_present": 10874,
+          "first_water_day": "1990-09-20",
+          "last_water_day": "2025-06-25",
+          "quality_counts": {
+            "Good": 10528,
+            "Suspect": 33,
+            "Estimated": 88,
+            "Unchecked": 225
+          },
+          "completeness_counts": {
+            "Complete": 10874
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        },
+        "haw_bridge:level_max_daily": {
+          "measure": "a1136eb6-a447-4f77-89f6-5cb8d556898c-level-max-86400-m-qualified",
+          "records_returned": 10876,
+          "values_present": 10876,
+          "first_water_day": "1990-09-20",
+          "last_water_day": "2025-06-19",
+          "quality_counts": {
+            "Good": 10594,
+            "Suspect": 21,
+            "Estimated": 88,
+            "Unchecked": 173
+          },
+          "completeness_counts": {
+            "Complete": 10874,
+            "Incomplete": 2
+          },
+          "requests": 7,
+          "requests_from_cache": 7
+        }
+      }
+    },
+    "nrfa_thresholds": {
+      "base_url": "https://nrfaapps.ceh.ac.uk/nrfa/ws",
+      "acknowledgement": "Acknowledgement: Data from the UK National River Flow Archive",
+      "raw_response_location": "data/cache/nrfa (gitignored, <=30d TTL)",
+      "fetched_at_utc": "2026-12-20T09:25:37.078303+00:00",
+      "from_cache": true,
+      "thresholds": [
+        {
+          "nrfa_id": 54005,
+          "station_key": "montford",
+          "name": "Severn at Montford",
+          "bankfull_flow_m3s": 220.0,
+          "qmed_flow_m3s": 304.525,
+          "q05_flow_m3s": 153.0,
+          "primary_threshold_m3s": 220.0,
+          "primary_threshold_definition": "min(bankfull, QMED) where both published, else the published one",
+          "catchment_area_km2": 2025.0,
+          "gdf_start_date": "1953-10-01",
+          "gdf_end_date": "2025-06-29"
+        },
+        {
+          "nrfa_id": 54095,
+          "station_key": "buildwas",
+          "name": "Severn at Buildwas",
+          "bankfull_flow_m3s": 285.0,
+          "qmed_flow_m3s": 380.733,
+          "q05_flow_m3s": 208.9,
+          "primary_threshold_m3s": 285.0,
+          "primary_threshold_definition": "min(bankfull, QMED) where both published, else the published one",
+          "catchment_area_km2": 3722.67,
+          "gdf_start_date": "1984-03-01",
+          "gdf_end_date": "2025-09-30"
+        },
+        {
+          "nrfa_id": 54001,
+          "station_key": "bewdley",
+          "name": "Severn at Bewdley",
+          "bankfull_flow_m3s": 420.0,
+          "qmed_flow_m3s": 341.471,
+          "q05_flow_m3s": 207.0,
+          "primary_threshold_m3s": 341.471,
+          "primary_threshold_definition": "min(bankfull, QMED) where both published, else the published one",
+          "catchment_area_km2": 4325.0,
+          "gdf_start_date": "1921-04-01",
+          "gdf_end_date": "2025-06-29"
+        },
+        {
+          "nrfa_id": 54032,
+          "station_key": "saxons_lode",
+          "name": "Severn at Saxons Lode",
+          "bankfull_flow_m3s": 340.0,
+          "qmed_flow_m3s": null,
+          "q05_flow_m3s": 298.0,
+          "primary_threshold_m3s": 340.0,
+          "primary_threshold_definition": "min(bankfull, QMED) where both published, else the published one",
+          "catchment_area_km2": 6850.0,
+          "gdf_start_date": "1970-10-01",
+          "gdf_end_date": "2025-06-29"
+        },
+        {
+          "nrfa_id": 54057,
+          "station_key": "haw_bridge",
+          "name": "Severn at Haw Bridge",
+          "bankfull_flow_m3s": 460.0,
+          "qmed_flow_m3s": 495.0,
+          "q05_flow_m3s": 387.0,
+          "primary_threshold_m3s": 460.0,
+          "primary_threshold_definition": "min(bankfull, QMED) where both published, else the published one",
+          "catchment_area_km2": 9895.0,
+          "gdf_start_date": "1971-07-01",
+          "gdf_end_date": "2025-06-29"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "rows_total": 51138,
+    "by_split": {
+      "train": {
+        "rows": 37014,
+        "label_day_min": "1990-10-01",
+        "label_day_max": "2015-09-16",
+        "positives": {
+          "primary": 696,
+          "bankfull": 664,
+          "qmed": 153,
+          "q05": 1904
+        },
+        "labelled": {
+          "primary": 30063,
+          "bankfull": 30063,
+          "qmed": 24143,
+          "q05": 36997
+        },
+        "positive_events": {
+          "primary": 51,
+          "bankfull": 51,
+          "qmed": 25,
+          "q05": 76
+        }
+      },
+      "validation": {
+        "rows": 6071,
+        "label_day_min": "2015-10-01",
+        "label_day_max": "2019-09-16",
+        "positives": {
+          "primary": 53,
+          "bankfull": 53,
+          "qmed": 0,
+          "q05": 238
+        },
+        "labelled": {
+          "primary": 4933,
+          "bankfull": 4933,
+          "qmed": 3946,
+          "q05": 6068
+        },
+        "positive_events": {
+          "primary": 8,
+          "bankfull": 8,
+          "qmed": 0,
+          "q05": 11
+        }
+      },
+      "test": {
+        "rows": 7947,
+        "label_day_min": "2019-10-01",
+        "label_day_max": "2025-06-29",
+        "positives": {
+          "primary": 229,
+          "bankfull": 216,
+          "qmed": 94,
+          "q05": 653
+        },
+        "labelled": {
+          "primary": 6509,
+          "bankfull": 6509,
+          "qmed": 5436,
+          "q05": 7935
+        },
+        "positive_events": {
+          "primary": 16,
+          "bankfull": 16,
+          "qmed": 12,
+          "q05": 19
+        }
+      },
+      "embargo_excluded": {
+        "rows": 106,
+        "label_day_min": "2015-09-17",
+        "label_day_max": "2019-09-30",
+        "positives": {
+          "primary": 0,
+          "bankfull": 0,
+          "qmed": 0,
+          "q05": 1
+        },
+        "labelled": {
+          "primary": 79,
+          "bankfull": 79,
+          "qmed": 65,
+          "q05": 106
+        },
+        "positive_events": {
+          "primary": 0,
+          "bankfull": 0,
+          "qmed": 0,
+          "q05": 1
+        }
+      }
+    },
+    "by_station": {
+      "montford": {
+        "rows": 9290,
+        "positives_by_split": {
+          "train": {
+            "primary": 86,
+            "bankfull": 86,
+            "qmed": 15,
+            "q05": 318
+          },
+          "validation": {
+            "primary": 6,
+            "bankfull": 6,
+            "qmed": 0,
+            "q05": 45
+          },
+          "test": {
+            "primary": 19,
+            "bankfull": 19,
+            "qmed": 1,
+            "q05": 95
+          }
+        }
+      },
+      "buildwas": {
+        "rows": 10198,
+        "positives_by_split": {
+          "train": {
+            "primary": 118,
+            "bankfull": 118,
+            "qmed": 30,
+            "q05": 364
+          },
+          "validation": {
+            "primary": 12,
+            "bankfull": 12,
+            "qmed": 0,
+            "q05": 55
+          },
+          "test": {
+            "primary": 47,
+            "bankfull": 47,
+            "qmed": 20,
+            "q05": 132
+          }
+        }
+      },
+      "bewdley": {
+        "rows": 10826,
+        "positives_by_split": {
+          "train": {
+            "primary": 40,
+            "bankfull": 8,
+            "qmed": 40,
+            "q05": 335
+          },
+          "validation": {
+            "primary": 0,
+            "bankfull": 0,
+            "qmed": 0,
+            "q05": 29
+          },
+          "test": {
+            "primary": 21,
+            "bankfull": 8,
+            "qmed": 21,
+            "q05": 148
+          }
+        }
+      },
+      "saxons_lode": {
+        "rows": 10045,
+        "positives_by_split": {
+          "train": {
+            "primary": 264,
+            "bankfull": 264,
+            "qmed": 0,
+            "q05": 487
+          },
+          "validation": {
+            "primary": 21,
+            "bankfull": 21,
+            "qmed": 0,
+            "q05": 67
+          },
+          "test": {
+            "primary": 36,
+            "bankfull": 36,
+            "qmed": 0,
+            "q05": 89
+          }
+        }
+      },
+      "haw_bridge": {
+        "rows": 10779,
+        "positives_by_split": {
+          "train": {
+            "primary": 188,
+            "bankfull": 188,
+            "qmed": 68,
+            "q05": 400
+          },
+          "validation": {
+            "primary": 14,
+            "bankfull": 14,
+            "qmed": 0,
+            "q05": 42
+          },
+          "test": {
+            "primary": 106,
+            "bankfull": 106,
+            "qmed": 52,
+            "q05": 189
+          }
+        }
+      }
+    }
+  },
+  "dropped_rows_by_reason": {
+    "all_labels_missing:buildwas": 1,
+    "all_labels_missing:haw_bridge": 2,
+    "all_labels_missing:saxons_lode": 1,
+    "missing_core_features:bewdley": 1865,
+    "missing_core_features:buildwas": 2492,
+    "missing_core_features:haw_bridge": 1910,
+    "missing_core_features:montford": 3401,
+    "missing_core_features:saxons_lode": 2645
+  },
+  "notes": [
+    "Processed CSV holds derived features, labels and target ratios only; bulk raw series remain in data/cache.",
+    "Missing/Suspect daily values are treated as missing, never zero.",
+    "Saxons Lode has no published QMED; its qmed label is empty and its primary threshold is bankfull alone."
+  ]
+}

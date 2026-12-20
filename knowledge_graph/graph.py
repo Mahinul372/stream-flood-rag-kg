@@ -1,7 +1,7 @@
-"""In-memory graph with the same guards/semantics as the Cypher layer.
+"""In-memory River Severn graph with the same guards/semantics as Cypher.
 
-Used for unit tests and design validation while Neo4j is unavailable in the
-audit VM. It is not a substitute for Neo4j integration testing.
+Used for unit tests, seed validation, and graph retrieval while Neo4j is
+unavailable. It is not a substitute for Neo4j integration testing.
 """
 
 from __future__ import annotations
@@ -101,8 +101,8 @@ class InMemoryGraph:
         return []
 
     # -- Query mirrors of cypher.py (synthetic conditions excluded) ----------
-    def stations_approaching_danger(
-        self, max_margin_m: float, as_of: datetime
+    def stations_above_typical_range(
+        self, min_margin_m: float, as_of: datetime
     ) -> list[dict[str, Any]]:
         latest: dict[str, Node] = {}
         for edge in self._edges:
@@ -113,7 +113,7 @@ class InMemoryGraph:
                 continue
             if cond.properties["observed_at"] > as_of:
                 continue
-            if cond.properties.get("margin_to_danger_m") is None:
+            if cond.properties.get("margin_above_typical_high_m") is None:
                 continue
             current = latest.get(station.node_id)
             if (current is None or cond.properties["observed_at"]
@@ -122,12 +122,12 @@ class InMemoryGraph:
         rows = [
             {"station_id": sid,
              "observed_at": c.properties["observed_at"],
-             "margin_to_danger_m": c.properties["margin_to_danger_m"],
+             "margin_above_typical_high_m": c.properties["margin_above_typical_high_m"],
              "evidence_ref": c.properties["evidence_ref"]}
             for sid, c in latest.items()
-            if c.properties["margin_to_danger_m"] <= max_margin_m
+            if c.properties["margin_above_typical_high_m"] >= min_margin_m
         ]
-        return sorted(rows, key=lambda r: r["margin_to_danger_m"])
+        return sorted(rows, key=lambda r: -r["margin_above_typical_high_m"])
 
     def nearby_historical_conditions(
         self, station_id: str, radius_km: float,
@@ -152,10 +152,43 @@ class InMemoryGraph:
                         "distance_km": edge.properties["distance_km"],
                         "distance_method": edge.properties["distance_method"],
                         "observed_at": cond.properties["observed_at"],
-                        "margin_to_danger_m": cond.properties.get("margin_to_danger_m"),
+                        "margin_above_typical_high_m": cond.properties.get("margin_above_typical_high_m"),
                         "evidence_ref": cond.properties["evidence_ref"],
                     })
         return sorted(rows, key=lambda r: (r["observed_at"], r["distance_km"]))
+
+
+    def downstream_stations(self, station_id: str) -> list[str]:
+        """Station ids downstream via derived UPSTREAM_OF edges, in order."""
+        station = self.get(NodeLabel.RIVER_STATION, station_id)
+        if station is None:
+            return []
+        order: list[str] = []
+        current = station
+        seen = {station_id}
+        while True:
+            nxt = [node for _e, node in self.neighbours(
+                current, RelationshipType.UPSTREAM_OF, direction="out")]
+            if not nxt or nxt[0].node_id in seen:
+                return order
+            order.append(nxt[0].node_id)
+            seen.add(nxt[0].node_id)
+            current = nxt[0]
+
+    def flood_areas_for_station(self, station_id: str) -> list[dict[str, Any]]:
+        station = self.get(NodeLabel.RIVER_STATION, station_id)
+        if station is None:
+            return []
+        rows = []
+        for edge, area in self.neighbours(
+                station, RelationshipType.ASSOCIATED_FLOOD_AREA, direction="out"):
+            rows.append({
+                "flood_area_id": area.node_id,
+                "flood_area_name": area.properties["flood_area_name"],
+                "method": edge.properties.get("method"),
+                "evidence_ref": edge.provenance.evidence_ref if edge.provenance else None,
+            })
+        return sorted(rows, key=lambda r: r["flood_area_id"])
 
     def reports_for_affected_areas(
         self, location_name: str, start: datetime, end: datetime

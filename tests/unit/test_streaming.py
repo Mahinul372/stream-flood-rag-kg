@@ -32,7 +32,8 @@ def synthetic_event(record_id="synthetic-record-1", event_type="river_observatio
     payloads = {
         "river_observation": {
             "station_id": "SYNTHETIC-STATION-1",
-            "water_level_m": 1.25, "danger_level_m": 2.5, "datum": "mMSL",
+            "flow_m3s": 100.0, "water_level_m": 1.25, "datum": "station_datum",
+            "bankfull_flow_m3s": 200.0, "qmed_flow_m3s": 150.0,
         },
         "rainfall_observation": {
             "value": 4.0, "unit": "mm/hr",

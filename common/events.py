@@ -41,7 +41,7 @@ SCHEMA_VERSION = "1.0"
 # An event claiming to be live but ingested more than this long after
 # observation is treated as replay/stale data mislabelled as live.
 # This is a labelling guard, not a claim about any source's cadence
-# (FFWC cadence is unverified in the audit).
+# (a labelling guard only; it asserts nothing about source cadence).
 LIVE_MAX_INGESTION_LAG = timedelta(hours=24)
 
 

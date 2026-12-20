@@ -3,9 +3,10 @@
 An ``Evidence`` item is the unit of provenance: whatever the source
 (vector chunk, structured SQL-style record, graph neighbourhood), it
 carries its identity, kind, text, and title/source/date/URL/station/time
-metadata so answers can cite it and benchmarks can score it.  No evidence
-in this repository is real yet -- ReliefWeb/FFWC access is gated -- so
-unit-test evidence is synthetic fixture data only.
+metadata so answers can cite it and benchmarks can score it.  Real
+evidence is the River Severn corpus in ``corpus/`` (EA / Met Office /
+Flood Forecasting Centre metadata and short snippets, with per-document
+rights); synthetic evidence remains unit-test fixture data only.
 """
 
 from __future__ import annotations

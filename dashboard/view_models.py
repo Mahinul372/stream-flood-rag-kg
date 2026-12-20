@@ -1,14 +1,17 @@
-"""Pure view models for the Streamlit dashboard.
+"""Pure view models for the River Severn Streamlit dashboard.
 
-These builders turn plain mappings (as a future warehouse/API layer would
+These builders turn plain mappings (as a warehouse/API layer would
 return) into display-ready dataclasses. They contain no Streamlit, SQL,
 graph, or network code and they never invent values: a missing input
 stays ``None`` / ``unknown`` / ``unavailable`` with an explicit reason.
 
-The default dashboard state is honestly empty/blocked, reflecting the
-Phase 1 audit gates (FFWC registration, NASA Earthdata authorization,
-ReliefWeb approved ``appname``, Docker-capable integration environment).
-No synthetic demo rows are provided anywhere in this package.
+Study scope (DATA_AUDIT.md): the non-tidal River Severn from Montford
+to Haw Bridge, England. The tidal Gloucester-Sharpness reach is
+excluded from prediction. Station status is expressed against the
+bankfull flow threshold (m3/s), with QMED and Q05 thresholds shown
+alongside. The default dashboard state is honestly empty: no station
+rows are fabricated to fill the page, and prediction/RAG results are
+shown only when real result records are supplied.
 """
 
 from __future__ import annotations
@@ -26,6 +29,8 @@ from .state import (
 )
 
 __all__ = [
+    "DEFAULT_STATION_NAME",
+    "STUDY_REACH",
     "AccessBlockerView",
     "CitationView",
     "DashboardState",
@@ -34,17 +39,25 @@ __all__ = [
     "RagEvidenceView",
     "RainfallView",
     "RelationshipView",
-    "StationDangerView",
+    "StationThresholdView",
     "build_dashboard_state",
     "build_graph_evidence_view",
     "build_prediction_view",
     "build_rag_evidence_view",
     "build_rainfall_view",
-    "build_station_danger_view",
+    "build_station_threshold_view",
     "default_access_blockers",
     "empty_dashboard_state",
-    "sort_station_danger_views",
+    "sort_station_threshold_views",
 ]
+
+#: Default station shown first: Bewdley, the long-record Severn gauge
+#: (EA Hydrology flow 1921-2026, level 1970-2026; DATA_AUDIT.md).
+DEFAULT_STATION_NAME = "Bewdley"
+
+#: Non-tidal study reach; the tidal Gloucester-Sharpness reach is
+#: excluded from prediction.
+STUDY_REACH = "River Severn (non-tidal), Montford to Haw Bridge, England"
 
 
 def _as_float(value: Any) -> Optional[float]:
@@ -57,18 +70,24 @@ def _as_float(value: Any) -> Optional[float]:
 
 
 # --------------------------------------------------------------------------
-# Station danger-level comparison
+# Station flow-threshold comparison (bankfull / QMED / Q05, m3/s)
 # --------------------------------------------------------------------------
 
 
 @dataclass(frozen=True)
-class StationDangerView:
+class StationThresholdView:
     station_id: Optional[str]
     station_name: Optional[str]
+    flow_m3s: Optional[float]
     water_level_m: Optional[float]
-    danger_level_m: Optional[float]
-    margin_m: Optional[float]  # danger - water; negative means above danger
-    status: str  # "above_danger" | "at_danger" | "below_danger" | "unknown"
+    bankfull_flow_m3s: Optional[float]
+    qmed_flow_m3s: Optional[float]
+    q05_flow_m3s: Optional[float]
+    # bankfull - flow; negative means flow is above bankfull.
+    margin_to_bankfull_m3s: Optional[float]
+    flow_to_bankfull_ratio: Optional[float]
+    # "above_bankfull" | "at_bankfull" | "below_bankfull" | "unknown"
+    status: str
     datum: Optional[str]
     freshness: FreshnessAssessment
     warnings: Tuple[str, ...] = ()
@@ -76,57 +95,56 @@ class StationDangerView:
     @property
     def status_label(self) -> str:
         return {
-            "above_danger": "Above danger level",
-            "at_danger": "At danger level",
-            "below_danger": "Below danger level",
+            "above_bankfull": "Above bankfull flow",
+            "at_bankfull": "At bankfull flow",
+            "below_bankfull": "Below bankfull flow",
             "unknown": "Unknown — insufficient verified data",
         }[self.status]
 
 
-def build_station_danger_view(
+def build_station_threshold_view(
     record: Mapping[str, Any],
     *,
     now: Optional[datetime] = None,
     thresholds: Optional[FreshnessThresholds] = None,
-) -> StationDangerView:
-    """Build one station row from a mapping; missing values stay missing.
+) -> StationThresholdView:
+    """Build one Severn station row from a mapping; missing stays missing.
 
     Expected keys (all optional except identity): ``station_id``,
-    ``station_name``, ``water_level_m``, ``danger_level_m``, ``datum``,
-    ``water_level_datum``, ``danger_level_datum``, ``mode``,
-    ``observed_at``, ``ingested_at``.
+    ``station_name``, ``flow_m3s``, ``water_level_m``, ``datum``,
+    ``bankfull_flow_m3s``, ``qmed_flow_m3s``, ``q05_flow_m3s``,
+    ``mode``, ``observed_at``, ``ingested_at``.
 
-    A comparison is refused (``unknown``) when either level is missing or
-    the two levels declare different datums — the audit found mPWD vs
-    mMSL differences of roughly 0.45 m, so mixing datums would fabricate
-    a margin.
+    Status is defined only when both flow and the bankfull threshold
+    are present; a level-only record stays ``unknown`` rather than
+    being compared against a flow threshold in different units.
     """
-    water = _as_float(record.get("water_level_m"))
-    danger = _as_float(record.get("danger_level_m"))
-    water_datum = record.get("water_level_datum") or record.get("datum")
-    danger_datum = record.get("danger_level_datum") or record.get("datum")
+    flow = _as_float(record.get("flow_m3s"))
+    level = _as_float(record.get("water_level_m"))
+    bankfull = _as_float(record.get("bankfull_flow_m3s"))
+    qmed = _as_float(record.get("qmed_flow_m3s"))
+    q05 = _as_float(record.get("q05_flow_m3s"))
     warnings = []
 
     margin: Optional[float] = None
+    ratio: Optional[float] = None
     status = "unknown"
-    if water is None:
-        warnings.append("Water level missing (never treated as zero).")
-    if danger is None:
-        warnings.append("Danger level missing for this observation time.")
-    if water is not None and danger is not None:
-        if water_datum and danger_datum and str(water_datum) != str(danger_datum):
-            warnings.append(
-                f"Datum mismatch (water {water_datum!r} vs danger "
-                f"{danger_datum!r}); comparison refused."
-            )
+    if flow is None:
+        warnings.append("Flow missing (never treated as zero).")
+    if bankfull is None:
+        warnings.append("Bankfull threshold missing for this station.")
+    if flow is not None and bankfull is not None:
+        if bankfull <= 0:
+            warnings.append("Bankfull threshold is not positive; comparison refused.")
         else:
-            margin = danger - water
+            margin = bankfull - flow
+            ratio = flow / bankfull
             if margin < 0:
-                status = "above_danger"
+                status = "above_bankfull"
             elif margin == 0:
-                status = "at_danger"
+                status = "at_bankfull"
             else:
-                status = "below_danger"
+                status = "below_bankfull"
 
     freshness = classify_freshness(
         record.get("mode"),
@@ -135,29 +153,36 @@ def build_station_danger_view(
         now=now,
         thresholds=thresholds,
     )
-    return StationDangerView(
+    return StationThresholdView(
         station_id=record.get("station_id"),
         station_name=record.get("station_name"),
-        water_level_m=water,
-        danger_level_m=danger,
-        margin_m=margin,
+        flow_m3s=flow,
+        water_level_m=level,
+        bankfull_flow_m3s=bankfull,
+        qmed_flow_m3s=qmed,
+        q05_flow_m3s=q05,
+        margin_to_bankfull_m3s=margin,
+        flow_to_bankfull_ratio=ratio,
         status=status,
-        datum=water_datum or danger_datum,
+        datum=record.get("datum"),
         freshness=freshness,
         warnings=tuple(warnings),
     )
 
 
-def sort_station_danger_views(
-    views: Sequence[StationDangerView],
-) -> Tuple[StationDangerView, ...]:
-    """Most urgent first: above danger (largest exceedance), then closest
-    to danger, unknown last. Deterministic tie-break on station id."""
-    rank = {"above_danger": 0, "at_danger": 1, "below_danger": 2, "unknown": 3}
+def sort_station_threshold_views(
+    views: Sequence[StationThresholdView],
+) -> Tuple[StationThresholdView, ...]:
+    """Most urgent first: above bankfull (largest exceedance), then
+    closest to bankfull, unknown last. Deterministic tie-break on
+    station id."""
+    rank = {"above_bankfull": 0, "at_bankfull": 1, "below_bankfull": 2, "unknown": 3}
 
-    def key(view: StationDangerView):
-        margin = view.margin_m if view.margin_m is not None else float("inf")
-        return (rank[view.status], margin, view.station_id or "")
+    def key(view: StationThresholdView):
+        margin = view.margin_to_bankfull_m3s
+        return (rank[view.status],
+                margin if margin is not None else float("inf"),
+                view.station_id or "")
 
     return tuple(sorted(views, key=key))
 
@@ -172,7 +197,7 @@ class RainfallView:
     available: bool
     accumulation_mm: Optional[float]
     window_hours: Optional[float]
-    product: Optional[str]  # e.g. IMERG run label supplied by producer
+    product: Optional[str]  # EA gauge / NRFA catchment / IMERG label from producer
     freshness: FreshnessAssessment
     reason: str
 
@@ -192,9 +217,10 @@ def build_rainfall_view(
             product=None,
             freshness=classify_freshness(None, None, now=now, thresholds=thresholds),
             reason=(
-                "No rainfall record available. NASA GPM IMERG numeric "
-                "access requires Earthdata Login and GES DISC "
-                "authorization (Phase 1 audit gate)."
+                "No rainfall record available. Severn rainfall comes "
+                "from EA rain gauges and NRFA catchment series; IMERG "
+                "satellite rainfall is an optional ablation input and "
+                "is not yet validated (DATA_AUDIT.md)."
             ),
         )
     accumulation = _as_float(record.get("accumulation_mm"))
@@ -223,16 +249,22 @@ def build_rainfall_view(
 
 
 # --------------------------------------------------------------------------
-# Prediction availability
+# Prediction availability (next-water-day bankfull/QMED exceedance)
 # --------------------------------------------------------------------------
+
+PREDICTION_TASKS = (
+    "next_water_day_bankfull_exceedance",
+    "next_water_day_qmed_exceedance",
+)
 
 
 @dataclass(frozen=True)
 class PredictionAvailabilityView:
     available: bool
-    horizon_hours: int
+    task: str
     probability: Optional[float]
     station_id: Optional[str]
+    station_name: Optional[str]
     reason: str
     blockers: Tuple[str, ...] = ()
 
@@ -241,45 +273,57 @@ def build_prediction_view(
     record: Optional[Mapping[str, Any]] = None,
     *,
     gated: bool = True,
-    horizon_hours: int = 24,
+    task: str = "next_water_day_bankfull_exceedance",
 ) -> PredictionAvailabilityView:
-    """24-hour danger-level prediction availability.
+    """Next-water-day bankfull/QMED exceedance prediction availability.
 
-    While ``gated`` is true (the Phase 1 position: no verified historical
-    FFWC series/labels), any probability in the record is discarded and
-    the prediction is reported unavailable. A probability is only shown
-    for an ungated record with a value in [0, 1].
+    While ``gated`` is true (the default until evaluated prediction
+    results are supplied), any probability in the record is discarded
+    and the prediction is reported unavailable. A probability is only
+    shown for an ungated record with a value in [0, 1] and a known
+    task. Tidal-reach stations are outside the prediction scope.
     """
+    station_id = (record or {}).get("station_id")
+    station_name = (record or {}).get("station_name") or DEFAULT_STATION_NAME
+    record_task = (record or {}).get("task") or task
+    if record_task not in PREDICTION_TASKS:
+        return PredictionAvailabilityView(
+            False, str(record_task), None, station_id, station_name,
+            f"Unknown prediction task {record_task!r}; not displayed.", (),
+        )
     if gated:
         return PredictionAvailabilityView(
             available=False,
-            horizon_hours=horizon_hours,
+            task=record_task,
             probability=None,
-            station_id=(record or {}).get("station_id"),
+            station_id=station_id,
+            station_name=station_name,
             reason=(
-                "Prediction experiment is gated: no verified historical "
-                "FFWC series, timezone, danger-level history, or label "
-                "counts yet (Phase 1 audit). No probability is shown."
+                "No evaluated prediction result is available to show "
+                "yet. The task is next-water-day bankfull/QMED "
+                "exceedance on the non-tidal Severn (Montford to Haw "
+                "Bridge); the tidal Gloucester-Sharpness reach is "
+                "excluded from prediction. No probability is shown "
+                "until real results are supplied."
             ),
             blockers=(
-                "FFWC historical access unverified",
-                "Station coordinates unverified for 9 of 10 Jamuna stations",
-                "Danger-level history/datum unverified",
+                "Prediction results pending (coordinator to supply)",
+                "Service integration unverified (no Docker in the VM)",
             ),
         )
     if not record:
         return PredictionAvailabilityView(
-            False, horizon_hours, None, None,
+            False, record_task, None, None, station_name,
             "No prediction record available.", (),
         )
     probability = _as_float(record.get("probability"))
     if probability is None or not 0.0 <= probability <= 1.0:
         return PredictionAvailabilityView(
-            False, horizon_hours, None, record.get("station_id"),
+            False, record_task, None, station_id, station_name,
             "Prediction probability missing or outside [0, 1]; not displayed.", (),
         )
     return PredictionAvailabilityView(
-        True, horizon_hours, probability, record.get("station_id"),
+        True, record_task, probability, station_id, station_name,
         "Prediction supplied by model record.", (),
     )
 
@@ -351,13 +395,13 @@ def build_graph_evidence_view(
                 tuple(str(e) for e in record.get("evidence_ids", ())),
             )
         )
-        nodes.update((str(source), str(target)))
+        nodes |= {str(source), str(target)}
     if not rows:
         return GraphEvidenceView(
             False, (), 0,
             "No verified knowledge-graph relationships available yet. "
-            "Station coordinates/relationships and the report corpus are "
-            "still gated (Phase 1 audit).",
+            "Severn station/flood-area relationships are shown only "
+            "from ingested, provenanced records.",
         )
     return GraphEvidenceView(
         True, tuple(rows), len(nodes),
@@ -386,9 +430,11 @@ def build_rag_evidence_view(
     if not record:
         return RagEvidenceView(
             "unavailable", None, (), None,
-            "Hybrid Graph-RAG is not available yet: the ReliefWeb report "
-            "corpus requires a pre-approved API appname, and structured/"
-            "graph evidence is not ingested (Phase 1 audit gates).",
+            "Hybrid Graph-RAG answer not available yet: no evaluated "
+            "result record has been supplied. The evidence corpus is "
+            "built from EA Historic Flood Warnings (2006-2026, Open "
+            "Government Licence) and Severn flood reports with "
+            "per-source rights recorded (docs/DATA_ACCESS_AND_LICENCES.md).",
         )
     citations = tuple(_citation(c) for c in record.get("citations", ()))
     answer = record.get("answer")
@@ -405,53 +451,79 @@ def build_rag_evidence_view(
 
 
 # --------------------------------------------------------------------------
-# Access blockers and aggregate state
+# Data-access status and aggregate state
 # --------------------------------------------------------------------------
 
 
 @dataclass(frozen=True)
 class AccessBlockerView:
     source: str
-    status: str  # "blocked" | "available" | "unknown"
+    # "available" | "restricted" | "optional" | "pending" | "unknown"
+    status: str
     gate: str
     required_action: str
 
 
 def default_access_blockers() -> Tuple[AccessBlockerView, ...]:
-    """Access gates exactly as recorded in the Phase 1 audit.
+    """Data-access and verification status exactly as audited.
 
-    These are documented project facts, not live probe results; the
-    dashboard labels them as audit-recorded gates.
+    These are documented project facts (DATA_AUDIT.md and
+    docs/DATA_ACCESS_AND_LICENCES.md), not live probe results; the
+    dashboard labels them as audit-recorded status.
     """
     return (
         AccessBlockerView(
-            "FFWC/BWDB river observations", "blocked",
-            "Developer documentation, endpoints, schema, history, "
-            "coordinates, timezone, and licence are registration-gated.",
-            "Register with FFWC/BWDB and obtain the documentation.",
+            "Environment Agency real-time flood monitoring", "available",
+            "Open data under the Open Government Licence: 22 Severn "
+            "stations listed, 20 active; Bewdley station reference "
+            "2001; 64 flood areas (exact riverOrSea=River Severn; 85 names contain Severn including tidal estuary).",
+            "Ingest with OGL attribution; keep observed/published/"
+            "ingested timestamps separate.",
         ),
         AccessBlockerView(
-            "NASA GPM IMERG rainfall", "blocked",
-            "Numeric granule download requires Earthdata Login and "
-            "NASA GESDISC DATA ARCHIVE authorization.",
-            "Create/authorise the Earthdata account, then validate a "
-            "small Jamuna subset.",
+            "Environment Agency Hydrology archive", "available",
+            "Open data under the Open Government Licence. Bewdley "
+            "flow record 1921-2026 and level record 1970-2026.",
+            "Use for historical training/replay, always labelled "
+            "historical_replay, never live.",
         ),
         AccessBlockerView(
-            "ReliefWeb flood reports", "blocked",
-            "API access requires a pre-approved appname.",
-            "Request an approved ReliefWeb appname.",
+            "NRFA peak-flow thresholds and catchment rainfall", "restricted",
+            "Bewdley bankfull 420 m3/s, QMED 341.471 m3/s, Q05 "
+            "207 m3/s; Haw Bridge bankfull 460 m3/s. Raw NRFA data "
+            "redistribution is restricted.",
+            "Keep raw NRFA files in the gitignored local cache; "
+            "publish only derived thresholds with citation.",
         ),
         AccessBlockerView(
-            "Prediction experiment", "blocked",
-            "No verified historical labels/class balance; gated by audit.",
-            "Decide go/redesign from actual label counts after FFWC access.",
+            "EA Historic Flood Warnings (2006-2026)", "available",
+            "Open Government Licence; warning corpus for the "
+            "evidence/RAG layer across the 64 Severn flood areas (exact riverOrSea=River Severn).",
+            "Preserve warning area, severity and issue timestamps "
+            "with OGL attribution.",
         ),
         AccessBlockerView(
-            "Full-stack integration environment", "unknown",
-            "Docker/Kafka/PostgreSQL/Neo4j were unavailable in the audit "
-            "VM; Compose is statically validated only.",
-            "Run Compose on a Docker-capable machine and record results.",
+            "NASA GPM IMERG rainfall", "optional",
+            "Optional ablation input only; not yet validated against "
+            "EA gauges / NRFA catchment rainfall for the Severn.",
+            "Validate on a small Severn subset before any use in "
+            "features; never a primary rainfall source here.",
+        ),
+        AccessBlockerView(
+            "Prediction and RAG results", "pending",
+            "No evaluated metrics are shown until real result "
+            "records are supplied by the coordinator.",
+            "Supply prediction/RAG result records; placeholders in "
+            "REPORT.md mark exactly where they land.",
+        ),
+        AccessBlockerView(
+            "Full-stack service integration", "unknown",
+            "Kafka/PostgreSQL/PostGIS/pgvector/dbt/Neo4j/Streamlit/"
+            "Docker stack is statically validated only; Docker is "
+            "unavailable in the VM, so service integration is "
+            "unverified.",
+            "Run Compose on a Docker-capable machine and record "
+            "results before any deployment claim.",
         ),
     )
 
@@ -459,12 +531,14 @@ def default_access_blockers() -> Tuple[AccessBlockerView, ...]:
 @dataclass(frozen=True)
 class DashboardState:
     freshness: FreshnessAssessment
-    stations: Tuple[StationDangerView, ...]
+    stations: Tuple[StationThresholdView, ...]
     rainfall: RainfallView
     prediction: PredictionAvailabilityView
     graph: GraphEvidenceView
     rag: RagEvidenceView
     blockers: Tuple[AccessBlockerView, ...] = field(default_factory=default_access_blockers)
+    study_reach: str = STUDY_REACH
+    default_station_name: str = DEFAULT_STATION_NAME
 
     @property
     def is_empty(self) -> bool:
@@ -486,9 +560,9 @@ def build_dashboard_state(
     """Aggregate view state. Overall freshness is the *least* live claim
     among station feeds, so one replay feed can never be hidden behind a
     live banner."""
-    stations = sort_station_danger_views(
+    stations = sort_station_threshold_views(
         tuple(
-            build_station_danger_view(r, now=now, thresholds=thresholds)
+            build_station_threshold_view(r, now=now, thresholds=thresholds)
             for r in (station_records or ())
         )
     )
@@ -519,5 +593,6 @@ def build_dashboard_state(
 
 
 def empty_dashboard_state(now: Optional[datetime] = None) -> DashboardState:
-    """The honest default: no rows, prediction gated, blockers shown."""
+    """The honest default: Severn scope, Bewdley default station, no
+    rows, prediction pending, access status shown."""
     return build_dashboard_state(now=now)

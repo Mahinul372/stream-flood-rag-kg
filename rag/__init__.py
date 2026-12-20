@@ -1,4 +1,4 @@
-"""Hybrid Graph-RAG contracts (corpus-gated; see README.md)."""
+"""Hybrid Graph-RAG over the River Severn corpus (see README.md)."""
 
 from .answer import (
     INSUFFICIENT_EVIDENCE_TEXT,
@@ -35,7 +35,16 @@ from .embeddings import (
     validate_embeddings,
 )
 from .evidence import Evidence, RetrievalQuery, SourceKind
+from .severn import (
+    all_evidence_ids,
+    build_severn_configurations,
+    load_benchmark,
+    load_graph_components,
+    load_structured_records,
+    load_vector_evidence,
+)
 from .retrievers import (
+    BM25VectorRetriever,
     GraphEdge,
     GraphNode,
     InMemoryGraphRetriever,
@@ -49,6 +58,7 @@ __all__ = [
     "INSUFFICIENT_EVIDENCE_TEXT",
     "Answer",
     "AnswerGenerator",
+    "BM25VectorRetriever",
     "BenchmarkItem",
     "BenchmarkResult",
     "Citation",
@@ -69,13 +79,19 @@ __all__ = [
     "Retriever",
     "SourceKind",
     "StructuredRecord",
+    "all_evidence_ids",
     "answer_is_correct",
+    "build_severn_configurations",
     "build_all_configurations",
     "build_retriever",
     "cosine_similarity",
     "evaluate_configurations",
     "evaluate_retriever",
     "lexical_overlap_score",
+    "load_benchmark",
+    "load_graph_components",
+    "load_structured_records",
+    "load_vector_evidence",
     "merge_evidence",
     "normalize_answer",
     "tokenize",

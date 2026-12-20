@@ -1,4 +1,4 @@
-# Monitoring
+# Monitoring — River Severn pipeline
 
 Pure, deterministic helpers for streaming-pipeline monitoring. Nothing
 here probes Kafka/PostgreSQL/Neo4j or claims a pipeline is running; the
@@ -26,7 +26,8 @@ fixtures.
 a Docker-capable integration environment: Kafka broker restart,
 consumer restart/rebalance, PostgreSQL unavailable, Neo4j unavailable,
 duplicate redelivery, and malformed-message quarantine. **None has been
-run** — Docker and the services were unavailable in the audit VM — so
+run** — Docker and the services are unavailable in the VM, so service
+integration is unverified — so
 every definition is `status="not_run"`.
 
 `evaluate_recovery(...)` applies deterministic checks (recovered,

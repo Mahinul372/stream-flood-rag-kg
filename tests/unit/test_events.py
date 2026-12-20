@@ -28,11 +28,16 @@ def synthetic_river_payload(**overrides):
     payload = {
         "station_id": "SYNTHETIC-STATION-1",
         "station_name": "Synthetic Station One",
+        "flow_m3s": 100.0,
         "water_level_m": 1.25,
-        "danger_level_m": 2.5,
-        "datum": "mMSL",
+        "datum": "station_datum",
+        "bankfull_flow_m3s": 200.0,
+        "qmed_flow_m3s": 150.0,
+        "q05_flow_m3s": 90.0,
+        "water_day": "2026-01-01",
+        "is_tidal": False,
     }
-    payload.update(overrides)
+    payload |= overrides
     return payload
 
 
@@ -49,7 +54,7 @@ def synthetic_river_event(**overrides):
         provenance="SYNTHETIC unit-test fixture only; not real data",
         licence_note="synthetic fixture; no licence applies",
     )
-    kwargs.update(overrides)
+    kwargs |= overrides
     return EventEnvelope(**kwargs)
 
 
@@ -87,8 +92,8 @@ class TestEnvelope(unittest.TestCase):
         self.assertEqual(restored.ingested_at, INGESTED)
 
     def test_timestamps_canonicalised_to_utc(self):
-        dhaka = timezone(timedelta(hours=6))
-        event = synthetic_river_event(observed_at=OBSERVED.astimezone(dhaka))
+        plus_six = timezone(timedelta(hours=6))
+        event = synthetic_river_event(observed_at=OBSERVED.astimezone(plus_six))
         self.assertIn('"observed_at":"2026-01-01T09:00:00+00:00"', event.to_json())
 
     def test_naive_timestamps_rejected(self):
@@ -148,10 +153,25 @@ class TestRiverPayload(unittest.TestCase):
         with self.assertRaises(ValidationError):
             validate_river_observation(payload)
 
-    def test_missing_level_never_becomes_zero(self):
-        for missing in (None, "-", "", "null"):
+    def test_missing_measurement_never_becomes_zero(self):
+        # Neither flow nor level: rejected, never treated as zero.
+        with self.assertRaises(ValidationError):
+            validate_river_observation(
+                synthetic_river_payload(flow_m3s=None, water_level_m=None))
+        # Sentinel strings are not numbers.
+        for missing in ("-", "", "null"):
             with self.assertRaises(ValidationError, msg=repr(missing)):
-                validate_river_observation(synthetic_river_payload(water_level_m=missing))
+                validate_river_observation(synthetic_river_payload(flow_m3s=missing))
+
+    def test_flow_only_needs_no_datum_and_thresholds_positive(self):
+        payload = synthetic_river_payload(water_level_m=None)
+        del payload["datum"]
+        validate_river_observation(payload)
+        for field in ("bankfull_flow_m3s", "qmed_flow_m3s", "q05_flow_m3s"):
+            with self.assertRaises(ValidationError, msg=field):
+                validate_river_observation(synthetic_river_payload(**{field: 0}))
+        with self.assertRaises(ValidationError):
+            validate_river_observation(synthetic_river_payload(flow_m3s=-1.0))
 
     def test_coordinates_optional_but_paired_and_ranged(self):
         validate_river_observation(synthetic_river_payload(latitude=10.0, longitude=20.0))
@@ -167,7 +187,7 @@ class TestRainfallPayload(unittest.TestCase):
     def synthetic_rainfall(self, **overrides):
         payload = {"value": 4.0, "unit": "mm/hr",
                    "product": "SYNTHETIC_PRODUCT", "run": "synthetic"}
-        payload.update(overrides)
+        payload |= overrides
         return payload
 
     def test_valid_and_explicit_unit_product_run(self):
@@ -204,7 +224,7 @@ class TestFloodReportPayload(unittest.TestCase):
             "original_url": "https://example.invalid/synthetic-report",
             "published_at": "2026-01-01T10:00:00+00:00",
         }
-        payload.update(overrides)
+        payload |= overrides
         return payload
 
     def test_required_citation_fields(self):

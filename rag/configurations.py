@@ -1,9 +1,9 @@
 """The four retrieval configurations under comparison.
 
 A: vector only.  B: vector + SQL.  C: vector + graph.  D: full hybrid.
-The same benchmark must be run against all four (see ``benchmark.py``);
-no configuration is claimed superior before that fixed benchmark runs on
-real, gated data.
+The same River Severn benchmark is run against all four (see
+``benchmark.py`` and ``scripts/run_rag_benchmark.py``); results are
+reported as measured on that fixed benchmark, with its limitations.
 """
 
 from __future__ import annotations

@@ -1,16 +1,18 @@
 -- 001_extensions_schemas.sql
--- PostgreSQL + PostGIS + pgvector foundation.
--- Static artifact only: PostgreSQL/Docker are unavailable in the audit VM
--- (see DATA_AUDIT.md section 8), so this has not been executed here.
--- No station seed data, coordinates, history, or labels are inserted anywhere
--- in these migrations: FFWC coordinates/history/timezone/licence are gated.
+-- PostgreSQL + PostGIS + pgvector foundation for the River Severn
+-- flood-intelligence warehouse.
+-- Static artifact only: Docker/PostgreSQL are unavailable in the VM
+-- (see DATA_AUDIT.md), so this has not been executed there and service
+-- integration is unverified. No station seed data is inserted anywhere
+-- in these migrations: Severn stations, thresholds and observations
+-- enter only from provenanced source records.
 
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS postgis;
 CREATE EXTENSION IF NOT EXISTS vector;      -- pgvector
 CREATE EXTENSION IF NOT EXISTS pgcrypto;    -- gen_random_uuid()
-CREATE EXTENSION IF NOT EXISTS pg_trgm;     -- report title/text search
+CREATE EXTENSION IF NOT EXISTS pg_trgm;     -- warning/report text search
 
 CREATE SCHEMA IF NOT EXISTS bronze;  -- raw payloads + provenance, append-only
 CREATE SCHEMA IF NOT EXISTS silver;  -- cleaned, constrained observations

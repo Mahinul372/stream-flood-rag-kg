@@ -1,7 +1,7 @@
 version: 2
 models:
   - name: stations
-    description: Station reference; coordinates nullable and unseeded until verified.
+    description: Severn station reference; tidal reach flagged out of prediction scope.
     columns:
       - name: station_id
         tests: [unique, not_null]
@@ -15,18 +15,18 @@ models:
           - within_range: {min_value: -180, max_value: 180}
       - name: source_id
         tests: [not_null]
-  - name: danger_level_history
-    description: Dated danger levels; snapshot rows are never label-grade.
+  - name: threshold_history
+    description: Dated bankfull/QMED/Q05 flow thresholds (m3/s); snapshot rows are never label-grade.
     columns:
       - name: station_id
         tests:
           - not_null
           - relationships: {to: ref('stations'), field: station_id}
-      - name: danger_level_m
-        tests: [not_null]
-      - name: datum
+      - name: threshold_type
         tests:
-          - accepted_values: {values: ['mMSL', 'mPWD', 'unknown']}
+          - accepted_values: {values: ['bankfull', 'qmed', 'q05']}
+      - name: threshold_flow_m3s
+        tests: [not_null, non_negative]
       - name: evidence_ref
         tests: [not_null]
   - name: river_observations
@@ -39,9 +39,11 @@ models:
           - relationships: {to: ref('stations'), field: station_id}
       - name: observed_at
         tests: [not_null]
+      - name: flow_m3s
+        tests: [non_negative]
       - name: datum
         tests:
-          - accepted_values: {values: ['mMSL', 'mPWD', 'unknown']}
+          - accepted_values: {values: ['mAOD', 'station_datum', 'unknown']}
       - name: quality_flag
         tests:
           - accepted_values:
@@ -54,13 +56,10 @@ models:
     columns:
       - name: source_record_id
         tests: [not_null]
-      - name: product_short_name
-        tests: [not_null]
-      - name: run
+      - name: source_kind
         tests:
-          - accepted_values: {values: ['Early', 'Late', 'Final', 'unknown']}
-      - name: product_version
-        tests: [not_null]
+          - accepted_values:
+              values: ['ea_rain_gauge', 'nrfa_catchment_rainfall', 'imerg_satellite', 'other', 'unknown']
       - name: accumulation_mm
         tests: [non_negative]
       - name: rate_mm_per_hr
@@ -77,7 +76,7 @@ models:
       - name: matching_method
         tests:
           - accepted_values:
-              values: ['containing_cell', 'neighbourhood_3x3_mean', 'upstream_basin_areal', 'station_point', 'unmatched_grid']
+              values: ['catchment_areal', 'gauge_point', 'containing_cell', 'neighbourhood_3x3_mean', 'upstream_basin_areal', 'station_point', 'unmatched_grid']
   - name: flood_reports
     columns:
       - name: external_report_id
@@ -86,10 +85,10 @@ models:
         tests: [not_null]
       - name: source_org
         tests: [not_null]
-      - name: jamuna_relevance
+      - name: severn_relevance
         tests:
           - accepted_values: {values: ['unassessed', 'relevant', 'not_relevant']}
       - name: body_storage_rights
         tests:
           - accepted_values:
-              values: ['private_research_only', 'redistribution_permitted', 'metadata_only']
+              values: ['private_research_only', 'redistribution_permitted', 'open_with_attribution', 'metadata_only']

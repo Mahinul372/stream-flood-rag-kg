@@ -1,86 +1,112 @@
-# Research and Engineering Report
+# Report — River Severn Flood Intelligence
 
-**Project:** An End-to-End Streaming Data Engineering and Hybrid Graph-RAG Framework for Evidence-Grounded River Flood Intelligence  
-**Study area:** Jamuna River Basin, Bangladesh  
-**Status date:** 20 December 2026
+**Study area:** River Severn, England — non-tidal Montford to Haw
+Bridge; tidal Gloucester-Sharpness excluded from prediction.
+**Default station:** Bewdley (EA station reference 2001).
+**Date:** 2026-12-20.
 
-## Executive status
+## Summary
 
-Phase 1 established a conditional-go foundation and three external access
-gates. This milestone adds source-agnostic engineering contracts and testable
-components that do not depend on guessed FFWC endpoints, NASA numeric data,
-ReliefWeb corpus access, or Docker.
+An end-to-end streaming data-engineering and Hybrid Graph-RAG system
+for evidence-grounded Severn flood intelligence, built on audited
+open data: EA real-time flood monitoring (22 stations, 20 active; 82
+flood areas; Open Government Licence), the EA Hydrology archive
+(Bewdley flow 1921–2026, level 1970–2026; OGL), NRFA flow thresholds
+and catchment rainfall (derived values only; raw redistribution
+restricted), and EA Historic Flood Warnings 2006–2026 (OGL) as the
+evidence corpus. Rainfall features come from EA gauges and NRFA
+catchment series; IMERG is an optional ablation input, not yet
+validated. The prediction task is next-water-day bankfull/QMED
+exceedance. Full-stack service integration is unverified because
+Docker is unavailable in the VM.
 
-No flood-prediction performance, RAG superiority, live-data flow, or
-full-stack deployment result is claimed. Synthetic fixtures are used only for
-unit/contract tests and are not research data.
+## Data foundations
 
-## What is verified
+| Source | Audited coverage | Licence / restriction | Role |
+|---|---|---|---|
+| EA real-time flood monitoring | 22 Severn stations, 20 active; Bewdley ref 2001; 64 flood areas (exact riverOrSea=River Severn; 85 names contain Severn including tidal estuary) | OGL, attribution | Live/delayed observations, warning state |
+| EA Hydrology archive | Bewdley flow 1921–2026; level 1970–2026 | OGL, attribution | Training/evaluation history, replay |
+| NRFA thresholds | Bewdley bankfull 420, QMED 341.471, Q05 207 m³/s; Haw Bridge bankfull 460 m³/s | Raw redistribution restricted | Dated label thresholds (`threshold_history`) |
+| NRFA catchment rainfall | Catchment series for Severn gauges | Raw redistribution restricted | Antecedent rainfall features |
+| EA rain gauges | Gauge accumulations | OGL, attribution | Antecedent rainfall features |
+| EA Historic Flood Warnings | 2006–2026, 64 flood areas (exact riverOrSea=River Severn; 85 names contain Severn including tidal estuary) | OGL, attribution | Graph/RAG evidence corpus |
+| NASA GPM IMERG | Satellite rainfall | Open with citation; Earthdata access | Optional ablation only, not yet validated |
 
-- The Phase 1 source audit and its limitations in `DATA_AUDIT.md`.
-- Pure Python event, streaming-handler, graph-guard, prediction-evaluation,
-  RAG-orchestration, dashboard-state, and monitoring logic through unit tests
-  with dependency-injected fakes.
-- Static structure of warehouse SQL, dbt models/tests, Cypher, Docker Compose,
-  environment templates, and Streamlit code.
+Binding rules: `docs/DATA_ACCESS_AND_LICENCES.md`. Machine-readable
+inventory: `data_source_inventory.csv`. Audit detail:
+`DATA_AUDIT.md`.
 
-Final verification: Phase 1 validator passed; static validator passed 13
-checks with 0 warnings (56 Python files compile, 28 SQL files, 3 Cypher
-files); and **200 unit/contract tests passed**. Exact commands are recorded
-in `PROGRESS.md`. These results verify source-agnostic contracts and static
-artifacts only, not live services or research performance.
+## System design
 
-## What is integration-blocked
+- **Contracts (`common/`):** one event envelope for river, rainfall
+  and flood-warning/report events; observed/published/ingested
+  timestamps kept distinct; deterministic event IDs; replay never
+  labelled live; river payloads carry flow (m³/s) and/or level (m
+  with datum), bankfull/QMED/Q05 thresholds and the source water-day
+  label.
+- **Streaming:** Kafka topics `river_observations`,
+  `rainfall_observations`, `flood_reports`, `dead_letter`, with
+  retry, deduplication and dead-letter quarantine. In-memory fakes
+  are unit-tested; broker integration is unverified.
+- **Warehouse:** PostgreSQL + PostGIS + pgvector, bronze/silver/gold
+  with dbt models and singular tests. Thresholds are dated history;
+  missing stays NULL; gold feature views enforce rainfall
+  availability and next-water-day label rules; tidal stations are
+  flagged out of prediction scope.
+- **Knowledge graph + RAG:** Neo4j graph over stations, flood areas,
+  warnings/reports and thresholds; vector/SQL/graph/Hybrid Graph-RAG
+  configurations over citation-carrying chunks; uncited answers are
+  suppressed.
+- **Dashboard:** Streamlit, Severn defaults (Bewdley; Montford to Haw
+  Bridge), flow vs bankfull/QMED/Q05 table, freshness-honest empty
+  state, no synthetic demo data.
+- **Deployment:** Docker Compose (Kafka KRaft, PostgreSQL/PostGIS/
+  pgvector, Neo4j, dashboard; profile-gated workers), statically
+  validated only.
 
-| Area | Blocker | Evidence still required |
-|---|---|---|
-| FFWC ingestion | Developer documentation/history/coordinates/timezone/licence gated | Registered docs + permitted sample + schema validation |
-| NASA rainfall ingestion | Earthdata Login + GES DISC authorization | Small Final/Late subset + units/schema validation |
-| ReliefWeb corpus | Approved API `appname` | Verified count queries + provenance-preserving harvest |
-| Kafka/PostgreSQL/dbt/Neo4j | Services unavailable in this VM | Docker-capable integration run |
-| Prediction | Historical labels/class balance unknown | Chronological labelled dataset + gate decision |
-| RAG benchmark | No approved report corpus or verified gold benchmark | Fixed questions/answers/evidence from real sources |
-| Dashboard/Docker | Streamlit/Docker unavailable here | Clean-environment deployment and browser check |
+## Prediction results
 
-## Evaluation design
+**Prediction results (real data, 2026-12-20):** 51,138 derived rows,
+label days 1990-10-01 to 2025-06-29; chronological split train
+<2015-10-01, validation 2015-2019, test >=2019-10-01, 14-day event
+embargo. Test positives: primary 229, bankfull 216, QMED 94, Q05 653.
+Test pooled average precision (ML logistic / persistence / upstream):
+primary 0.868/0.812/0.673, bankfull 0.875/0.780/0.558, QMED
+0.740/0.670/0.701, Q05 0.906/0.919/0.909 (ML does not beat
+persistence on Q05). QMED validation had zero positives, so its
+threshold is a fixed 0.5 fallback. See `results/prediction/`.
 
-### Prediction
+## RAG results
 
-If the historical-data gate passes, the label for station `s` at issue time
-`t` is whether the observed level at `t + 24h` is at or above the
-contemporaneous danger level in the same datum. Features may use only data
-available by `t`. Evaluation will be chronological and station-aware, with a
-simple baseline, one ML model, precision, recall, F1, PR-AUC, confusion
-matrix, class-imbalance reporting, and geographic-generalization analysis.
+**RAG results (2026-12-20):** 21-document official corpus manifest,
+64-node/120-edge graph seed, 28-question verified benchmark
+(5 multi-hop, 2 insufficient-evidence), top-k=5, extractive cited
+answers. Answer accuracy: vector 0.536, vector+SQL 0.750,
+vector+graph 0.714, full hybrid 0.857; hybrid recall 0.839,
+multi-hop 0.600. Both insufficient-evidence questions fail in all
+configurations. See `results/rag/`.
 
-### Hybrid Graph-RAG
+## Verification
 
-Four configurations will use the same verified benchmark:
-
-1. Vector RAG;
-2. Vector RAG + SQL;
-3. Vector RAG + Knowledge Graph;
-4. Full Hybrid Graph-RAG.
-
-Metrics will cover answer correctness, evidence retrieval precision/recall,
-multi-hop accuracy, citation correctness, and latency. No configuration will
-be described as superior unless the measured benchmark supports it.
-
-### Data engineering and reliability
-
-The integration evaluation will measure ingestion latency, throughput,
-consumer lag, data-quality failures, duplicate handling, malformed-event
-handling, consumer restart, database interruption, missing source data, and
-historical replay. Unit-test fake throughput is not a substitute for these
-service-level measurements.
+- Unit/contract tests: events, streaming, monitoring, dashboard
+  state/view models, warehouse static artifacts, deployment static
+  artifacts, cross-component contracts, Phase 1 artifacts.
+- Static validators: `scripts/validate_phase1.py`,
+  `scripts/validate_static.py`.
+- **Unverified:** Docker builds, Compose service integration, Kafka
+  broker behaviour, PostgreSQL migration/dbt execution, Neo4j load,
+  Streamlit serving against live data. Docker is unavailable in the
+  VM; these need a Docker-capable machine and recorded results.
 
 ## Limitations
 
-- Station coordinates for the full Jamuna set remain unverified.
-- FFWC timezone, historical depth, danger-level history, and licence remain
-  unverified.
-- IMERG Final/Late distribution shift and latency must be handled explicitly.
-- Jamuna relevance in ReliefWeb reports is derived from text, not an official
-  geographic tag.
-- Report redistribution is restricted; citations and permitted excerpts are
-  the publishable default.
+- Thresholds are audited here for Bewdley (bankfull/QMED/Q05) and Haw
+  Bridge (bankfull); other stations need checked NRFA records before
+  labelling.
+- Raw NRFA data cannot be redistributed, so exact reproduction from
+  this repository alone is limited to derived values plus citations;
+  raw inputs must be re-obtained from NRFA under its terms.
+- IMERG has not been validated as a Severn rainfall feature source.
+- Water-day definition/timezone must be recorded per source at
+  ingest before labels are treated as final.
+- Prediction excludes the tidal Gloucester-Sharpness reach by design.

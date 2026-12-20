@@ -1,104 +1,54 @@
-"""24-hour danger-level prediction contracts (data-gated; see README.md)."""
+"""River Severn next-water-day exceedance prediction.
 
-from .baseline import DistanceToDangerBaseline, PersistenceBaseline
-from .features import (
-    DEFAULT_FEATURE_CONFIG,
-    FeatureConfig,
-    FeatureRow,
-    LeakageError,
-    NoAvailableObservationError,
-    ProvenanceEntry,
-    build_features,
-    rows_to_matrix,
-    validate_no_leakage,
-)
-from .gate import (
-    ClassImbalanceSummary,
-    GateResult,
-    ModellingGateConfig,
-    ModellingGateError,
-    assert_modelling_gate,
-    evaluate_modelling_gate,
-    summarize_class_imbalance,
-)
-from .labels import (
-    DEFAULT_HORIZON,
-    EXACT_POLICY,
-    LabelResult,
-    LabelTolerancePolicy,
-    ToleranceMode,
-    make_label,
-    make_labels,
-)
-from .metrics import (
-    BinaryMetrics,
-    ConfusionMatrix,
+Non-tidal reach Montford -> Buildwas -> Bewdley -> Saxons Lode ->
+Haw Bridge.  Primary task: next water day daily-max flow at/above
+the lower of NRFA published bankfull/QMED; Q05 daily-mean
+exceedance is secondary.  See README.md.
+"""
+
+from prediction.baseline import persistence_score, upstream_score
+from prediction.dataset import build_rows, index_series, summarise_rows
+from prediction.evaluate import evaluate_all, evaluate_task
+from prediction.features import FEATURE_NAMES, LeakageError, build_features
+from prediction.gate import GateResult, evaluate_label_gate
+from prediction.labels import LABEL_DEFINITIONS, LABEL_NAMES, make_labels
+from prediction.metrics import (
     average_precision,
-    confusion_matrix,
-    evaluate_binary,
-    f1_score,
-    pr_auc_average_precision,
-    precision_score,
-    recall_score,
+    best_f1_threshold,
+    brier_score,
+    evaluate_scores,
+    roc_auc,
 )
-from .model import (
-    MissingDependencyError,
-    create_logistic_regression_pipeline,
-    training_matrix_and_labels,
-)
-from .records import RainfallFeatureRecord, RainfallObservation, StationObservation
-from .splits import (
-    PredictionExample,
-    SplitResult,
-    chronological_split,
-    region_holdout_split,
-    station_holdout_split,
-)
+from prediction.model import LogisticModel, train_logistic
+from prediction.records import PredictionRow, issue_time_for
+from prediction.splits import assign_split, count_positive_events, split_rows
 
 __all__ = [
-    "DEFAULT_FEATURE_CONFIG",
-    "DEFAULT_HORIZON",
-    "EXACT_POLICY",
-    "BinaryMetrics",
-    "ClassImbalanceSummary",
-    "ConfusionMatrix",
-    "DistanceToDangerBaseline",
-    "FeatureConfig",
-    "FeatureRow",
+    "FEATURE_NAMES",
     "GateResult",
-    "LabelResult",
-    "LabelTolerancePolicy",
+    "LABEL_DEFINITIONS",
+    "LABEL_NAMES",
     "LeakageError",
-    "MissingDependencyError",
-    "ModellingGateConfig",
-    "ModellingGateError",
-    "NoAvailableObservationError",
-    "PersistenceBaseline",
-    "PredictionExample",
-    "ProvenanceEntry",
-    "RainfallFeatureRecord",
-    "RainfallObservation",
-    "SplitResult",
-    "StationObservation",
-    "ToleranceMode",
-    "assert_modelling_gate",
+    "LogisticModel",
+    "PredictionRow",
+    "assign_split",
     "average_precision",
+    "best_f1_threshold",
+    "brier_score",
     "build_features",
-    "chronological_split",
-    "confusion_matrix",
-    "create_logistic_regression_pipeline",
-    "evaluate_binary",
-    "evaluate_modelling_gate",
-    "f1_score",
-    "make_label",
+    "build_rows",
+    "count_positive_events",
+    "evaluate_all",
+    "evaluate_label_gate",
+    "evaluate_scores",
+    "evaluate_task",
+    "index_series",
+    "issue_time_for",
     "make_labels",
-    "pr_auc_average_precision",
-    "precision_score",
-    "recall_score",
-    "region_holdout_split",
-    "rows_to_matrix",
-    "station_holdout_split",
-    "summarize_class_imbalance",
-    "training_matrix_and_labels",
-    "validate_no_leakage",
+    "persistence_score",
+    "roc_auc",
+    "split_rows",
+    "summarise_rows",
+    "train_logistic",
+    "upstream_score",
 ]

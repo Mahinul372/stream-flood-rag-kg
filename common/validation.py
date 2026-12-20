@@ -1,11 +1,13 @@
-"""Source-agnostic payload validation.
+"""Payload validation for the River Severn flood-intelligence system.
 
-Stdlib only. No source schema is assumed here beyond the fields the
-Phase 1 audit (DATA_AUDIT.md) verified as concepts: river levels need a
-datum, rainfall needs an explicit unit/product/run, missing values are
-explicit and must never become zero, station coordinates are unverified
-(therefore optional, but range-checked when present), and flood reports
-need title / original source / original URL / publication timestamp.
+Stdlib only. The contracts encode the audited Severn concepts in
+DATA_AUDIT.md: a river observation carries flow (m3/s) and/or water
+level (m, with an explicit datum), station flow thresholds are the
+bankfull / QMED / Q05 values in m3/s, rainfall needs an explicit
+unit/product/run, missing values are explicit and must never become
+zero, coordinates are optional but range-checked when present, and
+flood reports/warnings need title / original source / original URL /
+publication timestamp for citation-grade use.
 
 Synthetic fixtures in tests are labelled synthetic; nothing here invents
 stations, observations, or results.
@@ -125,20 +127,54 @@ def _require_fields(payload: Mapping[str, Any], fields: tuple[str, ...], kind: s
         raise ValidationError(f"{kind} payload missing required field(s): {', '.join(missing)}")
 
 
+#: Flow-threshold fields (m3/s) a river observation may carry alongside
+#: the measured flow: bankfull, QMED (median annual maximum flow) and
+#: Q05 (5% annual exceedance probability flow). Thresholds are station
+#: reference values with their own provenance; see DATA_AUDIT.md.
+THRESHOLD_FLOW_FIELDS = ("bankfull_flow_m3s", "qmed_flow_m3s", "q05_flow_m3s")
+
+
 def validate_river_observation(payload: Mapping[str, Any]) -> Mapping[str, Any]:
-    """River level payload. `datum` applies to every level in the payload,
-    so a water level and a danger level can never be silently compared
-    across datums (audit: mMSL vs mPWD differ by roughly 0.45 m)."""
+    """River observation payload for a Severn gauging station.
+
+    Required: ``station_id`` and at least one measurement --
+    ``flow_m3s`` (discharge, m3/s) and/or ``water_level_m`` (stage, m).
+    A water level must declare its ``datum`` so levels are never
+    silently compared across datums. Optional threshold flows
+    (``bankfull_flow_m3s`` / ``qmed_flow_m3s`` / ``q05_flow_m3s``) are
+    in m3/s and must be positive when present. ``water_day`` is the
+    source-defined day label (ISO date string) used by the
+    next-water-day prediction task; it is carried verbatim, never
+    derived here from a guessed timezone convention.
+    """
     require_mapping(payload, "payload")
-    _require_fields(payload, ("station_id", "water_level_m", "datum"), "river_observation")
+    _require_fields(payload, ("station_id",), "river_observation")
     require_nonempty_str(payload["station_id"], "station_id")
-    require_number(payload["water_level_m"], "water_level_m")
-    require_nonempty_str(payload["datum"], "datum")
-    optional_number(payload, "danger_level_m")  # same `datum` as water level
+    flow = optional_number(payload, "flow_m3s")
+    level = optional_number(payload, "water_level_m")
+    if flow is None and level is None:
+        raise ValidationError(
+            "river_observation payload needs flow_m3s and/or water_level_m; "
+            "a missing measurement is never zero"
+        )
+    if flow is not None and flow < 0:
+        raise ValidationError(f"flow_m3s must be non-negative, got {flow}")
+    if level is not None:
+        _require_fields(payload, ("datum",), "river_observation")
+        require_nonempty_str(payload["datum"], "datum")
+    elif payload.get("datum") is not None:
+        require_nonempty_str(payload["datum"], "datum")
+    for field in THRESHOLD_FLOW_FIELDS:
+        threshold = optional_number(payload, field)
+        if threshold is not None and threshold <= 0:
+            raise ValidationError(f"{field} must be positive, got {threshold}")
     optional_number(payload, "recorded_highest_water_level_m")
-    for field in ("station_name", "river_name", "district", "upazila"):
+    for field in ("station_name", "river_name", "catchment", "flood_area_id",
+                  "flood_area_name", "water_day", "quality_flag"):
         if payload.get(field) is not None:
             require_nonempty_str(payload[field], field)
+    if payload.get("is_tidal") is not None and not isinstance(payload["is_tidal"], bool):
+        raise ValidationError("is_tidal must be a boolean when present")
     validate_coordinates(payload)
     return payload
 
@@ -170,6 +206,12 @@ def validate_rainfall_observation(payload: Mapping[str, Any]) -> Mapping[str, An
     completeness = optional_number(payload, "completeness_fraction")
     if completeness is not None and not 0.0 <= completeness <= 1.0:
         raise ValidationError("completeness_fraction must be within [0, 1]")
+    # Severn rainfall identity: EA rain gauge and/or NRFA catchment
+    # series (IMERG satellite rainfall is an optional ablation input;
+    # its product/run still travel with every value).
+    for field in ("gauge_id", "catchment_id", "catchment_name", "station_id"):
+        if payload.get(field) is not None:
+            require_nonempty_str(payload[field], field)
     validate_coordinates(payload)
     return payload
 
@@ -216,6 +258,12 @@ def validate_flood_report(payload: Mapping[str, Any]) -> Mapping[str, Any]:
         require_url(payload["canonical_url"], "canonical_url")
     if payload.get("summary") is not None and not isinstance(payload["summary"], str):
         raise ValidationError("summary must be a string when present")
+    # Severn warning/report identity: flood area and warning severity
+    # are carried verbatim from the source record when present.
+    for field in ("flood_area_id", "flood_area_name", "warning_severity",
+                  "warning_type", "station_id", "river_name"):
+        if payload.get(field) is not None:
+            require_nonempty_str(payload[field], field)
     validate_coordinates(payload)
     return payload
 

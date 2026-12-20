@@ -1,0 +1,65 @@
+key,label,id,name,evidence_ref
+river:severn,River,river-severn,River Severn,
+location:severn-uplands,Location,severn-uplands,Severn Uplands,
+location:worcestershire-middle-severn,Location,worcestershire-middle-severn,Worcestershire Middle Severn,
+location:severn-vale,Location,severn-vale,Severn Vale,
+location:shropshire,Location,shropshire,Shropshire,
+location:worcestershire,Location,worcestershire,Worcestershire,
+location:gloucestershire,Location,gloucestershire,Gloucestershire,
+location:severn-rbd-england,Location,severn-rbd-england,Severn river basin district (England),
+location:west-midlands,Location,west-midlands,West Midlands,
+station:2005,RiverStation,2005,Montford,station:2005
+station:2077,RiverStation,2077,Welsh Bridge,station:2077
+station:2134,RiverStation,2134,Buildwas,station:2134
+station:2180,RiverStation,2180,Bridgnorth,station:2180
+station:2001,RiverStation,2001,Bewdley,station:2001
+station:2642,RiverStation,2642,Worcester (Barbourne),station:2642
+station:2032,RiverStation,2032,Saxons Lode,station:2032
+station:2087,RiverStation,2087,Mythe Bridge,station:2087
+station:2057,RiverStation,2057,Haw Bridge,station:2057
+floodarea:031FWFSE190,FloodArea,031FWFSE190,"River Severn at Shrawardine, Montford Bridge and Mytton",floodarea:031FWFSE190
+floodarea:031FWFSE200,FloodArea,031FWFSE200,River Severn at Shrewsbury,floodarea:031FWFSE200
+floodarea:031FWFSE210,FloodArea,031FWFSE210,"River Severn at Frankwell, Shrewsbury",floodarea:031FWFSE210
+floodarea:031FWFSE240,FloodArea,031FWFSE240,River Severn at Buildwas,floodarea:031FWFSE240
+floodarea:031FWFSE290,FloodArea,031FWFSE290,River Severn at Bridgnorth,floodarea:031FWFSE290
+floodarea:031FWFSE300,FloodArea,031FWFSE300,"River Severn at Wellmeadow Estate, Bridgnorth",floodarea:031FWFSE300
+floodarea:031FWFSE340,FloodArea,031FWFSE340,"River Severn at Northwood, Bewdley",floodarea:031FWFSE340
+floodarea:031FWFSE350,FloodArea,031FWFSE350,"River Severn at Bewdley, Blackstone and Stourport",floodarea:031FWFSE350
+floodarea:031FWFSE360,FloodArea,031FWFSE360,"River Severn at Severnside, Bewdley",floodarea:031FWFSE360
+floodarea:031FWFSE370,FloodArea,031FWFSE370,"River Severn at Wribbenhall, Bewdley",floodarea:031FWFSE370
+floodarea:031FWFSE430,FloodArea,031FWFSE430,River Severn in North Worcester,floodarea:031FWFSE430
+floodarea:031FWFSE440,FloodArea,031FWFSE440,"River Severn at Hylton Road, Worcester",floodarea:031FWFSE440
+floodarea:031FWFSE450,FloodArea,031FWFSE450,River Severn in South Worcester,floodarea:031FWFSE450
+floodarea:031FWFSE480,FloodArea,031FWFSE480,"R Severn - Hanley Castle, Rectory Rd & Saxons Lode",floodarea:031FWFSE480
+floodarea:031FWFSE530,FloodArea,031FWFSE530,River Severn at Chaceley and Haw Bridge,floodarea:031FWFSE530
+floodarea:031FWFSE545,FloodArea,031FWFSE545,River Severn at Deerhurst,floodarea:031FWFSE545
+floodarea:031FWFSE550,FloodArea,031FWFSE550,River Severn at Apperley and The Leigh,floodarea:031FWFSE550
+report:ea-historic-flood-warnings,FloodReport,ea-historic-flood-warnings,Historic Flood Warnings,doc:ea-historic-flood-warnings:1
+report:ea-recorded-flood-outlines,FloodReport,ea-recorded-flood-outlines,Recorded Flood Outlines,doc:ea-recorded-flood-outlines:1
+report:ea-recorded-flood-outlines-guidance,FloodReport,ea-recorded-flood-outlines-guidance,Recorded Flood Outlines dataset documentation (August 2025),doc:ea-recorded-flood-outlines-guidance:1
+report:ea-flood-monitoring-api-catalogue,FloodReport,ea-flood-monitoring-api-catalogue,Flood-monitoring API (API Catalogue entry),doc:ea-flood-monitoring-api-catalogue:1
+report:ea-flood-monitoring-api-reference,FloodReport,ea-flood-monitoring-api-reference,Environment Agency Real Time flood-monitoring API reference,doc:ea-flood-monitoring-api-reference:1
+report:ea-severn-frmp-2021-2027,FloodReport,ea-severn-frmp-2021-2027,Severn River Basin District Flood Risk Management Plan 2021 to 2027,doc:ea-severn-frmp-2021-2027:1
+report:ea-severn-frmp-post-adoption,FloodReport,ea-severn-frmp-post-adoption,Severn FRMP: post-adoption statement,doc:ea-severn-frmp-post-adoption:1
+report:ea-river-severn-cfmp-2009,FloodReport,ea-river-severn-cfmp-2009,River Severn Catchment Flood Management Plan summary report,doc:ea-river-severn-cfmp-2009:1
+report:ffc-annual-review-2023-2024,FloodReport,ffc-annual-review-2023-2024,Flood Forecasting Centre: annual review 2023 to 2024,doc:ffc-annual-review-2023-2024:1
+report:ffc-annual-review-2024-2025,FloodReport,ffc-annual-review-2024-2025,Flood Forecasting Centre: annual review 2024 to 2025,doc:ffc-annual-review-2024-2025:1
+report:ea-fcerm-report-2023-2024,FloodReport,ea-fcerm-report-2023-2024,Flood and coastal erosion risk management report: 1 April 2023 to 31 March 2024,doc:ea-fcerm-report-2023-2024:1
+report:ea-storm-dennis-news-2020,FloodReport,ea-storm-dennis-news-2020,Severe flood risk as England receives more than twice the average February rainfall,doc:ea-storm-dennis-news-2020:1
+report:ea-flood-asset-repairs-2020,FloodReport,ea-flood-asset-repairs-2020,Flood asset repairs continue during the coronavirus pandemic,doc:ea-flood-asset-repairs-2020:1
+report:metoffice-storm-henk-2024,FloodReport,metoffice-storm-henk-2024,"Storm Henk, 2 January 2024",doc:metoffice-storm-henk-2024:1
+report:metoffice-storm-dennis-2020,FloodReport,metoffice-storm-dennis-2020,Storm Dennis 15 to 16 February 2020 (historical weather factsheet),doc:metoffice-storm-dennis-2020:1
+report:ffc-fgs-2020-02-24,FloodReport,ffc-fgs-2020-02-24,"Flood Guidance Statement 17:30, 24 February 2020",doc:ffc-fgs-2020-02-24:1
+report:ffc-fgs-2020-02-27,FloodReport,ffc-fgs-2020-02-27,"Flood Guidance Statement 10:30, 27 February 2020",doc:ffc-fgs-2020-02-27:1
+report:ffc-fgs-2024-11-28,FloodReport,ffc-fgs-2024-11-28,"Flood Guidance Statement 10:30, 28 November 2024 (revision)",doc:ffc-fgs-2024-11-28:1
+report:ffc-fgs-2024-12-09,FloodReport,ffc-fgs-2024-12-09,"Flood Guidance Statement 10:30, 9 December 2024",doc:ffc-fgs-2024-12-09:1
+report:ea-check-flooding-bewdley-station,FloodReport,ea-check-flooding-bewdley-station,River Severn level at Bewdley (Check for flooding),doc:ea-check-flooding-bewdley-station:1
+report:ea-check-flooding-severnside-bewdley-area,FloodReport,ea-check-flooding-severnside-bewdley-area,"River Severn at Severnside, Bewdley flood warning area",doc:ea-check-flooding-severnside-bewdley-area:1
+event:event-2000-10-severn,FloodEvent,event-2000-10-severn,October/November 2000 River Severn floods,ea-recorded-flood-outlines-guidance
+event:event-2007-07-severn,FloodEvent,event-2007-07-severn,July 2007 River Severn flooding (station records),ea-api:stageScale maxOnRecord 2007-07-22/23
+event:event-2020-02-dennis-severn,FloodEvent,event-2020-02-dennis-severn,February 2020 Storm Dennis River Severn flooding,metoffice-storm-dennis-2020
+event:event-2024-01-henk-severn,FloodEvent,event-2024-01-henk-severn,January 2024 Storm Henk River Severn flooding,metoffice-storm-henk-2024
+event:event-2024-11-12-severn,FloodEvent,event-2024-11-12-severn,November-December 2024 River Severn high levels,ffc-fgs-2024-11-28
+warninglevel:severe-flood-warning,WarningLevel,severe-flood-warning,Severe Flood Warning,warninglevel:severe-flood-warning
+warninglevel:flood-warning,WarningLevel,flood-warning,Flood Warning,warninglevel:flood-warning
+warninglevel:flood-alert,WarningLevel,flood-alert,Flood Alert,warninglevel:flood-alert

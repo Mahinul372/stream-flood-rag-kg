@@ -1,85 +1,74 @@
-# Project Progress
+# Progress — River Severn Flood Intelligence
 
-**Project:** An End-to-End Streaming Data Engineering and Hybrid Graph-RAG Framework for Evidence-Grounded River Flood Intelligence  
-**Study area:** Jamuna River Basin, Bangladesh  
-**Repository:** `Mahinul372/stream-flood-rag-kg`  
-**Last updated:** 20 December 2026
+**Study area:** River Severn, England — non-tidal Montford to Haw
+Bridge; tidal Gloucester-Sharpness excluded from prediction.
+**Default station:** Bewdley (EA station reference 2001).
+**Last recorded:** 2026-12-20.
 
-## Current milestone
+## Status summary
 
-**Phase 1 data audit complete. Source-agnostic implementation and unit/contract verification complete for this milestone; real-source and full-stack integration remain gated.**
+Data audit complete with a **go** decision: EA real-time monitoring
+(22 Severn stations, 20 active; 64 flood areas (exact riverOrSea=River Severn; 85 names contain Severn including tidal estuary)) and the EA Hydrology
+archive (Bewdley flow 1921–2026, level 1970–2026) are Open Government
+Licence; NRFA thresholds (Bewdley bankfull 420 m³/s, QMED
+341.471 m³/s, Q05 207 m³/s; Haw Bridge bankfull 460 m³/s) are
+available as derived values with raw redistribution restricted; EA
+Historic Flood Warnings 2006–2026 (OGL) form the evidence corpus;
+EA gauges + NRFA catchment rainfall are the primary rainfall sources
+and IMERG is an optional, not-yet-validated ablation.
 
-Prediction implementation gated on verified historical FFWC labels.
-No live ingestion, trained model, RAG benchmark result, or Docker deployment
-is claimed.
+Prediction task: next-water-day bankfull/QMED exceedance.
+Service integration is unverified (no Docker in the VM).
 
-## Phase tracker
+## Workstreams
 
-| Phase | Implemented + unit/static tested | Integration-blocked / not started |
+| Workstream | State | Notes |
 |---|---|---|
-| 1. Data source audit | Audit, inventory, access gates | FFWC/NASA/ReliefWeb access pending |
-| 2. Ingestion and Kafka streaming | Event contracts, adapters that fail closed, producer/consumer handlers, retry, dedupe, dead-letter, replay labelling | Real source producers and Kafka broker run |
-| 3. Warehouse and dbt | PostgreSQL/PostGIS/pgvector migrations, bronze/silver/gold dbt models/tests | PostgreSQL/dbt execution |
-| 4. Knowledge graph | Neo4j schema/guards/Cypher builders, in-memory traversal | Neo4j execution and real relationships |
-| 5. Prediction | Labels/features/leakage checks/splits/metrics/baseline/gate | Real labelled dataset and model training |
-| 6. Hybrid Graph-RAG | Four configurations, evidence/citation logic, benchmark/evaluation harness | Real corpus, embeddings/LLM choice, gold benchmark |
-| 7. Dashboard | Streamlit app and pure live/delayed/replay state logic | Streamlit/browser/service run |
-| 8. Docker deployment | Compose, Dockerfiles, env template, health checks, volumes | Clean-environment deployment |
-| 9. Research evaluation | Evaluation designs and harnesses | Measured service/prediction/RAG results |
-| 10. Iterative loop | Unit/static tests and validators | Integration/end-to-end tests |
+| Data audit + inventory + licences | Complete | `DATA_AUDIT.md`, `data_source_inventory.csv`, `docs/DATA_ACCESS_AND_LICENCES.md` |
+| Event envelope + payload contracts | Complete | `common/` — flow/level, bankfull/QMED/Q05 thresholds, water day, flood-area fields |
+| Streaming topics/producer/consumer | Complete (fakes) | In-memory implementations; Kafka service integration unverified |
+| Warehouse migrations + dbt models | Complete (static) | `threshold_history` dated thresholds; not executed (no Docker/PostgreSQL in VM) |
+| Dashboard | Complete (pure helpers + app) | Severn defaults, Bewdley default station, freshness-honest empty state |
+| Monitoring helpers | Complete | Pure metrics/recovery checks; scenarios `not_run` |
+| Deployment (Compose/Dockerfile/env) | Complete (static) | Statically validated; workers profile-gated placeholders |
+| Ingestion adapters | In progress (parallel work) | EA/NRFA/warning adapters against the `common` contracts |
+| Prediction experiment | Results pending | Placeholder in `REPORT.md`/`DATA_AUDIT.md` for coordinator-supplied metrics |
+| Knowledge graph + Hybrid Graph-RAG | Results pending | Placeholder in `REPORT.md`/`DATA_AUDIT.md` for coordinator-supplied metrics |
+| Full-stack integration run | Blocked on environment | Needs a Docker-capable machine; record results when run |
 
-## Verification record
+## Verification recorded
 
-Final local verification on 20 December 2026:
+- Unit/contract tests for events, streaming, monitoring, dashboard,
+  warehouse static artifacts, deployment static artifacts and
+  cross-component contracts.
+- `scripts/validate_phase1.py` — audit artifacts, inventory and
+  audited Severn facts.
+- `scripts/validate_static.py` — Python/YAML/Compose/env/requirements
+  static checks and fabricated-claim/secret scans.
+- Not verified: any live service, Docker build, dbt run, Kafka
+  broker, PostgreSQL migration execution, Neo4j load, or Streamlit
+  serving against real data.
 
-```bash
-.venv/bin/python scripts/validate_phase1.py
-.venv/bin/python scripts/validate_static.py
-.venv/bin/python -m unittest discover -s tests/unit -v
-```
+## Decisions
 
-Results:
+- **2026-12-20:** Study reach is the non-tidal Severn, Montford to
+  Haw Bridge; tidal Gloucester-Sharpness stations are out of
+  prediction scope.
+- **2026-12-20:** Prediction is next-water-day bankfull/QMED
+  exceedance with dated, label-grade thresholds only.
+- **2026-12-20:** Raw NRFA data stays in the gitignored local cache;
+  only derived thresholds/catchment values are stored/published, with
+  citation.
+- **2026-12-20:** IMERG is an optional ablation input, not a primary
+  rainfall source, until validated for the Severn.
+- **2026-12-20:** Historical replay is always labelled replay, never
+  live; synthetic fixtures exist only in unit tests.
 
-- Phase 1 validation **PASSED**: 5 required files, 8 inventory sources, 10
-  Jamuna station IDs checked.
-- Static validation **PASSED**: 13 checks, 0 warnings; 56 Python files
-  compile; YAML parses; 28 SQL files and 3 Cypher files present. Docker
-  execution was not performed.
-- Unit/contract tests **PASSED**: **200 tests, OK**. Fixtures are labelled
-  synthetic/unit-test only.
-- Integration and end-to-end service tests remain **blocked**, not passed.
+## Next steps
 
-## Acceptance criteria
-
-| Criterion | Status |
-|---|---|
-| Data sources real; limitations documented | Passed for Phase 1 |
-| Historical/live/replay distinguished | Passed in contracts/dashboard logic; service integration pending |
-| Streaming ingestion executes | Handler logic unit-tested; Kafka/source execution incomplete |
-| Warehouse transformations/tests pass | Static validation only; execution incomplete |
-| Graph relationships source-supported | Guards implemented; real graph incomplete |
-| Prediction chronological evaluation | Logic unit-tested; real experiment gated |
-| Four RAG configurations execute | Contract implementations unit-tested; real benchmark incomplete |
-| Same benchmark for configurations | Harness enforces; gold benchmark not yet created |
-| Answers include verifiable evidence | Citation/insufficient-evidence logic unit-tested |
-| Dashboard works | Code/static checks only; run incomplete |
-| Docker deployment works | Static checks only; deployment incomplete |
-| Unit/integration tests pass | 200 unit/contract tests passed; integration blocked |
-| README accurate | Passed for this milestone |
-| No fabricated result/functionality | Passed |
-
-## Immediate next gates
-
-1. FFWC/BWDB registration and documentation.
-2. NASA Earthdata/GES DISC authorization and small subset validation.
-3. ReliefWeb approved `appname`, count queries, and corpus harvest.
-4. Prediction go/redesign from actual labels/missingness.
-5. Docker-capable full-stack integration environment.
-
-## Decision log
-
-- **2026-12-20:** Do not code FFWC ingestion against guessed endpoints.
-- **2026-12-20:** Do not build prediction labels from public PDF snapshots.
-- **2026-12-20:** IMERG Final for historical research; Late for operational-style replay, subject to sample validation.
-- **2026-12-20:** ReliefWeb primary report corpus after approval; HDX complementary.
-- **2026-12-20:** Source-agnostic contracts may proceed while access is pending; synthetic fixtures are test-only.
+1. Coordinator inserts prediction and RAG metrics at the marked
+   placeholders once result records land.
+2. Record per-station thresholds and water-day conventions at ingest
+   for stations beyond Bewdley/Haw Bridge.
+3. Run the full Compose stack on a Docker-capable machine and record
+   integration results before any deployment claim.

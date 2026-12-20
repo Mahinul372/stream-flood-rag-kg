@@ -1,68 +1,92 @@
-# Architecture and verification boundaries
+# Architecture — River Severn Flood Intelligence
 
-## Purpose
+Study scope: non-tidal River Severn, Montford to Haw Bridge, England.
+The tidal Gloucester-Sharpness reach is excluded from prediction.
+Default station: Bewdley (EA station reference 2001).
 
-This document describes the source-agnostic architecture implemented while
-FFWC/BWDB developer access, NASA Earthdata/GES DISC authorization, a ReliefWeb
-approved `appname`, and a Docker-capable integration environment are pending.
-It does not claim that real source ingestion or full-stack deployment has run.
+**Verification status:** the stack below is statically validated and
+unit-tested with fakes. Service integration is unverified: Docker is
+unavailable in the VM, so Kafka, PostgreSQL/PostGIS/pgvector, dbt,
+Neo4j and Streamlit have not been run together there.
 
 ## Data flow
 
 ```mermaid
 flowchart LR
-    FFWC[FFWC river observations<br/>access gated] --> P[Python source adapters]
-    NASA[NASA GPM IMERG rainfall<br/>authorization gated] --> P
-    RW[ReliefWeb flood reports<br/>appname gated] --> P
-    P --> K[Kafka topics<br/>river / rainfall / reports]
-    K --> C[Validated consumers<br/>dedupe + dead letter]
-    C --> B[(PostgreSQL bronze)]
-    B --> S[(Silver cleaned observations)]
-    S --> G[(Gold analytical tables)]
-    G --> KG[Neo4j knowledge graph]
-    G --> PRED[24-hour danger-level<br/>prediction gate + evaluation]
-    G --> SQL[SQL evidence retrieval]
-    KG --> GR[Graph evidence retrieval]
-    B --> V[pgvector document retrieval]
-    V --> RAG[Four-configuration<br/>Hybrid Graph-RAG evaluation]
-    SQL --> RAG
-    GR --> RAG
-    PRED --> DASH[Streamlit dashboard]
-    RAG --> DASH
-    G --> DASH
+    EA1[EA real-time flood monitoring<br/>22 stations, 20 active, 64 flood areas (exact riverOrSea=River Severn; 85 names contain Severn including tidal estuary), OGL] --> P[Python source adapters]
+    EA2[EA Hydrology archive<br/>Bewdley flow 1921-2026, level 1970-2026, OGL] --> P
+    EA3[EA rain gauges, OGL] --> P
+    NRFA[NRFA thresholds + catchment rainfall<br/>derived values only, raw restricted] --> P
+    WARN[EA Historic Flood Warnings<br/>2006-2026, OGL] --> P
+    IMERG[NASA GPM IMERG<br/>optional ablation, not yet validated] -.-> P
+    P --> K[Kafka topics<br/>river_observations, rainfall_observations,<br/>flood_reports, dead_letter]
+    K --> W[(PostgreSQL + PostGIS + pgvector<br/>bronze / silver / gold via dbt)]
+    W --> G[Neo4j knowledge graph]
+    W --> PRED[Prediction<br/>next-water-day bankfull/QMED exceedance]
+    W --> RAG[Hybrid Graph-RAG<br/>vector + SQL + graph, cited answers]
+    G --> RAG
+    W --> D[Streamlit dashboard<br/>Bewdley default, freshness-honest]
+    PRED --> D
+    RAG --> D
 ```
 
-## Cross-cutting contracts
+## Contracts
 
-1. **Timestamp provenance:** observation time, source publication time, and
-   system ingestion time are separate fields. All stored datetimes must be
-   timezone-aware.
-2. **Mode honesty:** `live`, `delayed`, `historical_replay`, and
-   `synthetic_test` are distinct. Replay and synthetic fixtures can never be
-   presented as live observations.
-3. **No guessed source contract:** FFWC endpoints/auth/schema, station
-   coordinates/history, NASA numeric samples, and ReliefWeb counts/corpus are
-   not invented. Source adapters fail closed until access is configured from
-   verified documentation.
-4. **Missing is not zero:** missing water levels, rainfall, coordinates, and
-   danger levels remain missing and are quarantined or excluded according to
-   explicit rules.
-5. **Datum discipline:** water level and danger level comparisons require a
-   recorded datum and contemporaneous danger level.
-6. **Leakage discipline:** prediction features and rainfall must have been
-   available by issue time; labels use the station state 24 hours later.
-7. **Evidence discipline:** RAG answers cite retrieved evidence or state that
-   evidence is insufficient. Graph edges require provenance.
-8. **Licence discipline:** restricted report text and unlicensed source samples
-   are not committed. Published artifacts preserve metadata, citations, and
-   permitted excerpts only.
+- **Event envelope (`common/events.py`):** deterministic `event_id`,
+  distinct observed/published/ingested timestamps, `data_mode` in
+  {live, delayed, historical_replay, synthetic_test}. Replay and
+  synthetic data can never be labelled live.
+- **River payload:** `station_id`, `flow_m3s` and/or `water_level_m`
+  (with `datum`), optional `bankfull_flow_m3s` / `qmed_flow_m3s` /
+  `q05_flow_m3s`, `water_day`, flood-area identity, tidal flag.
+  Missing measurements are explicit, never zero.
+- **Rainfall payload:** value, unit, product, run, gauge/catchment
+  identity; accumulations carry their period.
+- **Flood warning/report payload:** title, original organisation,
+  original URL, publication timestamp, flood area and severity when
+  the source provides them.
 
-## Verification levels
+## Warehouse
 
-| Level | Meaning at this milestone |
-|---|---|
-| Implemented + unit/contract tested | Pure Python logic exercised with fakes and labelled synthetic fixtures |
-| Implemented but integration-blocked | SQL/dbt/Cypher/Compose/Streamlit artifacts statically checked; real service not run here |
-| Not started / gated | Requires approved source access, real historical data, or Docker-capable environment |
+Bronze keeps untouched payloads plus provenance and licence status.
+Silver enforces station scope flags (`is_tidal`,
+`in_prediction_scope`), dated `threshold_history` (bankfull/QMED/Q05,
+m³/s), constrained observations and derived Severn relevance with
+evidence. Gold provides latest-observation and feature-ready views
+(rainfall `available_at` leakage guard, next-water-day labels),
+water-day summaries, document chunks with pgvector embeddings,
+prediction runs/predictions and RAG evaluation tables. Detail:
+`warehouse/README.md`.
 
-The distinction is maintained in `README.md`, `PROGRESS.md`, and `REPORT.md`.
+## Prediction
+
+Next-water-day bankfull and QMED exceedance at non-tidal stations.
+Features use only information available by issue time; labels come
+from the following water day against the threshold in force;
+evaluation is chronological and station-aware with
+persistence/climatology baselines. Results land at the marked
+placeholder in `REPORT.md` once supplied.
+
+## Evidence layer
+
+EA Historic Flood Warnings (2006–2026, OGL) and rights-cleared
+Severn reports are chunked with citation metadata; the Neo4j graph
+links stations, flood areas, warnings and thresholds from
+provenanced records only. Vector, vector+SQL, vector+KG and Hybrid
+Graph-RAG configurations are compared on one fixed question set;
+uncited answers are suppressed as insufficient evidence. Results
+land at the marked placeholder in `REPORT.md` once supplied.
+
+## Honesty rules
+
+1. Historical replay is always labelled replay, never live.
+2. Synthetic fixtures exist only in unit tests, labelled as such; no
+   synthetic demo data in the dashboard.
+3. Missing flow/level/rainfall stays missing, never zero; exceedance
+   is unknown (NULL) when flow or threshold is missing.
+4. Raw NRFA data stays in the gitignored local cache; only derived
+   values with citation are stored or published.
+5. IMERG is an optional ablation input until validated for the
+   Severn; it is never a primary rainfall source here.
+6. No deployment/live-data claim until the Compose stack has run on
+   a Docker-capable machine with recorded results.

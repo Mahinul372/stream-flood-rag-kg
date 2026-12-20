@@ -1,7 +1,7 @@
 version: 2
 models:
   - name: stg_river_observations
-    description: Accepted bronze river rows; missing markers already NULL.
+    description: Accepted bronze Severn river rows; missing markers already NULL.
     columns:
       - name: bronze_record_id
         tests: [unique, not_null]
@@ -11,14 +11,17 @@ models:
               values: ['live', 'delayed', 'historical_replay', 'historical_backfill', 'synthetic_test', 'unknown']
       - name: datum
         tests:
-          - accepted_values: {values: ['mMSL', 'mPWD', 'unknown']}
+          - accepted_values: {values: ['mAOD', 'station_datum', 'unknown']}
+      - name: flow_m3s
+        tests: [non_negative]
   - name: stg_rainfall
     columns:
       - name: bronze_record_id
         tests: [unique, not_null]
-      - name: run
+      - name: source_kind
         tests:
-          - accepted_values: {values: ['Early', 'Late', 'Final', 'unknown']}
+          - accepted_values:
+              values: ['ea_rain_gauge', 'nrfa_catchment_rainfall', 'imerg_satellite', 'other', 'unknown']
       - name: accumulation_mm
         tests: [non_negative]
       - name: rate_mm_per_hr
@@ -31,6 +34,9 @@ models:
     columns:
       - name: bronze_record_id
         tests: [unique, not_null]
-      - name: datum
-        tests:
-          - accepted_values: {values: ['mMSL', 'mPWD', 'unknown']}
+      - name: bankfull_flow_m3s
+        tests: [non_negative]
+      - name: qmed_flow_m3s
+        tests: [non_negative]
+      - name: q05_flow_m3s
+        tests: [non_negative]

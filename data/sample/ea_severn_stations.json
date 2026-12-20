@@ -1,0 +1,833 @@
+{
+  "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+  "fetched_at_utc": "2026-12-20T09:25:17.790271+00:00",
+  "licence": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+  "count": 22,
+  "status_counts": {
+    "Active": 20,
+    "Suspended": 1,
+    "Closed": 1
+  },
+  "stations": [
+    {
+      "station_id": "2642",
+      "name": "Worcester (Barbourne)",
+      "river_name": "River Severn",
+      "latitude": 52.206967,
+      "longitude": -2.235272,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2642-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Worcestershire Middle Severn",
+        "town": "Worcester",
+        "wiskiID": "2642",
+        "RLOIid": "2092",
+        "dateOpened": "2005-11-04",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2642/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2077",
+      "name": "Welsh Bridge",
+      "river_name": "River Severn",
+      "latitude": 52.709797,
+      "longitude": -2.75808,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2077-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Uplands",
+        "town": "Shrewsbury",
+        "wiskiID": "2077",
+        "RLOIid": "2036",
+        "dateOpened": "1985-12-27",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2077/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2165",
+      "name": "Gloucester",
+      "river_name": "River Severn",
+      "latitude": 51.864982,
+      "longitude": -2.252201,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2165-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Gloucester",
+        "wiskiID": "2165",
+        "RLOIid": "2063",
+        "dateOpened": "1985-12-27",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2165/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2606",
+      "name": "Deerhurst",
+      "river_name": "River Severn",
+      "latitude": 51.969234,
+      "longitude": -2.193572,
+      "status": "Suspended",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2606-flow--i-15_min-m3_s",
+          "parameter": "flow",
+          "parameterName": "Flow",
+          "period": 900,
+          "qualifier": "",
+          "unitName": "m3/s"
+        },
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2606-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Deerhurst",
+        "wiskiID": "2606",
+        "RLOIid": "2078",
+        "dateOpened": "1995-12-01",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2606/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2087",
+      "name": "Mythe Bridge",
+      "river_name": "River Severn",
+      "latitude": 52.00171,
+      "longitude": -2.163093,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2087-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "The Mythe",
+        "wiskiID": "2087",
+        "RLOIid": "2041",
+        "dateOpened": "1989-04-21",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2087/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2175",
+      "name": "Crew Green",
+      "river_name": "River Severn",
+      "latitude": 52.735739,
+      "longitude": -2.994315,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2175-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Uplands",
+        "town": "Crewgreen",
+        "wiskiID": "2175",
+        "RLOIid": "2067",
+        "dateOpened": "1991-12-27",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2175/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2616",
+      "name": "Kempsey Yacht Club",
+      "river_name": "River Severn",
+      "latitude": 52.158602,
+      "longitude": -2.219449,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2616-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Callow End",
+        "wiskiID": "2616",
+        "RLOIid": "2081",
+        "dateOpened": "2002-11-01",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2616/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2032",
+      "name": "Saxons Lode",
+      "river_name": "River Severn",
+      "latitude": 52.049661,
+      "longitude": -2.200744,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2032-flow--i-15_min-m3_s",
+          "parameter": "flow",
+          "parameterName": "Flow",
+          "period": 900,
+          "qualifier": "",
+          "unitName": "m3/s"
+        },
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2032-level-stage-i-15_min-V",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "V"
+        },
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2032-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Naunton",
+        "wiskiID": "2032",
+        "RLOIid": "2022",
+        "dateOpened": "1970-06-05",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2032/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2195",
+      "name": "Sharpness",
+      "river_name": "River Severn",
+      "latitude": 51.717437,
+      "longitude": -2.482837,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2195-level-stage-i-5_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 300,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Newtown",
+        "wiskiID": "2195",
+        "RLOIid": "2071",
+        "dateOpened": "1993-04-23",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2195/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2102",
+      "name": "Minsterworth",
+      "river_name": "River Severn",
+      "latitude": 51.850206,
+      "longitude": -2.336612,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2102-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Minsterworth",
+        "wiskiID": "2102",
+        "RLOIid": "2051",
+        "dateOpened": "1993-03-01",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2102/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2005",
+      "name": "Montford",
+      "river_name": "River Severn",
+      "latitude": 52.724474,
+      "longitude": -2.872198,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2005-flow--i-15_min-Ml_d",
+          "parameter": "flow",
+          "parameterName": "Flow",
+          "period": 900,
+          "qualifier": "",
+          "unitName": "Ml/d"
+        },
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2005-flow--i-15_min-m3_s",
+          "parameter": "flow",
+          "parameterName": "Flow",
+          "period": 900,
+          "qualifier": "",
+          "unitName": "m3/s"
+        },
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2005-flow-speed-i-15_min-Ml_d",
+          "parameter": "flow",
+          "parameterName": "Flow",
+          "period": 900,
+          "qualifier": "Speed",
+          "unitName": "Ml/d"
+        },
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2005-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Uplands",
+        "town": "Montford",
+        "wiskiID": "2005",
+        "RLOIid": "2004",
+        "dateOpened": "1952-04-28",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2005/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2618",
+      "name": "Sandhurst",
+      "river_name": "River Severn",
+      "latitude": 51.887415,
+      "longitude": -2.252167,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2618-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Maisemore",
+        "wiskiID": "2618",
+        "RLOIid": "2167",
+        "dateOpened": "2002-02-28",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2618/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2831",
+      "name": "Cae Howel",
+      "river_name": "River Severn",
+      "latitude": 52.74738,
+      "longitude": -2.971662,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2831-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Uplands",
+        "town": "Cae Howel",
+        "wiskiID": "2831",
+        "RLOIid": "9308",
+        "dateOpened": "1994-05-24",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2831/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2071",
+      "name": "Ashleworth",
+      "river_name": "River Severn",
+      "latitude": 51.922936,
+      "longitude": -2.265002,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2071-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Ashleworth",
+        "wiskiID": "2071",
+        "RLOIid": "2166",
+        "dateOpened": "1978-01-01",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2071/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2180",
+      "name": "Bridgnorth",
+      "river_name": "River Severn",
+      "latitude": 52.534933,
+      "longitude": -2.415835,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2180-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Worcestershire Middle Severn",
+        "town": "Bridgnorth",
+        "wiskiID": "2180",
+        "RLOIid": "2069",
+        "dateOpened": "1985-11-08",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2180/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2134",
+      "name": "Buildwas",
+      "river_name": "River Severn",
+      "latitude": 52.636354,
+      "longitude": -2.524962,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2134-flow--i-15_min-m3_s",
+          "parameter": "flow",
+          "parameterName": "Flow",
+          "period": 900,
+          "qualifier": "",
+          "unitName": "m3/s"
+        },
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2134-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Worcestershire Middle Severn",
+        "town": "Buildwas",
+        "wiskiID": "2134",
+        "RLOIid": "2058",
+        "dateOpened": "1977-09-07",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2134/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2153",
+      "name": "Epney",
+      "river_name": "River Severn",
+      "latitude": 51.797035,
+      "longitude": -2.348106,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2153-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Epney",
+        "wiskiID": "2153",
+        "RLOIid": "2059",
+        "dateOpened": "1982-01-01",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2153/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2057",
+      "name": "Haw Bridge",
+      "river_name": "River Severn",
+      "latitude": 51.948918,
+      "longitude": -2.227065,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2057-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Apperley",
+        "wiskiID": "2057",
+        "RLOIid": "2031",
+        "dateOpened": "1971-07-01",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2057/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2085",
+      "name": "Diglis",
+      "river_name": "River Severn",
+      "latitude": 52.179799,
+      "longitude": -2.225461,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2085-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Worcestershire Middle Severn",
+        "town": "Worcester",
+        "wiskiID": "2085",
+        "RLOIid": "2039",
+        "dateOpened": "1986-01-02",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2085/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2001",
+      "name": "Bewdley",
+      "river_name": "River Severn",
+      "latitude": 52.383563,
+      "longitude": -2.322438,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2001-flow--i-15_min-m3_s",
+          "parameter": "flow",
+          "parameterName": "Flow",
+          "period": 900,
+          "qualifier": "",
+          "unitName": "m3/s"
+        },
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2001-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Worcestershire Middle Severn",
+        "town": "Bewdley",
+        "wiskiID": "2001",
+        "RLOIid": "2001",
+        "dateOpened": "1921-04-01",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2001/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2644",
+      "name": "Sandhurst Horn's Ditch",
+      "river_name": "River Severn",
+      "latitude": 51.888033,
+      "longitude": -2.253216,
+      "status": "Closed",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2644-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Maisemore",
+        "wiskiID": "2644",
+        "RLOIid": "9030",
+        "dateOpened": "2016-04-11",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2644/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    },
+    {
+      "station_id": "2534",
+      "name": "Deerhurst Flood Plain Level",
+      "river_name": "River Severn",
+      "latitude": 51.96853,
+      "longitude": -2.189668,
+      "status": "Active",
+      "measures": [
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2534-level-stage-i-15_min----",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "---"
+        },
+        {
+          "@id": "http://environment.data.gov.uk/flood-monitoring/id/measures/2534-level-stage-i-15_min-mASD",
+          "parameter": "level",
+          "parameterName": "Water Level",
+          "period": 900,
+          "qualifier": "Stage",
+          "unitName": "mASD"
+        }
+      ],
+      "extra": {
+        "catchmentName": "Severn Vale",
+        "town": "Flood plain",
+        "wiskiID": "2534",
+        "RLOIid": "9590",
+        "dateOpened": "1998-10-16",
+        "stageScale": "http://environment.data.gov.uk/flood-monitoring/id/stations/2534/stageScale"
+      },
+      "provenance": {
+        "source": "ea_flood_monitoring_realtime",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/id/stations.json?_limit=100&riverName=River%20Severn",
+        "fetched_at": "2026-12-20T09:25:17.790271+00:00",
+        "licence_note": "Open Government Licence v3 (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+        "from_cache": false,
+        "response_sha256": "c2408a0f32e8b794e2cedea39aab7454ba7d1d47a69b32989d48be85f1cf2ee3"
+      }
+    }
+  ]
+}

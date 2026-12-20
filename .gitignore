@@ -1,20 +1,38 @@
-!.env.example
-*.key
-*.log
-*.netrc
-*.pem
-*.py[cod]
-.coverage
-.dodsrc
+# Secrets and local configuration
 .env
 .env.*
-.mypy_cache/
-.pytest_cache/
-.ruff_cache/
+!.env.example
+*.key
+*.pem
+.netrc
+
+# Python
 .venv/
-__pycache__/
-data/private/
-data/raw/
-htmlcov/
-reports/private/
 venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local data: raw downloads and caches are never committed.
+# Raw NRFA data in particular must not be redistributed
+# (docs/DATA_ACCESS_AND_LICENCES.md).
+data/cache/
+data/raw/
+data/private/
+nrfa_raw/
+raw_nrfa/
+**/nrfa_raw/
+**/raw_nrfa/
+reports/private/
+
+# dbt / warehouse build output
+warehouse/target/
+warehouse/dbt_packages/
+profiles.yml
+
+*.log
+.dodsrc

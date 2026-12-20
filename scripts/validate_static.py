@@ -35,9 +35,9 @@ EXPECTED_SERVICES = ("kafka", "postgres", "neo4j", "dashboard", "ingestion", "co
 HEALTHCHECK_SERVICES = ("kafka", "postgres", "neo4j", "dashboard")
 EXPECTED_VOLUMES = ("kafka_data", "postgres_data", "neo4j_data")
 REQUIRED_ENV_VARS = (
-    "FFWC_API_BASE_URL", "FFWC_API_KEY",
+    "EA_FLOOD_MONITORING_BASE_URL", "EA_HYDROLOGY_BASE_URL",
+    "SEVERN_DEFAULT_STATION_NAME", "NRFA_CACHE_DIR",
     "NASA_EARTHDATA_USERNAME", "NASA_EARTHDATA_PASSWORD",
-    "RELIEFWEB_APPNAME",
     "POSTGRES_DB", "POSTGRES_USER", "POSTGRES_PASSWORD",
     "NEO4J_URI", "NEO4J_USER", "NEO4J_PASSWORD",
     "KAFKA_BOOTSTRAP_SERVERS",
@@ -60,7 +60,7 @@ FABRICATED_PATTERNS = (
     (re.compile(r"\baccuracy\s+(of|is|:|=)\s*0?\.\d", re.I), "invented accuracy figure"),
     (re.compile(r"\b(F1|PR-AUC|ROC-AUC|RMSE|MAE)\s*(score\s*)?(of|is|:|=)\s*\d", re.I),
      "invented model metric"),
-    (re.compile(r"\blive\s+(ffwc|river|flood|station)\s+data\s+(is|are)\s+(now\s+)?"
+    (re.compile(r"\blive\s+(severn|ea|river|flood|station)\s+data\s+(is|are)\s+(now\s+)?"
                 r"(available|flowing|streaming|being\s+ingested)", re.I),
      "claims live source data is flowing"),
     (re.compile(r"\b(successfully\s+)?ingested\s+\d[\d,]*\s+(reports|stations|observations|records)\b", re.I),

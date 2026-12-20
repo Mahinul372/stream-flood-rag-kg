@@ -1,19 +1,23 @@
-# Local research stack for stream-flood-rag-kg.
+# Local research stack for stream-flood-rag-kg (River Severn, England).
 #
-# Status: authored and STATICALLY validated only. Docker was unavailable
-# in the audit VM, so this file has not been executed there; a clean
+# Status: authored and STATICALLY validated only. Docker is unavailable
+# in the VM, so service integration is unverified; a clean
 # `docker compose up` on a Docker-capable machine is still required
 # before any deployment claim is made (see DATA_AUDIT.md).
+#
+# Stack: Kafka (KRaft) + PostgreSQL/PostGIS/pgvector + dbt (warehouse
+# models) + Neo4j + Streamlit dashboard.
 #
 # Secrets: copy .env.example to .env and fill it locally. No real
 # credential is committed here; required secrets use ${VAR:? ...} so
 # Compose fails fast instead of starting with a guessed password.
 # Ports bind to 127.0.0.1 only (local research use).
 #
-# Source ingestion remains gated (FFWC registration, NASA Earthdata
-# authorization, ReliefWeb approved appname). The ingestion/consumer
-# services are therefore profile-gated placeholders that exit with an
-# explicit gated message; they do not claim to ingest anything.
+# EA data is Open Government Licence (no key); raw NRFA data is
+# restricted and must stay in the local cache, never in an image or
+# volume that gets shared. The ingestion/consumer workers are
+# profile-gated placeholders that exit with an explicit message until
+# their entry points are wired and verified in this stack.
 
 name: stream-flood-rag-kg
 
@@ -132,23 +136,24 @@ services:
     networks:
       - backend
 
-  # Profile-gated workers. Source access is gated (DATA_AUDIT.md), so
-  # these intentionally exit non-zero with an explicit message instead
-  # of pretending to ingest. Rewire `command` to the real producer /
-  # consumer entry points once access and those modules are verified.
+  # Profile-gated workers. These intentionally exit non-zero with an
+  # explicit message instead of pretending to ingest: service
+  # integration is unverified (no Docker in the VM). Rewire `command`
+  # to the real producer/consumer entry points once they are verified
+  # running in this stack.
   ingestion:
     build:
       context: .
       dockerfile: Dockerfile
     profiles: ["workers"]
     restart: "no"
-    command: ["python", "-c", "import sys; print('Ingestion is gated: FFWC registration, NASA Earthdata authorization, and ReliefWeb appname are unresolved (DATA_AUDIT.md). Nothing was ingested.'); sys.exit(2)"]
+    command: ["python", "-c", "import sys; print('Ingestion worker is not wired in Compose yet and service integration is unverified (no Docker in the VM; DATA_AUDIT.md). Nothing was ingested.'); sys.exit(2)"]
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-      FFWC_API_BASE_URL: ${FFWC_API_BASE_URL:-}
-      FFWC_API_KEY: ${FFWC_API_KEY:-}
+      EA_FLOOD_MONITORING_BASE_URL: ${EA_FLOOD_MONITORING_BASE_URL:-https://environment.data.gov.uk/flood-monitoring}
+      EA_HYDROLOGY_BASE_URL: ${EA_HYDROLOGY_BASE_URL:-https://environment.data.gov.uk/hydrology}
+      NRFA_CACHE_DIR: ${NRFA_CACHE_DIR:-data/cache/nrfa}
       NASA_EARTHDATA_USERNAME: ${NASA_EARTHDATA_USERNAME:-}
-      RELIEFWEB_APPNAME: ${RELIEFWEB_APPNAME:-}
     depends_on:
       kafka:
         condition: service_healthy
@@ -161,7 +166,7 @@ services:
       dockerfile: Dockerfile
     profiles: ["workers"]
     restart: "no"
-    command: ["python", "-c", "import sys; print('Consumer is gated: no verified source ingestion exists yet (DATA_AUDIT.md). Nothing was consumed.'); sys.exit(2)"]
+    command: ["python", "-c", "import sys; print('Consumer worker is not wired in Compose yet and service integration is unverified (no Docker in the VM; DATA_AUDIT.md). Nothing was consumed.'); sys.exit(2)"]
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       POSTGRES_HOST: postgres

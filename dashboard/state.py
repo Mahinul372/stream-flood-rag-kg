@@ -12,8 +12,9 @@ Honesty rules enforced by this module:
   timestamp, a timezone-aware ingestion timestamp, and both ages within
   configurable thresholds. Anything unverifiable degrades to ``delayed``
   or ``no_data`` rather than being upgraded.
-* Naive timestamps are rejected: the Phase 1 audit could not verify the
-  FFWC timezone, so silently assuming one would fabricate alignment.
+* Naive timestamps are rejected: Severn source timestamps must carry
+  their timezone explicitly, so silently assuming one would fabricate
+  alignment between EA observations, rainfall and warning records.
 """
 
 from __future__ import annotations
@@ -92,9 +93,9 @@ def normalise_mode(mode: Union[str, DataMode, None]) -> DataMode:
 class FreshnessThresholds:
     """Configurable freshness limits, in seconds.
 
-    Defaults are placeholders for local configuration, not verified FFWC
-    cadence facts (the audit could not verify the API update cadence).
-    Operators must set them from the registered API documentation.
+    Defaults are placeholders for local configuration, not verified
+    EA cadence facts. Operators must set them from the audited source
+    cadence for the Severn feeds in use.
     """
 
     live_max_age_seconds: float = 3 * 3600.0
@@ -137,8 +138,8 @@ class FreshnessAssessment:
 def _require_aware(name: str, value: Optional[datetime]) -> None:
     if value is not None and value.tzinfo is None:
         raise ValueError(
-            f"{name} must be timezone-aware; the FFWC timezone is unverified "
-            "in the Phase 1 audit, so naive timestamps must not be assumed"
+            f"{name} must be timezone-aware; naive Severn source "
+            "timestamps must not be assumed to be in any timezone"
         )
 
 

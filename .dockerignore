@@ -15,3 +15,6 @@ reports/private/
 *.pem
 *.key
 .netrc
+data/cache/
+nrfa_raw/
+raw_nrfa/

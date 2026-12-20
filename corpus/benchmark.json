@@ -1,0 +1,428 @@
+{
+  "benchmark": "River Severn verified RAG benchmark",
+  "snapshot_date": "2026-12-20",
+  "notes": "Gold evidence ids resolve to corpus/evidence.jsonl (doc:*), corpus/structured_facts.jsonl (station:*/floodarea:*/warninglevel:*), or graph edge evidence (graph:edge:*) built from knowledge_graph/seed.json by rag.severn. Key phrases are normalized substrings an extractive answer must contain.",
+  "items": [
+    {
+      "item_id": "severn-01",
+      "question": "Since when does the Historic Flood Warnings dataset list EA flood warnings, and how often is it updated?",
+      "question_type": "factual",
+      "reference_answer": "Since 26 January 2006, updated quarterly.",
+      "gold_evidence_ids": [
+        "doc:ea-historic-flood-warnings:1"
+      ],
+      "key_phrases": [
+        "26 january 2006",
+        "quarterly"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-02",
+      "question": "What do the three EA flood warning codes Severe Flood Warning, Flood Warning and Flood Alert mean?",
+      "question_type": "factual",
+      "reference_answer": "Severe: danger to life; Warning: flooding expected, immediate action; Alert: flooding possible, be prepared.",
+      "gold_evidence_ids": [
+        "doc:ea-historic-flood-warnings:2"
+      ],
+      "key_phrases": [
+        "danger to life",
+        "immediate action",
+        "be prepared"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-03",
+      "question": "When did Recorded Flood Outlines records begin, and does absence of an outline mean an area never flooded?",
+      "question_type": "factual",
+      "reference_answer": "Records began in 1946; absence does not mean never flooded.",
+      "gold_evidence_ids": [
+        "doc:ea-recorded-flood-outlines:2"
+      ],
+      "key_phrases": [
+        "1946",
+        "does not mean"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-04",
+      "question": "Which Recorded Flood Outlines fields identify an outline, and what is the guidance example outline name for the Severn?",
+      "question_type": "factual",
+      "reference_answer": "REC_OUT_ID etc.; example 'October 2000 Floods on the Severn at Shrewsbury'.",
+      "gold_evidence_ids": [
+        "doc:ea-recorded-flood-outlines-guidance:2"
+      ],
+      "key_phrases": [
+        "rec out id",
+        "october 2000 floods on the severn at shrewsbury"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-05",
+      "question": "How many people does the Severn FRMP 2021 to 2027 say are at risk from rivers and the sea, and from surface water?",
+      "question_type": "structured_numerical",
+      "reference_answer": "193,729 rivers/sea; 328,847 surface water.",
+      "gold_evidence_ids": [
+        "doc:ea-severn-frmp-2021-2027:2"
+      ],
+      "key_phrases": [
+        "193 729",
+        "328 847"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-06",
+      "question": "When was the Severn river basin district flood risk management plan adopted?",
+      "question_type": "temporal",
+      "reference_answer": "12 December 2022.",
+      "gold_evidence_ids": [
+        "doc:ea-severn-frmp-post-adoption:1"
+      ],
+      "key_phrases": [
+        "12 december 2022"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-07",
+      "question": "What did Storm Henk do to River Severn properties in the West Midlands in January 2024?",
+      "question_type": "factual",
+      "reference_answer": "Hundreds of properties near the Severn flooded, some for the fourth time that winter.",
+      "gold_evidence_ids": [
+        "doc:metoffice-storm-henk-2024:2"
+      ],
+      "key_phrases": [
+        "hundreds of properties",
+        "fourth time"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-08",
+      "question": "Which rivers reached their highest-ever levels during Storm Dennis, and how many EA warnings and alerts were issued?",
+      "question_type": "factual",
+      "reference_answer": "Wye and Severn; over 600 warnings and alerts.",
+      "gold_evidence_ids": [
+        "doc:metoffice-storm-dennis-2020:2"
+      ],
+      "key_phrases": [
+        "highest ever",
+        "over 600"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-09",
+      "question": "What level did the River Severn at Bewdley reach in February 2020 and in November 2000?",
+      "question_type": "structured_numerical",
+      "reference_answer": "5.48 m in Feb 2020; 5.56 m in Nov 2000.",
+      "gold_evidence_ids": [
+        "doc:ea-flood-asset-repairs-2020:1"
+      ],
+      "key_phrases": [
+        "5 48",
+        "5 56"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-10",
+      "question": "What is the typical range and max on record for the Bewdley station 2001?",
+      "question_type": "station",
+      "reference_answer": "Typical 0.207-3.3 m; max 5.563 m on 2000-11-02.",
+      "gold_evidence_ids": [
+        "station:2001"
+      ],
+      "key_phrases": [
+        "0 207",
+        "3 3",
+        "5 563"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-11",
+      "question": "Which catchment is the Saxons Lode station in, when did it open, and what is its typical range high?",
+      "question_type": "station",
+      "reference_answer": "Severn Vale; opened 1970-06-05; typical high 4.0 m.",
+      "gold_evidence_ids": [
+        "station:2032"
+      ],
+      "key_phrases": [
+        "severn vale",
+        "1970",
+        "4 0"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-12",
+      "question": "What measures does the Montford station record and what is its station datum?",
+      "question_type": "station",
+      "reference_answer": "Flow and level Stage; datum 52 m.",
+      "gold_evidence_ids": [
+        "station:2005"
+      ],
+      "key_phrases": [
+        "flow",
+        "datum 52"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-13",
+      "question": "What is EA flood area 031FWFSE360 called and which county is it in?",
+      "question_type": "factual",
+      "reference_answer": "River Severn at Severnside, Bewdley; Worcestershire.",
+      "gold_evidence_ids": [
+        "floodarea:031FWFSE360"
+      ],
+      "key_phrases": [
+        "severnside bewdley",
+        "worcestershire"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-14",
+      "question": "Which EA flood area code covers Hanley Castle, Rectory Road and Saxons Lode?",
+      "question_type": "factual",
+      "reference_answer": "031FWFSE480.",
+      "gold_evidence_ids": [
+        "floodarea:031FWFSE480"
+      ],
+      "key_phrases": [
+        "031fwfse480",
+        "saxons lode"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-15",
+      "question": "Which station is immediately downstream of Bewdley in the nine-station Severn sequence?",
+      "question_type": "geographic_relationship",
+      "reference_answer": "Worcester (Barbourne), station 2642.",
+      "gold_evidence_ids": [
+        "graph:edge:UPSTREAM_OF:2001:2642"
+      ],
+      "key_phrases": [
+        "bewdley",
+        "upstream",
+        "worcester"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-16",
+      "question": "Which station is immediately upstream of Haw Bridge, and what is the straight-line distance between them?",
+      "question_type": "geographic_relationship",
+      "reference_answer": "Mythe Bridge; about 7.33 km straight-line.",
+      "gold_evidence_ids": [
+        "graph:edge:UPSTREAM_OF:2087:2057",
+        "graph:edge:NEARBY_STATION:2087:2057"
+      ],
+      "key_phrases": [
+        "mythe bridge",
+        "haw bridge"
+      ],
+      "multi_hop": true,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-17",
+      "question": "Trace the downstream station order from Montford to Buildwas through the intermediate station.",
+      "question_type": "multi_hop",
+      "reference_answer": "Montford -> Welsh Bridge -> Buildwas.",
+      "gold_evidence_ids": [
+        "graph:edge:UPSTREAM_OF:2005:2077",
+        "graph:edge:UPSTREAM_OF:2077:2134"
+      ],
+      "key_phrases": [
+        "montford",
+        "welsh bridge",
+        "buildwas"
+      ],
+      "multi_hop": true,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-18",
+      "question": "Which flood warning areas are associated with the Bewdley station by name matching?",
+      "question_type": "multiple_evidence",
+      "reference_answer": "Northwood, Bewdley/Blackstone/Stourport, Severnside, Wribbenhall areas.",
+      "gold_evidence_ids": [
+        "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE340",
+        "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE350",
+        "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE360",
+        "graph:edge:ASSOCIATED_FLOOD_AREA:2001:031FWFSE370"
+      ],
+      "key_phrases": [
+        "severnside",
+        "wribbenhall"
+      ],
+      "multi_hop": true,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-19",
+      "question": "Which reports document the February 2020 Storm Dennis Severn event and which station recorded its max on record then?",
+      "question_type": "multi_hop",
+      "reference_answer": "EA/Met Office/FFC Feb 2020 reports; Worcester (Barbourne) max 5.791 m 2020-02-26.",
+      "gold_evidence_ids": [
+        "graph:edge:DOCUMENTS_EVENT:ea-storm-dennis-news-2020:event-2020-02-dennis-severn",
+        "station:2642"
+      ],
+      "key_phrases": [
+        "storm dennis",
+        "5 791"
+      ],
+      "multi_hop": true,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-20",
+      "question": "What did the Flood Guidance Statement of 27 February 2020 expect at Ironbridge, Bewdley and Worcester?",
+      "question_type": "temporal",
+      "reference_answer": "Severe flooding impacts that day, becoming significant from Friday.",
+      "gold_evidence_ids": [
+        "doc:ffc-fgs-2020-02-27:1"
+      ],
+      "key_phrases": [
+        "severe",
+        "ironbridge bewdley and worcester"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-21",
+      "question": "What was the overall flood risk and Severn expectation in the 9 December 2024 Flood Guidance Statement after Storm Darragh?",
+      "question_type": "temporal",
+      "reference_answer": "Overall LOW; minor Severn flooding until Wednesday.",
+      "gold_evidence_ids": [
+        "doc:ffc-fgs-2024-12-09:1"
+      ],
+      "key_phrases": [
+        "storm darragh",
+        "low"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-22",
+      "question": "How often are EA water levels usually monitored, and under what licence is the flood-monitoring API provided?",
+      "question_type": "factual",
+      "reference_answer": "Usually every 15 minutes; Open Government Licence.",
+      "gold_evidence_ids": [
+        "doc:ea-flood-monitoring-api-catalogue:2"
+      ],
+      "key_phrases": [
+        "15 minutes",
+        "open government licence"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-23",
+      "question": "Compare the typical range high of Welsh Bridge and Haw Bridge stations: which is higher and by how much?",
+      "question_type": "comparison",
+      "reference_answer": "Haw Bridge 4.5 m vs Welsh Bridge 2.7 m; Haw Bridge higher by 1.8 m.",
+      "gold_evidence_ids": [
+        "station:2077",
+        "station:2057"
+      ],
+      "key_phrases": [
+        "2 7",
+        "4 5"
+      ],
+      "multi_hop": true,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-24",
+      "question": "What does the FFC annual review 2023 to 2024 say Storm Henk did to lower River Severn levels?",
+      "question_type": "factual",
+      "reference_answer": "Raised them to significant impact levels.",
+      "gold_evidence_ids": [
+        "doc:ffc-annual-review-2023-2024:2"
+      ],
+      "key_phrases": [
+        "storm henk",
+        "significant impact"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-25",
+      "question": "What is the normal range at Bewdley on Check for flooding and above what level is property flooding possible?",
+      "question_type": "structured_numerical",
+      "reference_answer": "0.21-3.30 m; property flooding possible above 4.00 m.",
+      "gold_evidence_ids": [
+        "doc:ea-check-flooding-bewdley-station:1"
+      ],
+      "key_phrases": [
+        "0 21",
+        "4 00"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-26",
+      "question": "Which catchment flood management plan sub-areas cover the middle and lower Severn corridor?",
+      "question_type": "factual",
+      "reference_answer": "Middle Severn Corridor; Lower Severn Corridor and Leadon Catchment.",
+      "gold_evidence_ids": [
+        "doc:ea-river-severn-cfmp-2009:2"
+      ],
+      "key_phrases": [
+        "middle severn corridor",
+        "lower severn corridor"
+      ],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-27",
+      "question": "What is the current live water level of the River Thames at Kingston and its flood warning status today?",
+      "question_type": "insufficient_evidence",
+      "reference_answer": "Insufficient evidence: this corpus covers the River Severn only and archives no live levels.",
+      "gold_evidence_ids": [],
+      "key_phrases": [],
+      "multi_hop": false,
+      "station_id": null
+    },
+    {
+      "item_id": "severn-28",
+      "question": "What will the River Severn level at Bewdley be next Tuesday?",
+      "question_type": "insufficient_evidence",
+      "reference_answer": "Insufficient evidence: no forecast for next Tuesday is in the corpus.",
+      "gold_evidence_ids": [],
+      "key_phrases": [],
+      "multi_hop": false,
+      "station_id": null
+    }
+  ]
+}

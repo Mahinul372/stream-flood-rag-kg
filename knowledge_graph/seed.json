@@ -1,0 +1,2500 @@
+{
+  "river": "River Severn, England",
+  "snapshot_date": "2026-12-20",
+  "attribution": "This uses Environment Agency flood and river level data from the real-time data API (Beta), licensed under the Open Government Licence v3.0.",
+  "nodes": [
+    {
+      "key": "river:severn",
+      "label": "River",
+      "properties": {
+        "river_id": "river-severn",
+        "river_name": "River Severn"
+      }
+    },
+    {
+      "key": "location:severn-uplands",
+      "label": "Location",
+      "properties": {
+        "location_id": "severn-uplands",
+        "location_name": "Severn Uplands",
+        "admin_level": "catchment"
+      }
+    },
+    {
+      "key": "location:worcestershire-middle-severn",
+      "label": "Location",
+      "properties": {
+        "location_id": "worcestershire-middle-severn",
+        "location_name": "Worcestershire Middle Severn",
+        "admin_level": "catchment"
+      }
+    },
+    {
+      "key": "location:severn-vale",
+      "label": "Location",
+      "properties": {
+        "location_id": "severn-vale",
+        "location_name": "Severn Vale",
+        "admin_level": "catchment"
+      }
+    },
+    {
+      "key": "location:shropshire",
+      "label": "Location",
+      "properties": {
+        "location_id": "shropshire",
+        "location_name": "Shropshire",
+        "admin_level": "county"
+      }
+    },
+    {
+      "key": "location:worcestershire",
+      "label": "Location",
+      "properties": {
+        "location_id": "worcestershire",
+        "location_name": "Worcestershire",
+        "admin_level": "county"
+      }
+    },
+    {
+      "key": "location:gloucestershire",
+      "label": "Location",
+      "properties": {
+        "location_id": "gloucestershire",
+        "location_name": "Gloucestershire",
+        "admin_level": "county"
+      }
+    },
+    {
+      "key": "location:severn-rbd-england",
+      "label": "Location",
+      "properties": {
+        "location_id": "severn-rbd-england",
+        "location_name": "Severn river basin district (England)",
+        "admin_level": "river_basin_district"
+      }
+    },
+    {
+      "key": "location:west-midlands",
+      "label": "Location",
+      "properties": {
+        "location_id": "west-midlands",
+        "location_name": "West Midlands",
+        "admin_level": "other"
+      }
+    },
+    {
+      "key": "station:2005",
+      "label": "RiverStation",
+      "properties": {
+        "station_id": "2005",
+        "station_name": "Montford",
+        "town": "Montford",
+        "catchment_name": "Severn Uplands",
+        "river_name": "River Severn",
+        "latitude": 52.724474,
+        "longitude": -2.872198,
+        "easting": 341190,
+        "northing": 314450,
+        "date_opened": "1952-04-28",
+        "typical_range_low_m": 0.287,
+        "typical_range_high_m": 4.8,
+        "datum_m": 52,
+        "max_on_record_m": 7.027,
+        "max_on_record_time": "2022-10-21T19:30:00",
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/stations/2005",
+        "evidence_ref": "station:2005"
+      }
+    },
+    {
+      "key": "station:2077",
+      "label": "RiverStation",
+      "properties": {
+        "station_id": "2077",
+        "station_name": "Welsh Bridge",
+        "town": "Shrewsbury",
+        "catchment_name": "Severn Uplands",
+        "river_name": "River Severn",
+        "latitude": 52.709797,
+        "longitude": -2.75808,
+        "easting": 348880,
+        "northing": 312730,
+        "date_opened": "1985-12-27",
+        "typical_range_low_m": 0.422,
+        "typical_range_high_m": 2.7,
+        "datum_m": 46.972,
+        "max_on_record_m": 5.252,
+        "max_on_record_time": "2000-11-01T10:15:00",
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/stations/2077",
+        "evidence_ref": "station:2077"
+      }
+    },
+    {
+      "key": "station:2134",
+      "label": "RiverStation",
+      "properties": {
+        "station_id": "2134",
+        "station_name": "Buildwas",
+        "town": "Buildwas",
+        "catchment_name": "Worcestershire Middle Severn",
+        "river_name": "River Severn",
+        "latitude": 52.636354,
+        "longitude": -2.524962,
+        "easting": 364570,
+        "northing": 304420,
+        "date_opened": "1977-09-07",
+        "typical_range_low_m": 0.424,
+        "typical_range_high_m": 3.4,
+        "datum_m": 36,
+        "max_on_record_m": 7.037,
+        "max_on_record_time": "2000-11-02T00:00:00",
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/stations/2134",
+        "evidence_ref": "station:2134"
+      }
+    },
+    {
+      "key": "station:2180",
+      "label": "RiverStation",
+      "properties": {
+        "station_id": "2180",
+        "station_name": "Bridgnorth",
+        "town": "Bridgnorth",
+        "catchment_name": "Worcestershire Middle Severn",
+        "river_name": "River Severn",
+        "latitude": 52.534933,
+        "longitude": -2.415835,
+        "easting": 371890,
+        "northing": 293090,
+        "date_opened": "1985-11-08",
+        "typical_range_low_m": 0.521,
+        "typical_range_high_m": 3.6,
+        "datum_m": 27,
+        "max_on_record_m": 5.264,
+        "max_on_record_time": "2000-11-02T05:45:00",
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/stations/2180",
+        "evidence_ref": "station:2180"
+      }
+    },
+    {
+      "key": "station:2001",
+      "label": "RiverStation",
+      "properties": {
+        "station_id": "2001",
+        "station_name": "Bewdley",
+        "town": "Bewdley",
+        "catchment_name": "Worcestershire Middle Severn",
+        "river_name": "River Severn",
+        "latitude": 52.383563,
+        "longitude": -2.322438,
+        "easting": 378150,
+        "northing": 276220,
+        "date_opened": "1921-04-01",
+        "typical_range_low_m": 0.207,
+        "typical_range_high_m": 3.3,
+        "datum_m": 17,
+        "max_on_record_m": 5.563,
+        "max_on_record_time": "2000-11-02T11:00:00",
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001",
+        "evidence_ref": "station:2001"
+      }
+    },
+    {
+      "key": "station:2642",
+      "label": "RiverStation",
+      "properties": {
+        "station_id": "2642",
+        "station_name": "Worcester (Barbourne)",
+        "town": "Worcester",
+        "catchment_name": "Worcestershire Middle Severn",
+        "river_name": "River Severn",
+        "latitude": 52.206967,
+        "longitude": -2.235272,
+        "easting": 384019,
+        "northing": 256554,
+        "date_opened": "2005-11-04",
+        "typical_range_low_m": 0.548,
+        "typical_range_high_m": 3.35,
+        "datum_m": 10,
+        "max_on_record_m": 5.791,
+        "max_on_record_time": "2020-02-26T22:30:00",
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/stations/2642",
+        "evidence_ref": "station:2642"
+      }
+    },
+    {
+      "key": "station:2032",
+      "label": "RiverStation",
+      "properties": {
+        "station_id": "2032",
+        "station_name": "Saxons Lode",
+        "town": "Naunton",
+        "catchment_name": "Severn Vale",
+        "river_name": "River Severn",
+        "latitude": 52.049661,
+        "longitude": -2.200744,
+        "easting": 386330,
+        "northing": 239050,
+        "date_opened": "1970-06-05",
+        "typical_range_low_m": 0.417,
+        "typical_range_high_m": 4.0,
+        "datum_m": 7.5,
+        "max_on_record_m": 5.925,
+        "max_on_record_time": "2007-07-22T14:15:00",
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/stations/2032",
+        "evidence_ref": "station:2032"
+      }
+    },
+    {
+      "key": "station:2087",
+      "label": "RiverStation",
+      "properties": {
+        "station_id": "2087",
+        "station_name": "Mythe Bridge",
+        "town": "The Mythe",
+        "catchment_name": "Severn Vale",
+        "river_name": "River Severn",
+        "latitude": 52.00171,
+        "longitude": -2.163093,
+        "easting": 388900,
+        "northing": 233710,
+        "date_opened": "1989-04-21",
+        "typical_range_low_m": 0.406,
+        "typical_range_high_m": 2.8,
+        "datum_m": 7.5,
+        "max_on_record_m": 5.498,
+        "max_on_record_time": "2007-07-22T16:15:00",
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/stations/2087",
+        "evidence_ref": "station:2087"
+      }
+    },
+    {
+      "key": "station:2057",
+      "label": "RiverStation",
+      "properties": {
+        "station_id": "2057",
+        "station_name": "Haw Bridge",
+        "town": "Apperley",
+        "catchment_name": "Severn Vale",
+        "river_name": "River Severn",
+        "latitude": 51.948918,
+        "longitude": -2.227065,
+        "easting": 384490,
+        "northing": 227850,
+        "date_opened": "1971-07-01",
+        "typical_range_low_m": 0.533,
+        "typical_range_high_m": 4.5,
+        "datum_m": 6,
+        "max_on_record_m": 6.228,
+        "max_on_record_time": "2007-07-23T07:00:00",
+        "coordinate_evidence": "https://environment.data.gov.uk/flood-monitoring/id/stations/2057",
+        "evidence_ref": "station:2057"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE190",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE190",
+        "flood_area_name": "River Severn at Shrawardine, Montford Bridge and Mytton",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE190"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE200",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE200",
+        "flood_area_name": "River Severn at Shrewsbury",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE200"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE210",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE210",
+        "flood_area_name": "River Severn at Frankwell, Shrewsbury",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE210"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE240",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE240",
+        "flood_area_name": "River Severn at Buildwas",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE240"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE290",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE290",
+        "flood_area_name": "River Severn at Bridgnorth",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE290"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE300",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE300",
+        "flood_area_name": "River Severn at Wellmeadow Estate, Bridgnorth",
+        "county": "Shropshire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE300"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE340",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE340",
+        "flood_area_name": "River Severn at Northwood, Bewdley",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE340"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE350",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE350",
+        "flood_area_name": "River Severn at Bewdley, Blackstone and Stourport",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE350"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE360",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE360",
+        "flood_area_name": "River Severn at Severnside, Bewdley",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE360"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE370",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE370",
+        "flood_area_name": "River Severn at Wribbenhall, Bewdley",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE370"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE430",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE430",
+        "flood_area_name": "River Severn in North Worcester",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE430"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE440",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE440",
+        "flood_area_name": "River Severn at Hylton Road, Worcester",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE440"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE450",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE450",
+        "flood_area_name": "River Severn in South Worcester",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE450"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE480",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE480",
+        "flood_area_name": "R Severn - Hanley Castle, Rectory Rd & Saxons Lode",
+        "county": "Worcestershire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE480"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE530",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE530",
+        "flood_area_name": "River Severn at Chaceley and Haw Bridge",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE530"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE545",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE545",
+        "flood_area_name": "River Severn at Deerhurst",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE545"
+      }
+    },
+    {
+      "key": "floodarea:031FWFSE550",
+      "label": "FloodArea",
+      "properties": {
+        "flood_area_id": "031FWFSE550",
+        "flood_area_name": "River Severn at Apperley and The Leigh",
+        "county": "Gloucestershire",
+        "river_or_sea": "River Severn",
+        "ea_area_name": "West Midlands",
+        "evidence_ref": "floodarea:031FWFSE550"
+      }
+    },
+    {
+      "key": "report:ea-historic-flood-warnings",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-historic-flood-warnings",
+        "title": "Historic Flood Warnings",
+        "source_org": "Environment Agency",
+        "url": "https://www.data.gov.uk/dataset/d4fb2591-f4dd-4e7f-9aaf-49af94437b36/historic-flood-warnings2",
+        "published_at": "2026-04-01",
+        "rights": "Open Government Licence (dataset metadata use constraint); attribution: Environment Agency copyright and/or database right 2026. Metadata/snippets only in this corpus; the ZIP itself is not redistributed here.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-historic-flood-warnings:1",
+        "evidence_ref": "doc:ea-historic-flood-warnings:1"
+      }
+    },
+    {
+      "key": "report:ea-recorded-flood-outlines",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-recorded-flood-outlines",
+        "title": "Recorded Flood Outlines",
+        "source_org": "Environment Agency",
+        "url": "https://data.gov.uk/dataset/recorded-flood-outlines1",
+        "published_at": null,
+        "rights": "Open Government Licence (dataset metadata use constraint); attribution: Environment Agency copyright and/or database right 2025. Metadata only in this corpus; no geometries redistributed.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-recorded-flood-outlines:1",
+        "evidence_ref": "doc:ea-recorded-flood-outlines:1"
+      }
+    },
+    {
+      "key": "report:ea-recorded-flood-outlines-guidance",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-recorded-flood-outlines-guidance",
+        "title": "Recorded Flood Outlines dataset documentation (August 2025)",
+        "source_org": "Environment Agency",
+        "url": "https://environment.data.gov.uk/file-management-open/data-sets/ed73f2e8-a3c2-44db-952d-6e359c7c3987/files/Guidance_Recorded_Flood_Outline_v6_2.pdf",
+        "published_at": "2025-08",
+        "rights": "EA dataset documentation; no explicit reuse licence stated in the sampled pages. Metadata and short paraphrase only; full text not redistributed.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-recorded-flood-outlines-guidance:1",
+        "evidence_ref": "doc:ea-recorded-flood-outlines-guidance:1"
+      }
+    },
+    {
+      "key": "report:ea-flood-monitoring-api-catalogue",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-flood-monitoring-api-catalogue",
+        "title": "Flood-monitoring API (API Catalogue entry)",
+        "source_org": "Environment Agency",
+        "url": "https://www.api.gov.uk/ea/flood-monitoring/",
+        "published_at": null,
+        "rights": "Open Government Licence, no registration required; required attribution recorded in corpus README. Metadata/snippets only.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-flood-monitoring-api-catalogue:1",
+        "evidence_ref": "doc:ea-flood-monitoring-api-catalogue:1"
+      }
+    },
+    {
+      "key": "report:ea-flood-monitoring-api-reference",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-flood-monitoring-api-reference",
+        "title": "Environment Agency Real Time flood-monitoring API reference",
+        "source_org": "Environment Agency",
+        "url": "https://environment.data.gov.uk/flood-monitoring/doc/reference",
+        "published_at": null,
+        "rights": "Open Government Licence v3.0 as stated in the reference and API meta blocks. Metadata/snippets only.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-flood-monitoring-api-reference:1",
+        "evidence_ref": "doc:ea-flood-monitoring-api-reference:1"
+      }
+    },
+    {
+      "key": "report:ea-severn-frmp-2021-2027",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-severn-frmp-2021-2027",
+        "title": "Severn River Basin District Flood Risk Management Plan 2021 to 2027",
+        "source_org": "Environment Agency (joint plan with risk management authorities)",
+        "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1118308/Severn-FRMP-2021-2027.pdf",
+        "published_at": "2022-12",
+        "rights": "Environment Agency 2022; GOV.UK publication. No explicit OGL statement in sampled pages, so metadata and short paraphrase only; full text not redistributed.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-severn-frmp-2021-2027:1",
+        "evidence_ref": "doc:ea-severn-frmp-2021-2027:1"
+      }
+    },
+    {
+      "key": "report:ea-severn-frmp-post-adoption",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-severn-frmp-post-adoption",
+        "title": "Severn FRMP: post-adoption statement",
+        "source_org": "Environment Agency / GOV.UK",
+        "url": "https://www.gov.uk/government/publications/severn-river-basin-district-flood-risk-management-plan/severn-frmp-post-adoption-statement",
+        "published_at": "2022-12-12",
+        "rights": "GOV.UK content; metadata and short paraphrase only in this corpus.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-severn-frmp-post-adoption:1",
+        "evidence_ref": "doc:ea-severn-frmp-post-adoption:1"
+      }
+    },
+    {
+      "key": "report:ea-river-severn-cfmp-2009",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-river-severn-cfmp-2009",
+        "title": "River Severn Catchment Flood Management Plan summary report",
+        "source_org": "Environment Agency",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7c82dae5274a559005a5f6/River_Severn_Catchment_Management_Plan.pdf",
+        "published_at": "2009-12",
+        "rights": "Environment Agency copyright; no explicit reuse licence in sampled pages. Metadata and short paraphrase only.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-river-severn-cfmp-2009:1",
+        "evidence_ref": "doc:ea-river-severn-cfmp-2009:1"
+      }
+    },
+    {
+      "key": "report:ffc-annual-review-2023-2024",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ffc-annual-review-2023-2024",
+        "title": "Flood Forecasting Centre: annual review 2023 to 2024",
+        "source_org": "Flood Forecasting Centre (Met Office and Environment Agency)",
+        "url": "https://www.gov.uk/government/publications/flood-forecasting-centre-annual-review-2023-to-2024/flood-forecasting-centre-annual-review-2023-to-2024",
+        "published_at": "2024-10-14",
+        "rights": "GOV.UK content; metadata and short paraphrase only in this corpus.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ffc-annual-review-2023-2024:1",
+        "evidence_ref": "doc:ffc-annual-review-2023-2024:1"
+      }
+    },
+    {
+      "key": "report:ffc-annual-review-2024-2025",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ffc-annual-review-2024-2025",
+        "title": "Flood Forecasting Centre: annual review 2024 to 2025",
+        "source_org": "Flood Forecasting Centre (Met Office and Environment Agency)",
+        "url": "https://www.gov.uk/government/publications/flood-forecasting-centre-annual-review-2024-to-2025/flood-forecasting-centre-annual-review-2024-to-2025",
+        "published_at": "2026-04-16",
+        "rights": "GOV.UK content; metadata and short paraphrase only in this corpus.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ffc-annual-review-2024-2025:1",
+        "evidence_ref": "doc:ffc-annual-review-2024-2025:1"
+      }
+    },
+    {
+      "key": "report:ea-fcerm-report-2023-2024",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-fcerm-report-2023-2024",
+        "title": "Flood and coastal erosion risk management report: 1 April 2023 to 31 March 2024",
+        "source_org": "Environment Agency",
+        "url": "https://www.gov.uk/government/publications/flood-and-coastal-risk-management-national-report/flood-and-coastal-erosion-risk-management-report-1-april-2023-to-31-march-2024",
+        "published_at": null,
+        "rights": "GOV.UK content; metadata and short paraphrase only in this corpus.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-fcerm-report-2023-2024:1",
+        "evidence_ref": "doc:ea-fcerm-report-2023-2024:1"
+      }
+    },
+    {
+      "key": "report:ea-storm-dennis-news-2020",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-storm-dennis-news-2020",
+        "title": "Severe flood risk as England receives more than twice the average February rainfall",
+        "source_org": "Environment Agency / GOV.UK",
+        "url": "https://www.gov.uk/government/news/storm-dennis-vigilance-advised-ahead-of-further-severe-weather-this-weekend",
+        "published_at": "2020-02-14",
+        "rights": "GOV.UK content; metadata and short paraphrase only in this corpus.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-storm-dennis-news-2020:1",
+        "evidence_ref": "doc:ea-storm-dennis-news-2020:1"
+      }
+    },
+    {
+      "key": "report:ea-flood-asset-repairs-2020",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-flood-asset-repairs-2020",
+        "title": "Flood asset repairs continue during the coronavirus pandemic",
+        "source_org": "Environment Agency / GOV.UK",
+        "url": "https://www.gov.uk/government/news/flood-asset-repairs-continue-during-the-coronavirus-pandemic",
+        "published_at": "2020",
+        "rights": "GOV.UK content; metadata and short paraphrase only in this corpus.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-flood-asset-repairs-2020:1",
+        "evidence_ref": "doc:ea-flood-asset-repairs-2020:1"
+      }
+    },
+    {
+      "key": "report:metoffice-storm-henk-2024",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "metoffice-storm-henk-2024",
+        "title": "Storm Henk, 2 January 2024",
+        "source_org": "Met Office National Climate Information Centre",
+        "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/weather/learn-about/uk-past-events/interesting/2024/2024_01_storm_henk_v1.pdf",
+        "published_at": "2024-01-05",
+        "rights": "Met Office publication; no explicit reuse licence in sampled pages. Metadata and short paraphrase only.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:metoffice-storm-henk-2024:1",
+        "evidence_ref": "doc:metoffice-storm-henk-2024:1"
+      }
+    },
+    {
+      "key": "report:metoffice-storm-dennis-2020",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "metoffice-storm-dennis-2020",
+        "title": "Storm Dennis 15 to 16 February 2020 (historical weather factsheet)",
+        "source_org": "Met Office",
+        "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/research/library-and-archive/library/publications/historical-weather-factsheets/stormdennis15to16february2020.pdf",
+        "published_at": "2020-02-20",
+        "rights": "Met Office publication; no explicit reuse licence in sampled pages. Metadata and short paraphrase only.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:metoffice-storm-dennis-2020:1",
+        "evidence_ref": "doc:metoffice-storm-dennis-2020:1"
+      }
+    },
+    {
+      "key": "report:ffc-fgs-2020-02-24",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ffc-fgs-2020-02-24",
+        "title": "Flood Guidance Statement 17:30, 24 February 2020",
+        "source_org": "Flood Forecasting Centre (Met Office and Environment Agency)",
+        "url": "https://assets.ffc-environment-agency.fgs.metoffice.gov.uk/fgs-statements/01357-2020-02-24_1730/fgs.pdf",
+        "published_at": "2020-02-24",
+        "rights": "Crown, Met Office and Environment Agency 2020; responder guidance. Metadata and short paraphrase only.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ffc-fgs-2020-02-24:1",
+        "evidence_ref": "doc:ffc-fgs-2020-02-24:1"
+      }
+    },
+    {
+      "key": "report:ffc-fgs-2020-02-27",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ffc-fgs-2020-02-27",
+        "title": "Flood Guidance Statement 10:30, 27 February 2020",
+        "source_org": "Flood Forecasting Centre (Met Office and Environment Agency)",
+        "url": "https://assets.ffc-environment-agency.fgs.metoffice.gov.uk/fgs-statements/01364-2020-02-27_1030/fgs.pdf",
+        "published_at": "2020-02-27",
+        "rights": "Crown, Met Office and Environment Agency 2020; responder guidance. Metadata and short paraphrase only.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ffc-fgs-2020-02-27:1",
+        "evidence_ref": "doc:ffc-fgs-2020-02-27:1"
+      }
+    },
+    {
+      "key": "report:ffc-fgs-2024-11-28",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ffc-fgs-2024-11-28",
+        "title": "Flood Guidance Statement 10:30, 28 November 2024 (revision)",
+        "source_org": "Flood Forecasting Centre (Met Office and Environment Agency)",
+        "url": "https://assets.ffc-environment-agency.fgs.metoffice.gov.uk/fgs-statements/04153-2024-11-28_1030/fgs.pdf",
+        "published_at": "2024-11-28",
+        "rights": "Crown, Met Office and Environment Agency 2024; responder guidance. Metadata and short paraphrase only.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ffc-fgs-2024-11-28:1",
+        "evidence_ref": "doc:ffc-fgs-2024-11-28:1"
+      }
+    },
+    {
+      "key": "report:ffc-fgs-2024-12-09",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ffc-fgs-2024-12-09",
+        "title": "Flood Guidance Statement 10:30, 9 December 2024",
+        "source_org": "Flood Forecasting Centre (Met Office and Environment Agency)",
+        "url": "https://assets.ffc-environment-agency.fgs.metoffice.gov.uk/fgs-statements/04170-2024-12-09_1030/fgs.pdf",
+        "published_at": "2024-12-09",
+        "rights": "Crown, Met Office and Environment Agency 2024; responder guidance. Metadata and short paraphrase only.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ffc-fgs-2024-12-09:1",
+        "evidence_ref": "doc:ffc-fgs-2024-12-09:1"
+      }
+    },
+    {
+      "key": "report:ea-check-flooding-bewdley-station",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-check-flooding-bewdley-station",
+        "title": "River Severn level at Bewdley (Check for flooding)",
+        "source_org": "Environment Agency / GOV.UK",
+        "url": "https://check-for-flooding.service.gov.uk/station/2001",
+        "published_at": null,
+        "rights": "GOV.UK service content; metadata and short paraphrase only. Live levels are not archived here.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-check-flooding-bewdley-station:1",
+        "evidence_ref": "doc:ea-check-flooding-bewdley-station:1"
+      }
+    },
+    {
+      "key": "report:ea-check-flooding-severnside-bewdley-area",
+      "label": "FloodReport",
+      "properties": {
+        "report_id": "ea-check-flooding-severnside-bewdley-area",
+        "title": "River Severn at Severnside, Bewdley flood warning area",
+        "source_org": "Environment Agency / GOV.UK",
+        "url": "https://check-for-flooding.service.gov.uk/target-area/031FWFSE360",
+        "published_at": null,
+        "rights": "GOV.UK service content; metadata and short paraphrase only.",
+        "severn_relevance": "relevant",
+        "relevance_method": "official document title/summary names the River Severn, Severn basin, or EA flood warning system used for Severn warnings",
+        "relevance_evidence": "doc:ea-check-flooding-severnside-bewdley-area:1",
+        "evidence_ref": "doc:ea-check-flooding-severnside-bewdley-area:1"
+      }
+    },
+    {
+      "key": "event:event-2000-10-severn",
+      "label": "FloodEvent",
+      "properties": {
+        "event_id": "event-2000-10-severn",
+        "event_name": "October/November 2000 River Severn floods",
+        "started_at": "2000-10-01T00:00:00+00:00",
+        "ended_at": "2000-11-30T23:59:59+00:00",
+        "evidence_ref": "ea-recorded-flood-outlines-guidance"
+      }
+    },
+    {
+      "key": "event:event-2007-07-severn",
+      "label": "FloodEvent",
+      "properties": {
+        "event_id": "event-2007-07-severn",
+        "event_name": "July 2007 River Severn flooding (station records)",
+        "started_at": "2007-07-22T00:00:00+00:00",
+        "ended_at": "2007-07-23T23:59:59+00:00",
+        "evidence_ref": "ea-api:stageScale maxOnRecord 2007-07-22/23"
+      }
+    },
+    {
+      "key": "event:event-2020-02-dennis-severn",
+      "label": "FloodEvent",
+      "properties": {
+        "event_id": "event-2020-02-dennis-severn",
+        "event_name": "February 2020 Storm Dennis River Severn flooding",
+        "started_at": "2020-02-15T00:00:00+00:00",
+        "ended_at": "2020-02-29T23:59:59+00:00",
+        "evidence_ref": "metoffice-storm-dennis-2020"
+      }
+    },
+    {
+      "key": "event:event-2024-01-henk-severn",
+      "label": "FloodEvent",
+      "properties": {
+        "event_id": "event-2024-01-henk-severn",
+        "event_name": "January 2024 Storm Henk River Severn flooding",
+        "started_at": "2024-01-02T00:00:00+00:00",
+        "ended_at": "2024-01-07T23:59:59+00:00",
+        "evidence_ref": "metoffice-storm-henk-2024"
+      }
+    },
+    {
+      "key": "event:event-2024-11-12-severn",
+      "label": "FloodEvent",
+      "properties": {
+        "event_id": "event-2024-11-12-severn",
+        "event_name": "November-December 2024 River Severn high levels",
+        "started_at": "2024-11-28T00:00:00+00:00",
+        "ended_at": "2024-12-13T23:59:59+00:00",
+        "evidence_ref": "ffc-fgs-2024-11-28"
+      }
+    },
+    {
+      "key": "warninglevel:severe-flood-warning",
+      "label": "WarningLevel",
+      "properties": {
+        "warning_level_id": "severe-flood-warning",
+        "warning_level_name": "Severe Flood Warning",
+        "meaning": "Severe flooding. Danger to life.",
+        "evidence_ref": "warninglevel:severe-flood-warning"
+      }
+    },
+    {
+      "key": "warninglevel:flood-warning",
+      "label": "WarningLevel",
+      "properties": {
+        "warning_level_id": "flood-warning",
+        "warning_level_name": "Flood Warning",
+        "meaning": "Flooding is expected. Immediate action required.",
+        "evidence_ref": "warninglevel:flood-warning"
+      }
+    },
+    {
+      "key": "warninglevel:flood-alert",
+      "label": "WarningLevel",
+      "properties": {
+        "warning_level_id": "flood-alert",
+        "warning_level_name": "Flood Alert",
+        "meaning": "Flooding is possible. Be prepared.",
+        "evidence_ref": "warninglevel:flood-alert"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "rel_type": "STATION_ON_RIVER",
+      "start_key": "station:2005",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2005",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "station:2005",
+      "end_key": "location:severn-uplands",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2005",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "STATION_ON_RIVER",
+      "start_key": "station:2077",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2077",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "station:2077",
+      "end_key": "location:severn-uplands",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2077",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "STATION_ON_RIVER",
+      "start_key": "station:2134",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2134",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "station:2134",
+      "end_key": "location:worcestershire-middle-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2134",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "STATION_ON_RIVER",
+      "start_key": "station:2180",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2180",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "station:2180",
+      "end_key": "location:worcestershire-middle-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2180",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "STATION_ON_RIVER",
+      "start_key": "station:2001",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "station:2001",
+      "end_key": "location:worcestershire-middle-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "STATION_ON_RIVER",
+      "start_key": "station:2642",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2642",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "station:2642",
+      "end_key": "location:worcestershire-middle-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2642",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "STATION_ON_RIVER",
+      "start_key": "station:2032",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2032",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "station:2032",
+      "end_key": "location:severn-vale",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2032",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "STATION_ON_RIVER",
+      "start_key": "station:2087",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2087",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "station:2087",
+      "end_key": "location:severn-vale",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2087",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "STATION_ON_RIVER",
+      "start_key": "station:2057",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2057",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "station:2057",
+      "end_key": "location:severn-vale",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2057",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "UPSTREAM_OF",
+      "start_key": "station:2005",
+      "end_key": "station:2077",
+      "provenance": {
+        "source_id": "derived:river-course-order",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2005;https://environment.data.gov.uk/flood-monitoring/id/stations/2077",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates"
+      }
+    },
+    {
+      "rel_type": "NEARBY_STATION",
+      "start_key": "station:2005",
+      "end_key": "station:2077",
+      "provenance": {
+        "source_id": "derived:haversine-ea-coordinates",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2005;https://environment.data.gov.uk/flood-monitoring/id/stations/2077",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "distance_km": 7.86,
+        "distance_method": "straight-line haversine from EA API lat/long (not river distance)",
+        "coordinates_verified": true
+      }
+    },
+    {
+      "rel_type": "UPSTREAM_OF",
+      "start_key": "station:2077",
+      "end_key": "station:2134",
+      "provenance": {
+        "source_id": "derived:river-course-order",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2077;https://environment.data.gov.uk/flood-monitoring/id/stations/2134",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates"
+      }
+    },
+    {
+      "rel_type": "NEARBY_STATION",
+      "start_key": "station:2077",
+      "end_key": "station:2134",
+      "provenance": {
+        "source_id": "derived:haversine-ea-coordinates",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2077;https://environment.data.gov.uk/flood-monitoring/id/stations/2134",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "distance_km": 17.71,
+        "distance_method": "straight-line haversine from EA API lat/long (not river distance)",
+        "coordinates_verified": true
+      }
+    },
+    {
+      "rel_type": "UPSTREAM_OF",
+      "start_key": "station:2134",
+      "end_key": "station:2180",
+      "provenance": {
+        "source_id": "derived:river-course-order",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2134;https://environment.data.gov.uk/flood-monitoring/id/stations/2180",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates"
+      }
+    },
+    {
+      "rel_type": "NEARBY_STATION",
+      "start_key": "station:2134",
+      "end_key": "station:2180",
+      "provenance": {
+        "source_id": "derived:haversine-ea-coordinates",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2134;https://environment.data.gov.uk/flood-monitoring/id/stations/2180",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "distance_km": 13.47,
+        "distance_method": "straight-line haversine from EA API lat/long (not river distance)",
+        "coordinates_verified": true
+      }
+    },
+    {
+      "rel_type": "UPSTREAM_OF",
+      "start_key": "station:2180",
+      "end_key": "station:2001",
+      "provenance": {
+        "source_id": "derived:river-course-order",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2180;https://environment.data.gov.uk/flood-monitoring/id/stations/2001",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates"
+      }
+    },
+    {
+      "rel_type": "NEARBY_STATION",
+      "start_key": "station:2180",
+      "end_key": "station:2001",
+      "provenance": {
+        "source_id": "derived:haversine-ea-coordinates",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2180;https://environment.data.gov.uk/flood-monitoring/id/stations/2001",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "distance_km": 17.98,
+        "distance_method": "straight-line haversine from EA API lat/long (not river distance)",
+        "coordinates_verified": true
+      }
+    },
+    {
+      "rel_type": "UPSTREAM_OF",
+      "start_key": "station:2001",
+      "end_key": "station:2642",
+      "provenance": {
+        "source_id": "derived:river-course-order",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001;https://environment.data.gov.uk/flood-monitoring/id/stations/2642",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates"
+      }
+    },
+    {
+      "rel_type": "NEARBY_STATION",
+      "start_key": "station:2001",
+      "end_key": "station:2642",
+      "provenance": {
+        "source_id": "derived:haversine-ea-coordinates",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001;https://environment.data.gov.uk/flood-monitoring/id/stations/2642",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "distance_km": 20.51,
+        "distance_method": "straight-line haversine from EA API lat/long (not river distance)",
+        "coordinates_verified": true
+      }
+    },
+    {
+      "rel_type": "UPSTREAM_OF",
+      "start_key": "station:2642",
+      "end_key": "station:2032",
+      "provenance": {
+        "source_id": "derived:river-course-order",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2642;https://environment.data.gov.uk/flood-monitoring/id/stations/2032",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates"
+      }
+    },
+    {
+      "rel_type": "NEARBY_STATION",
+      "start_key": "station:2642",
+      "end_key": "station:2032",
+      "provenance": {
+        "source_id": "derived:haversine-ea-coordinates",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2642;https://environment.data.gov.uk/flood-monitoring/id/stations/2032",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "distance_km": 17.65,
+        "distance_method": "straight-line haversine from EA API lat/long (not river distance)",
+        "coordinates_verified": true
+      }
+    },
+    {
+      "rel_type": "UPSTREAM_OF",
+      "start_key": "station:2032",
+      "end_key": "station:2087",
+      "provenance": {
+        "source_id": "derived:river-course-order",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2032;https://environment.data.gov.uk/flood-monitoring/id/stations/2087",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates"
+      }
+    },
+    {
+      "rel_type": "NEARBY_STATION",
+      "start_key": "station:2032",
+      "end_key": "station:2087",
+      "provenance": {
+        "source_id": "derived:haversine-ea-coordinates",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2032;https://environment.data.gov.uk/flood-monitoring/id/stations/2087",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "distance_km": 5.92,
+        "distance_method": "straight-line haversine from EA API lat/long (not river distance)",
+        "coordinates_verified": true
+      }
+    },
+    {
+      "rel_type": "UPSTREAM_OF",
+      "start_key": "station:2087",
+      "end_key": "station:2057",
+      "provenance": {
+        "source_id": "derived:river-course-order",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2087;https://environment.data.gov.uk/flood-monitoring/id/stations/2057",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "curated downstream sequence of the nine EA stations along the River Severn course, checked against EA API coordinates"
+      }
+    },
+    {
+      "rel_type": "NEARBY_STATION",
+      "start_key": "station:2087",
+      "end_key": "station:2057",
+      "provenance": {
+        "source_id": "derived:haversine-ea-coordinates",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2087;https://environment.data.gov.uk/flood-monitoring/id/stations/2057",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "distance_km": 7.33,
+        "distance_method": "straight-line haversine from EA API lat/long (not river distance)",
+        "coordinates_verified": true
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE190",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE190",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE190",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE190",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2005",
+      "end_key": "floodarea:031FWFSE190",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2005;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE190",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE200",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE200",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE200",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE200",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2077",
+      "end_key": "floodarea:031FWFSE200",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2077;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE200",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE210",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE210",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE210",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE210",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2077",
+      "end_key": "floodarea:031FWFSE210",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2077;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE210",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE240",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE240",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE240",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE240",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2134",
+      "end_key": "floodarea:031FWFSE240",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2134;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE240",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE290",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE290",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE290",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE290",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2180",
+      "end_key": "floodarea:031FWFSE290",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2180;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE290",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE300",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE300",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE300",
+      "end_key": "location:shropshire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE300",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2180",
+      "end_key": "floodarea:031FWFSE300",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2180;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE300",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE340",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE340",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE340",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE340",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2001",
+      "end_key": "floodarea:031FWFSE340",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE340",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE350",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE350",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE350",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE350",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2001",
+      "end_key": "floodarea:031FWFSE350",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE350",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE360",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE360",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE360",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE360",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2001",
+      "end_key": "floodarea:031FWFSE360",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE360",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE370",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE370",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE370",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE370",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2001",
+      "end_key": "floodarea:031FWFSE370",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE370",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE430",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE430",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE430",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE430",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2642",
+      "end_key": "floodarea:031FWFSE430",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2642;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE430",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE440",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE440",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE440",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE440",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2642",
+      "end_key": "floodarea:031FWFSE440",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2642;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE440",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE450",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE450",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE450",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE450",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2642",
+      "end_key": "floodarea:031FWFSE450",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2642;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE450",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE480",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE480",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE480",
+      "end_key": "location:worcestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE480",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2032",
+      "end_key": "floodarea:031FWFSE480",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2032;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE480",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE530",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE530",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE530",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE530",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2057",
+      "end_key": "floodarea:031FWFSE530",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2057;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE530",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE545",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE545",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE545",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE545",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2057",
+      "end_key": "floodarea:031FWFSE545",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2057;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE545",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "AREA_ON_RIVER",
+      "start_key": "floodarea:031FWFSE550",
+      "end_key": "river:severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE550",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "LOCATED_IN",
+      "start_key": "floodarea:031FWFSE550",
+      "end_key": "location:gloucestershire",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE550",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "ASSOCIATED_FLOOD_AREA",
+      "start_key": "station:2057",
+      "end_key": "floodarea:031FWFSE550",
+      "provenance": {
+        "source_id": "derived:name-town-match",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2057;https://environment.data.gov.uk/flood-monitoring/id/floodAreas/031FWFSE550",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {
+        "derived": true,
+        "method": "flood-area label names the station town/place; EA API does not publish a direct station-to-area link in this snapshot"
+      }
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ea-recorded-flood-outlines-guidance",
+      "end_key": "event:event-2000-10-severn",
+      "provenance": {
+        "source_id": "ea-recorded-flood-outlines-guidance",
+        "source_timestamp": "2000-10-01T00:00:00+00:00",
+        "evidence_ref": "doc:ea-recorded-flood-outlines-guidance:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ea-flood-asset-repairs-2020",
+      "end_key": "event:event-2000-10-severn",
+      "provenance": {
+        "source_id": "ea-flood-asset-repairs-2020",
+        "source_timestamp": "2000-10-01T00:00:00+00:00",
+        "evidence_ref": "doc:ea-flood-asset-repairs-2020:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "EXPERIENCED_FLOOD",
+      "start_key": "station:2077",
+      "end_key": "event:event-2000-10-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2000-10-01T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2077/stageScale",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "station maxOnRecord timestamp falls inside the event window"
+      }
+    },
+    {
+      "rel_type": "EXPERIENCED_FLOOD",
+      "start_key": "station:2134",
+      "end_key": "event:event-2000-10-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2000-10-01T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2134/stageScale",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "station maxOnRecord timestamp falls inside the event window"
+      }
+    },
+    {
+      "rel_type": "EXPERIENCED_FLOOD",
+      "start_key": "station:2180",
+      "end_key": "event:event-2000-10-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2000-10-01T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2180/stageScale",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "station maxOnRecord timestamp falls inside the event window"
+      }
+    },
+    {
+      "rel_type": "EXPERIENCED_FLOOD",
+      "start_key": "station:2001",
+      "end_key": "event:event-2000-10-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2000-10-01T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2001/stageScale",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "station maxOnRecord timestamp falls inside the event window"
+      }
+    },
+    {
+      "rel_type": "EXPERIENCED_FLOOD",
+      "start_key": "station:2032",
+      "end_key": "event:event-2007-07-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2007-07-22T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2032/stageScale",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "station maxOnRecord timestamp falls inside the event window"
+      }
+    },
+    {
+      "rel_type": "EXPERIENCED_FLOOD",
+      "start_key": "station:2087",
+      "end_key": "event:event-2007-07-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2007-07-22T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2087/stageScale",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "station maxOnRecord timestamp falls inside the event window"
+      }
+    },
+    {
+      "rel_type": "EXPERIENCED_FLOOD",
+      "start_key": "station:2057",
+      "end_key": "event:event-2007-07-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2007-07-22T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2057/stageScale",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "station maxOnRecord timestamp falls inside the event window"
+      }
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:metoffice-storm-dennis-2020",
+      "end_key": "event:event-2020-02-dennis-severn",
+      "provenance": {
+        "source_id": "metoffice-storm-dennis-2020",
+        "source_timestamp": "2020-02-15T00:00:00+00:00",
+        "evidence_ref": "doc:metoffice-storm-dennis-2020:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ea-storm-dennis-news-2020",
+      "end_key": "event:event-2020-02-dennis-severn",
+      "provenance": {
+        "source_id": "ea-storm-dennis-news-2020",
+        "source_timestamp": "2020-02-15T00:00:00+00:00",
+        "evidence_ref": "doc:ea-storm-dennis-news-2020:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ffc-fgs-2020-02-24",
+      "end_key": "event:event-2020-02-dennis-severn",
+      "provenance": {
+        "source_id": "ffc-fgs-2020-02-24",
+        "source_timestamp": "2020-02-15T00:00:00+00:00",
+        "evidence_ref": "doc:ffc-fgs-2020-02-24:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ffc-fgs-2020-02-27",
+      "end_key": "event:event-2020-02-dennis-severn",
+      "provenance": {
+        "source_id": "ffc-fgs-2020-02-27",
+        "source_timestamp": "2020-02-15T00:00:00+00:00",
+        "evidence_ref": "doc:ffc-fgs-2020-02-27:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ea-flood-asset-repairs-2020",
+      "end_key": "event:event-2020-02-dennis-severn",
+      "provenance": {
+        "source_id": "ea-flood-asset-repairs-2020",
+        "source_timestamp": "2020-02-15T00:00:00+00:00",
+        "evidence_ref": "doc:ea-flood-asset-repairs-2020:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "EXPERIENCED_FLOOD",
+      "start_key": "station:2642",
+      "end_key": "event:event-2020-02-dennis-severn",
+      "provenance": {
+        "source_id": "ea-flood-monitoring-api",
+        "source_timestamp": "2020-02-15T00:00:00+00:00",
+        "evidence_ref": "https://environment.data.gov.uk/flood-monitoring/id/stations/2642/stageScale",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {
+        "derived": true,
+        "method": "station maxOnRecord timestamp falls inside the event window"
+      }
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:metoffice-storm-henk-2024",
+      "end_key": "event:event-2024-01-henk-severn",
+      "provenance": {
+        "source_id": "metoffice-storm-henk-2024",
+        "source_timestamp": "2024-01-02T00:00:00+00:00",
+        "evidence_ref": "doc:metoffice-storm-henk-2024:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ffc-annual-review-2023-2024",
+      "end_key": "event:event-2024-01-henk-severn",
+      "provenance": {
+        "source_id": "ffc-annual-review-2023-2024",
+        "source_timestamp": "2024-01-02T00:00:00+00:00",
+        "evidence_ref": "doc:ffc-annual-review-2023-2024:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ea-fcerm-report-2023-2024",
+      "end_key": "event:event-2024-01-henk-severn",
+      "provenance": {
+        "source_id": "ea-fcerm-report-2023-2024",
+        "source_timestamp": "2024-01-02T00:00:00+00:00",
+        "evidence_ref": "doc:ea-fcerm-report-2023-2024:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ffc-fgs-2024-11-28",
+      "end_key": "event:event-2024-11-12-severn",
+      "provenance": {
+        "source_id": "ffc-fgs-2024-11-28",
+        "source_timestamp": "2024-11-28T00:00:00+00:00",
+        "evidence_ref": "doc:ffc-fgs-2024-11-28:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DOCUMENTS_EVENT",
+      "start_key": "report:ffc-fgs-2024-12-09",
+      "end_key": "event:event-2024-11-12-severn",
+      "provenance": {
+        "source_id": "ffc-fgs-2024-12-09",
+        "source_timestamp": "2024-11-28T00:00:00+00:00",
+        "evidence_ref": "doc:ffc-fgs-2024-12-09:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_STATION",
+      "start_key": "report:ea-storm-dennis-news-2020",
+      "end_key": "station:2077",
+      "provenance": {
+        "source_id": "ea-storm-dennis-news-2020",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:ea-storm-dennis-news-2020:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_STATION",
+      "start_key": "report:ea-storm-dennis-news-2020",
+      "end_key": "station:2001",
+      "provenance": {
+        "source_id": "ea-storm-dennis-news-2020",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:ea-storm-dennis-news-2020:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_STATION",
+      "start_key": "report:ea-storm-dennis-news-2020",
+      "end_key": "station:2180",
+      "provenance": {
+        "source_id": "ea-storm-dennis-news-2020",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:ea-storm-dennis-news-2020:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_STATION",
+      "start_key": "report:ffc-fgs-2020-02-24",
+      "end_key": "station:2077",
+      "provenance": {
+        "source_id": "ffc-fgs-2020-02-24",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:ffc-fgs-2020-02-24:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_STATION",
+      "start_key": "report:ffc-fgs-2020-02-24",
+      "end_key": "station:2001",
+      "provenance": {
+        "source_id": "ffc-fgs-2020-02-24",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:ffc-fgs-2020-02-24:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_STATION",
+      "start_key": "report:ffc-fgs-2020-02-27",
+      "end_key": "station:2001",
+      "provenance": {
+        "source_id": "ffc-fgs-2020-02-27",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:ffc-fgs-2020-02-27:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_STATION",
+      "start_key": "report:ffc-fgs-2020-02-27",
+      "end_key": "station:2642",
+      "provenance": {
+        "source_id": "ffc-fgs-2020-02-27",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:ffc-fgs-2020-02-27:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_STATION",
+      "start_key": "report:ea-fcerm-report-2023-2024",
+      "end_key": "station:2001",
+      "provenance": {
+        "source_id": "ea-fcerm-report-2023-2024",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:ea-fcerm-report-2023-2024:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_STATION",
+      "start_key": "report:ea-check-flooding-bewdley-station",
+      "end_key": "station:2001",
+      "provenance": {
+        "source_id": "ea-check-flooding-bewdley-station",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:ea-check-flooding-bewdley-station:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_LOCATION",
+      "start_key": "report:ea-severn-frmp-2021-2027",
+      "end_key": "location:severn-rbd-england",
+      "provenance": {
+        "source_id": "ea-severn-frmp-2021-2027",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:ea-severn-frmp-2021-2027:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_LOCATION",
+      "start_key": "report:ea-river-severn-cfmp-2009",
+      "end_key": "location:severn-rbd-england",
+      "provenance": {
+        "source_id": "ea-river-severn-cfmp-2009",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:ea-river-severn-cfmp-2009:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "MENTIONS_LOCATION",
+      "start_key": "report:metoffice-storm-henk-2024",
+      "end_key": "location:west-midlands",
+      "provenance": {
+        "source_id": "metoffice-storm-henk-2024",
+        "source_timestamp": "2026-12-20T00:00:00+00:00",
+        "evidence_ref": "doc:metoffice-storm-henk-2024:1",
+        "ingestion_mode": "historical_backfill"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DEFINED_IN",
+      "start_key": "warninglevel:severe-flood-warning",
+      "end_key": "report:ea-historic-flood-warnings",
+      "provenance": {
+        "source_id": "ea-historic-flood-warnings",
+        "source_timestamp": "2026-11-06T00:00:00+00:00",
+        "evidence_ref": "doc:ea-historic-flood-warnings:2",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DEFINED_IN",
+      "start_key": "warninglevel:flood-warning",
+      "end_key": "report:ea-historic-flood-warnings",
+      "provenance": {
+        "source_id": "ea-historic-flood-warnings",
+        "source_timestamp": "2026-11-06T00:00:00+00:00",
+        "evidence_ref": "doc:ea-historic-flood-warnings:2",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    },
+    {
+      "rel_type": "DEFINED_IN",
+      "start_key": "warninglevel:flood-alert",
+      "end_key": "report:ea-historic-flood-warnings",
+      "provenance": {
+        "source_id": "ea-historic-flood-warnings",
+        "source_timestamp": "2026-11-06T00:00:00+00:00",
+        "evidence_ref": "doc:ea-historic-flood-warnings:2",
+        "ingestion_mode": "metadata_snapshot"
+      },
+      "properties": {}
+    }
+  ]
+}

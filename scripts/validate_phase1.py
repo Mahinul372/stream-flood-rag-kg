@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Validate Phase 1 audit artifacts without external services.
+"""Validate River Severn audit artifacts without external services.
 
-The checks intentionally verify documentation integrity and claim discipline.
-They do not claim that credential-gated FFWC, NASA, or ReliefWeb services work.
+The checks verify documentation integrity and claim discipline against
+the audited facts in DATA_AUDIT.md. They do not claim that any live
+service works: service integration is unverified (no Docker in the
+VM), and prediction/RAG metrics must remain marked placeholders until
+real result records are supplied.
 """
 
 from __future__ import annotations
@@ -21,8 +24,10 @@ REQUIRED_FILES = [
     "README.md",
     "DATA_AUDIT.md",
     "PROGRESS.md",
+    "REPORT.md",
     "data_source_inventory.csv",
-    "data/sample/README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/DATA_ACCESS_AND_LICENCES.md",
 ]
 REQUIRED_INVENTORY_COLUMNS = {
     "source_id",
@@ -42,26 +47,36 @@ REQUIRED_INVENTORY_COLUMNS = {
     "checked_date",
 }
 REQUIRED_SOURCE_IDS = {
-    "ffwc_api",
-    "ffwc_bulletins",
-    "ffwc_station_page",
-    "nasa_imerg_final",
-    "nasa_imerg_late",
-    "nasa_imerg_early",
-    "reliefweb_reports",
-    "hdx_catalogue",
+    "ea_realtime_flood_monitoring",
+    "ea_hydrology_archive",
+    "ea_rainfall_gauges",
+    "nrfa_thresholds",
+    "nrfa_catchment_rainfall",
+    "ea_historic_flood_warnings",
+    "severn_flood_reports",
+    "nasa_imerg_optional",
 }
-JAMUNA_STATION_IDS = [
-    "SW46.9R",
-    "SW46.9L",
-    "SW46.5",
-    "SW15J",
-    "SW49A",
-    "SW48",
-    "SW49",
-    "SW50",
-    "SW50.3",
-    "SW50.6",
+# Audited facts that must be stated consistently across the docs.
+REQUIRED_FACTS = [
+    "River Severn",
+    "Montford",
+    "Haw Bridge",
+    "Gloucester-Sharpness",
+    "Bewdley",
+    "22",
+    "20 active",
+    "64 flood areas (exact riverOrSea=River Severn; 85 names contain Severn including tidal estuary)",
+    "1921",
+    "1970",
+    "420",
+    "341.471",
+    "207",
+    "460",
+    "2006",
+    "Open Government Licence",
+    "next-water-day",
+    "bankfull",
+    "QMED",
 ]
 FORBIDDEN_CLAIMS = [
     "live dashboard is available",
@@ -88,43 +103,45 @@ def validate() -> list[str]:
     readme = read_text("README.md")
     audit = read_text("DATA_AUDIT.md")
     progress = read_text("PROGRESS.md")
-    sample_readme = read_text("data/sample/README.md")
+    report = read_text("REPORT.md")
+    licences = read_text("docs/DATA_ACCESS_AND_LICENCES.md")
 
     if not readme.startswith(f"# {TITLE}\n"):
         errors.append("README title is not the exact required project title")
 
+    for name, text in (("README.md", readme), ("DATA_AUDIT.md", audit),
+                       ("REPORT.md", report)):
+        for fact in REQUIRED_FACTS:
+            if fact not in text:
+                errors.append(f"{name} is missing audited fact: {fact!r}")
+
     for phrase in [
-        "Jamuna River Basin",
-        "Phase 1 data audit complete",
-        "conditional go",
-        "does **not** yet contain verified FFWC ingestion",
-        "Historical replay will always be labelled as replay",
+        "labelled as replay and never as live",
+        "Prediction results (real data",
+        "RAG results (2026-12-20)",
+        "Service integration is unverified",
     ]:
         if phrase not in readme:
             errors.append(f"README is missing required status phrase: {phrase!r}")
 
-    for station_id in JAMUNA_STATION_IDS:
-        if station_id not in audit:
-            errors.append(f"DATA_AUDIT.md is missing Jamuna station ID: {station_id}")
-
     for phrase in [
-        "Developer Documentation: (Link will be provided upon registration)",
-        "No numeric IMERG sample was downloaded",
-        "pre-approved `appname`",
-        "Prediction remains gated",
-        "Manufacturing positives",
-        "2025-09-30",
-        "date.original",
+        "redistribution is restricted",
+        "not yet validated",
+        "Prediction results (real data",
+        "RAG results (2026-12-20)",
     ]:
         if phrase not in audit:
             errors.append(f"DATA_AUDIT.md is missing evidence phrase: {phrase!r}")
 
-    if "Phase 1 data audit complete" not in progress:
-        errors.append("PROGRESS.md does not record Phase 1 completion")
-    if "Prediction implementation gated" not in progress:
-        errors.append("PROGRESS.md does not record the prediction gate")
-    if "No redistributable numeric source sample" not in sample_readme:
-        errors.append("Sample README does not explain the absent numeric sample")
+    if "Prediction results (real data" not in report:
+        errors.append("REPORT.md prediction placeholder is missing")
+    if "RAG results (2026-12-20)" not in report:
+        errors.append("REPORT.md RAG placeholder is missing")
+    if "go" not in progress.lower():
+        errors.append("PROGRESS.md does not record the audit decision")
+    for phrase in ["Open Government Licence", "NRFA", "IMERG"]:
+        if phrase not in licences:
+            errors.append(f"DATA_ACCESS_AND_LICENCES.md is missing: {phrase!r}")
 
     inventory_path = ROOT / "data_source_inventory.csv"
     with inventory_path.open(newline="", encoding="utf-8") as handle:
@@ -157,10 +174,10 @@ def validate() -> list[str]:
         if row.get("checked_date") != "2026-12-20":
             errors.append(f"Inventory row {source_id} has an unexpected checked_date")
 
-    combined = "\n".join([readme, audit, progress, sample_readme]).lower()
+    combined = "\n".join([readme, audit, progress, report, licences]).lower()
     for claim in FORBIDDEN_CLAIMS:
         if claim in combined:
-            errors.append(f"Unsupported Phase 1 claim found: {claim!r}")
+            errors.append(f"Unsupported claim found: {claim!r}")
 
     secret_patterns = [
         r"AKIA[0-9A-Z]{16}",
@@ -186,7 +203,7 @@ def main() -> int:
     print("Phase 1 validation PASSED")
     print(f"- Required files: {len(REQUIRED_FILES)}")
     print(f"- Inventory sources: {len(REQUIRED_SOURCE_IDS)}")
-    print(f"- Jamuna station IDs checked: {len(JAMUNA_STATION_IDS)}")
+    print(f"- Audited Severn facts checked: {len(REQUIRED_FACTS)}")
     return 0
 
 

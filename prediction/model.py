@@ -1,98 +1,129 @@
-"""Lazy scikit-learn logistic-regression adapter factory.
+"""One ML model: L2-regularised, class-weighted logistic regression.
 
-The factory (1) enforces the modelling gate on the intended training set,
-then (2) lazily imports scikit-learn, raising a clear dependency error if
-absent, and (3) returns an *unfitted* pipeline.  It never fits anything:
-fitting is the caller's explicit step on real, gated data.  There is no
-code path here that trains on synthetic fixtures.
+Uses scikit-learn when it is installed; otherwise a numpy
+implementation (standardisation and median imputation fit on the
+training split only, full-batch gradient descent with a fixed seed
+free deterministic initialisation).  The backend actually used is
+recorded in the metrics output, because results differ slightly
+between backends.  In the build environment for the committed
+results scikit-learn was not installed, so the numpy backend ran.
 """
 
 from __future__ import annotations
 
-from typing import Any, Iterable, Sequence
+import math
+from dataclasses import dataclass
+from typing import Sequence
 
-from .features import rows_to_matrix
-from .gate import ModellingGateConfig, assert_modelling_gate
-from .splits import PredictionExample, SeasonKey, default_season_key
-
-
-class MissingDependencyError(ImportError):
-    """Raised when an optional modelling dependency is not installed."""
+from prediction.features import FEATURE_NAMES
+from prediction.records import PredictionRow
 
 
-def create_logistic_regression_pipeline(
-    *,
-    training_examples: Iterable[PredictionExample],
-    gate_config: ModellingGateConfig,
-    season_key: SeasonKey = default_season_key,
-    C: float = 1.0,
-    max_iter: int = 1000,
-    class_weight: str | dict[int, float] | None = "balanced",
-) -> Any:
-    """Return an unfitted impute -> scale -> logistic-regression pipeline.
+@dataclass
+class LogisticModel:
+    backend: str
+    feature_names: tuple[str, ...]
+    medians: list[float]
+    means: list[float]
+    scales: list[float]
+    weights: list[float]
+    intercept: float
 
-    Median imputation and scaling live *inside* the pipeline so they are
-    fitted on training data only when the caller calls ``fit``.
-    ``class_weight="balanced"`` is a starting configuration for imbalanced
-    labels, to be justified/compared on validation data -- not a result.
-    """
+    def _matrix(self, rows: Sequence[PredictionRow]) -> list[list[float]]:
+        matrix = []
+        for row in rows:
+            values = []
+            for index, name in enumerate(self.feature_names):
+                value = row.features.get(name)
+                if value is None:
+                    value = self.medians[index]
+                values.append((value - self.means[index]) / self.scales[index])
+            matrix.append(values)
+        return matrix
 
-    examples = list(training_examples)
-    # Gate first: a data refusal must be reported as such even on a machine
-    # without scikit-learn installed.
-    assert_modelling_gate(
-        examples, gate_config, season_key=season_key, dataset_name="training set"
-    )
-    if C <= 0:
-        raise ValueError("C must be positive")
-    if max_iter <= 0:
-        raise ValueError("max_iter must be positive")
+    def predict_proba(self, rows: Sequence[PredictionRow]) -> list[float]:
+        probabilities = []
+        for values in self._matrix(rows):
+            logit = self.intercept + sum(
+                weight * value for weight, value in zip(self.weights, values))
+            probabilities.append(1.0 / (1.0 + math.exp(-max(-35.0, min(35.0, logit)))))
+        return probabilities
+
+
+def _train_matrix(rows: Sequence[PredictionRow],
+                  feature_names: tuple[str, ...],
+                  ) -> tuple[list[list[float]], list[float], list[float], list[float]]:
+    columns: list[list[float]] = []
+    medians, means, scales = [], [], []
+    for name in feature_names:
+        present = sorted(row.features[name] for row in rows
+                         if row.features.get(name) is not None)
+        median = present[len(present) // 2] if present else 0.0
+        filled = [row.features[name] if row.features.get(name) is not None
+                  else median for row in rows]
+        mean = sum(filled) / len(filled)
+        variance = sum((value - mean) ** 2 for value in filled) / len(filled)
+        scale = math.sqrt(variance) or 1.0
+        medians.append(median)
+        means.append(mean)
+        scales.append(scale)
+        columns.append([(value - mean) / scale for value in filled])
+    matrix = [[columns[j][i] for j in range(len(feature_names))]
+              for i in range(len(rows))]
+    return matrix, medians, means, scales
+
+
+def train_logistic(rows: Sequence[PredictionRow], labels: Sequence[int], *,
+                   feature_names: tuple[str, ...] = FEATURE_NAMES,
+                   l2: float = 1.0, learning_rate: float = 0.5,
+                   iterations: int = 600) -> LogisticModel:
+    """Train on labelled training rows only.  Deterministic."""
+    if len(rows) != len(labels) or not rows:
+        raise ValueError("rows/labels must be non-empty and equal length")
+    positives = sum(labels)
+    if positives == 0 or positives == len(labels):
+        raise ValueError("cannot train logistic regression on a single class")
+    matrix, medians, means, scales = _train_matrix(rows, feature_names)
+
     try:
-        from sklearn.impute import SimpleImputer
         from sklearn.linear_model import LogisticRegression
-        from sklearn.pipeline import Pipeline
-        from sklearn.preprocessing import StandardScaler
-    except ImportError as exc:  # pragma: no cover - depends on environment
-        raise MissingDependencyError(
-            "scikit-learn is required for the logistic-regression adapter but "
-            "is not installed in this environment. Install it in the project "
-            "virtual environment (e.g. `pip install scikit-learn`) after the "
-            "data gate passes; the stdlib baseline/metrics need no dependency."
-        ) from exc
-    return Pipeline(
-        steps=[
-            ("imputer", SimpleImputer(strategy="median")),
-            ("scaler", StandardScaler()),
-            (
-                "logistic_regression",
-                LogisticRegression(C=C, max_iter=max_iter, class_weight=class_weight),
-            ),
-        ]
+    except ImportError:
+        LogisticRegression = None  # type: ignore[assignment]
+
+    if LogisticRegression is not None:
+        classifier = LogisticRegression(
+            C=1.0 / l2, class_weight="balanced", max_iter=1000,
+            solver="lbfgs")
+        classifier.fit(matrix, list(labels))
+        return LogisticModel(
+            backend="sklearn_logistic_regression",
+            feature_names=feature_names, medians=medians, means=means,
+            scales=scales,
+            weights=[float(w) for w in classifier.coef_[0]],
+            intercept=float(classifier.intercept_[0]),
+        )
+
+    # Numpy backend: class-weighted logistic loss + L2, full-batch GD.
+    import numpy as np
+
+    x = np.asarray(matrix, dtype=float)
+    y = np.asarray(labels, dtype=float)
+    weights = np.zeros(x.shape[1], dtype=float)
+    intercept = 0.0
+    pos_weight = len(labels) / (2.0 * positives)
+    neg_weight = len(labels) / (2.0 * (len(labels) - positives))
+    sample_weight = np.where(y == 1, pos_weight, neg_weight)
+    for _ in range(iterations):
+        logits = x @ weights + intercept
+        probs = 1.0 / (1.0 + np.exp(-np.clip(logits, -35, 35)))
+        errors = (probs - y) * sample_weight
+        grad_w = x.T @ errors / len(labels) + (l2 / len(labels)) * weights
+        grad_b = float(errors.mean())
+        weights -= learning_rate * grad_w
+        intercept -= learning_rate * grad_b
+    return LogisticModel(
+        backend="numpy_logistic_regression",
+        feature_names=feature_names, medians=medians, means=means,
+        scales=scales, weights=[float(w) for w in weights],
+        intercept=float(intercept),
     )
-
-
-def training_matrix_and_labels(
-    examples: Sequence[PredictionExample], feature_names: Sequence[str]
-) -> tuple[list[list[float | None]], list[int]]:
-    """Assemble (X, y) from labelled examples with feature rows.
-
-    Unlabelled examples and examples without feature rows raise instead of
-    being silently dropped, so the fitted set always matches the gated set.
-    """
-
-    rows = []
-    labels: list[int] = []
-    for example in examples:
-        if example.label is None:
-            raise ValueError(
-                f"unlabelled example {example.station_id!r} at "
-                f"{example.issue_time.isoformat()} cannot enter training"
-            )
-        if example.feature_row is None:
-            raise ValueError(
-                f"example {example.station_id!r} at {example.issue_time.isoformat()} "
-                "has no feature_row"
-            )
-        rows.append(example.feature_row)
-        labels.append(example.label)
-    return rows_to_matrix(rows, feature_names), labels

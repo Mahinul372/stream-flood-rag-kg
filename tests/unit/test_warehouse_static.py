@@ -1,8 +1,9 @@
 """Static tests for the warehouse slice (migrations + dbt artifacts).
 
-PostgreSQL/dbt are unavailable in the audit VM, so these verify required
-objects/constraints and the audit's honesty rules textually. They do not
-claim the SQL has been executed.
+PostgreSQL/dbt are unavailable in the VM (service integration
+unverified), so these verify required Severn objects/constraints and
+the audit's honesty rules textually. They do not claim the SQL has
+been executed.
 """
 
 from __future__ import annotations
@@ -50,7 +51,7 @@ class MigrationStaticTests(unittest.TestCase):
             "bronze.sources", "bronze.ingestion_batches",
             "bronze.river_observations_raw", "bronze.rainfall_raw",
             "bronze.flood_reports_raw", "bronze.station_snapshots_raw",
-            "silver.stations", "silver.danger_level_history",
+            "silver.stations", "silver.threshold_history",
             "silver.river_observations", "silver.rainfall_observations",
             "silver.flood_reports",
             "gold.station_daily_summary", "gold.document_chunks",
@@ -77,12 +78,18 @@ class MigrationStaticTests(unittest.TestCase):
             "accumulation_mm >= 0", "rate_mm_per_hr >= 0",  # non-negative rainfall
             "period_end > period_start",                    # timestamp check
             "available_at >= period_end",                   # latency check
-            "'mmsl', 'mpwd', 'unknown'",                    # datum domain
-            "is_label_grade", "effective_from",             # danger-level history
+            "'maod', 'station_datum', 'unknown'",           # datum domain
+            "threshold_type in ('bankfull', 'qmed', 'q05')",  # threshold history
+            "threshold_flow_m3s > 0",
+            "is_label_grade", "effective_from",
+            "above_bankfull", "above_qmed",                 # exceedance flags
+            "is_tidal", "in_prediction_scope",              # tidal scope
+            "water_day",                                    # source day label
             "missing_at_source",                            # missing stays missing
             "timezone_confirmed", "observed_at_original",   # timezone honesty
             "matching_method",                              # rainfall match method
-            "relevance_evidence",                           # derived Jamuna relevance
+            "relevance_evidence",                           # derived Severn relevance
+            "severn_relevance",
         ):
             self.assertIn(token, self.sql_lower, token)
 
@@ -96,8 +103,10 @@ class MigrationStaticTests(unittest.TestCase):
     def test_gold_chunks_predictions_rag(self) -> None:
         for token in ("vector(384)", "embedding_model", "citation_source_org",
                       "citation_url", "feature_cutoff_at <= issue_at",
-                      "target_at = issue_at + interval '24 hours'",
-                      "probability_danger_exceeded >= 0",
+                      "target_water_day = issue_water_day + 1",
+                      "next_water_day_bankfull_exceedance",
+                      "next_water_day_qmed_exceedance",
+                      "probability_exceedance >= 0",
                       "'vector_rag'", "'hybrid_graph_rag'",
                       "jsonb_array_length(citations) > 0"):
             self.assertIn(token, self.sql_lower, token)
@@ -112,17 +121,19 @@ class MigrationStaticTests(unittest.TestCase):
     def test_leakage_and_synthetic_guards_in_gold(self) -> None:
         gold = self.migrations["004_gold.sql"].lower()
         self.assertIn("available_at <= o.observed_at", gold)
-        self.assertIn("interval '24 hours'", gold)
+        self.assertIn("f.water_day = o.water_day + 1", gold)
+        self.assertIn("label_next_water_day_bankfull_exceeded", gold)
+        self.assertIn("label_next_water_day_qmed_exceeded", gold)
         self.assertIn("ingestion_mode <> 'synthetic_test'", gold)
 
     def test_no_seed_data_or_invented_facts(self) -> None:
         # No INSERT anywhere in migrations: no seeded stations/coords/history.
         self.assertNotRegex(self.sql_lower, r"\binsert\s+into\b")
-        # No audited station id/name or danger level baked in as seed data.
-        for station_id in ("SW46.9R", "SW46.9L", "SW15J", "SW49A", "SW50.6"):
-            self.assertNotIn(station_id, self.sql)
-        # No guessed FFWC (or any) endpoint path.
-        self.assertNotIn("api.ffwc", self.sql_lower)
+        # No audited station name or threshold value baked in as seed
+        # data: thresholds enter dated, with provenance, at ingest.
+        for seed in ("341.471", "bankfull 420", "460"):
+            self.assertNotIn(seed, self.sql)
+        # No endpoint URL baked into migrations.
         self.assertNotRegex(self.sql_lower, r"https?://")
 
 
@@ -182,7 +193,8 @@ class DbtStaticTests(unittest.TestCase):
             "assert_observation_timestamps_sane.sql",
             "assert_referential_integrity.sql",
             "assert_no_synthetic_rows_in_gold.sql",
-            "assert_label_grade_danger_levels_are_dated.sql",
+            "assert_label_grade_thresholds_are_dated.sql",
+            "assert_tidal_stations_out_of_prediction_scope.sql",
             "assert_relevant_reports_have_evidence.sql",
         }
         self.assertTrue(expected.issubset(self.singular.keys()))
@@ -192,10 +204,15 @@ class DbtStaticTests(unittest.TestCase):
                       "synthetic_test"):
             self.assertIn(token, joined, token)
 
+    def test_threshold_history_model_expands_threshold_types(self) -> None:
+        model = self.models["silver/threshold_history.sql"]
+        for token in ("'bankfull'", "'qmed'", "'q05'", "threshold_flow_m3s",
+                      "false as is_label_grade"):
+            self.assertIn(token, model, token)
+
     def test_no_guessed_endpoint_in_dbt_artifacts(self) -> None:
         everything = "\n".join([*self.models.values(), self.schema_yml,
                                 self.sources_yml, self.project])
-        self.assertNotIn("api.ffwc", everything.lower())
         self.assertNotRegex(everything.lower(), r"https?://")
 
 
@@ -233,10 +250,20 @@ class ValidationHelperTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validation.validate_observation_times(
                 now.replace(tzinfo=None), now, "historical_replay")
-        self.assertIsNone(validation.above_danger_level(2.0, 1.0, "unknown", "unknown"))
-        self.assertIsNone(validation.above_danger_level(2.0, 1.0, "mMSL", "mPWD"))
-        self.assertTrue(validation.above_danger_level(2.0, 1.0, "mMSL", "mMSL"))
-        self.assertIsNone(validation.above_danger_level(None, 1.0, "mMSL", "mMSL"))
+        self.assertIsNone(validation.above_threshold(None, 100.0))
+        self.assertIsNone(validation.above_threshold(100.0, None))
+        self.assertTrue(validation.above_threshold(100.0, 100.0))
+        self.assertFalse(validation.above_threshold(99.0, 100.0))
+        self.assertEqual(-10.0, validation.margin_to_threshold_m3s(110.0, 100.0))
+        validation.validate_threshold("bankfull", 100.0)
+        with self.assertRaises(ValueError):
+            validation.validate_threshold("bankfull", 0)
+        with self.assertRaises(ValueError):
+            validation.validate_threshold("unknown_type", 100.0)
+        # Tidal or unclassified stations are out of prediction scope.
+        self.assertTrue(validation.in_prediction_scope(False))
+        self.assertFalse(validation.in_prediction_scope(True))
+        self.assertFalse(validation.in_prediction_scope(None))
 
 
 if __name__ == "__main__":

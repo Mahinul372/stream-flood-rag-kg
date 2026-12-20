@@ -3,10 +3,12 @@ version: 2
 sources:
   - name: bronze
     description: >
-      Raw payloads written by producers. No FFWC endpoint/payload schema is
-      assumed (registration-gated); generic *_raw columns are populated by a
-      parser written only after the registered schema is obtained.
-      Freshness checks are intentionally absent: source cadence is unverified.
+      Raw Severn payloads written by producers. EA sources are Open
+      Government Licence data; raw NRFA data is restricted and stays in
+      the local cache (only derived thresholds/catchment values are
+      loaded, with citation). Generic *_raw columns are populated by
+      parsers from audited source fields only. Freshness checks are
+      intentionally absent until source cadence is recorded per feed.
     schema: bronze
     tables:
       - name: sources
@@ -35,6 +37,10 @@ sources:
         columns:
           - name: run_id
             tests: [unique, not_null]
+          - name: task
+            tests:
+              - accepted_values:
+                  values: ['next_water_day_bankfull_exceedance', 'next_water_day_qmed_exceedance']
           - name: data_mode
             tests:
               - accepted_values:
@@ -43,7 +49,7 @@ sources:
         columns:
           - name: prediction_id
             tests: [unique, not_null]
-          - name: probability_danger_exceeded
+          - name: probability_exceedance
             tests:
               - within_range: {min_value: 0, max_value: 1}
       - name: rag_evaluation_results

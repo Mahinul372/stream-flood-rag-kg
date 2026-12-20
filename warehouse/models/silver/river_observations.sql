@@ -1,7 +1,8 @@
 {{ config(unique_key=['source_id', 'source_record_id']) }}
--- Cleaned river observations. Rows without a station id or a parsed
--- observation timestamp cannot enter silver (timezone must be confirmed
--- before source_observed_at is populated by the parser).
+-- Cleaned Severn river observations. Rows without a station id or a
+-- parsed observation timestamp cannot enter silver. Threshold columns
+-- stay NULL here: joining the threshold in force is the labelling
+-- step against silver.threshold_history, not a staging guess.
 select
     source_id,
     source_record_id,
@@ -11,15 +12,16 @@ select
     observed_at_raw as observed_at_original,
     null::text as source_timezone,
     false as timezone_confirmed,
+    water_day,
+    flow_m3s,
     water_level_m,
     datum,
-    danger_level_m as danger_level_m_at_observation,
-    datum as danger_level_datum,
-    null::numeric(8, 3) as trend_3h_m,
-    null::numeric(8, 3) as change_24h_m,
+    null::numeric(10, 3) as bankfull_flow_m3s_at_observation,
+    null::numeric(10, 3) as qmed_flow_m3s_at_observation,
+    null::numeric(10, 3) as q05_flow_m3s_at_observation,
     case
-        when water_level_m is null then 'missing_at_source'
-        when datum = 'unknown' then 'datum_unverified'
+        when flow_m3s is null and water_level_m is null then 'missing_at_source'
+        when water_level_m is not null and datum = 'unknown' then 'datum_unverified'
         else 'ok'
     end as quality_flag,
     ingestion_mode,

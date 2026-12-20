@@ -1,8 +1,8 @@
 """Dashboard state/view-model tests.
 
 All records below are SYNTHETIC UNIT-TEST FIXTURES ONLY. They are not
-FFWC/NASA/ReliefWeb data, not real stations/observations, and must
-never be presented as such.
+EA/NRFA data, not real stations/observations, and must never be
+presented as such.
 """
 
 import sys
@@ -25,9 +25,11 @@ from dashboard.view_models import (
     build_prediction_view,
     build_rag_evidence_view,
     build_rainfall_view,
-    build_station_danger_view,
+    DEFAULT_STATION_NAME,
+    STUDY_REACH,
+    build_station_threshold_view,
     empty_dashboard_state,
-    sort_station_danger_views,
+    sort_station_threshold_views,
 )
 
 NOW = datetime(2026, 12, 20, 12, 0, tzinfo=timezone.utc)  # unit-test clock
@@ -38,14 +40,17 @@ def synthetic_station(**overrides):
     record = {
         "station_id": "SYNTHETIC-UNIT-TEST-1",
         "station_name": "Synthetic unit-test station",
-        "water_level_m": 10.0,
-        "danger_level_m": 12.0,
-        "datum": "mMSL",
+        "flow_m3s": 100.0,
+        "water_level_m": 2.0,
+        "datum": "station_datum",
+        "bankfull_flow_m3s": 200.0,
+        "qmed_flow_m3s": 150.0,
+        "q05_flow_m3s": 90.0,
         "mode": "historical_replay",
         "observed_at": NOW - timedelta(days=30),
         "ingested_at": NOW - timedelta(minutes=5),
     }
-    record.update(overrides)
+    record |= overrides
     return record
 
 
@@ -141,52 +146,54 @@ class FreshnessClassificationTests(unittest.TestCase):
 
 
 class ViewModelTests(unittest.TestCase):
-    def test_station_below_danger_with_margin(self):
-        view = build_station_danger_view(synthetic_station(), now=NOW)
-        self.assertEqual(view.status, "below_danger")
-        self.assertEqual(view.margin_m, 2.0)
+    def test_station_below_bankfull_with_margin(self):
+        view = build_station_threshold_view(synthetic_station(), now=NOW)
+        self.assertEqual(view.status, "below_bankfull")
+        self.assertEqual(view.margin_to_bankfull_m3s, 100.0)
+        self.assertEqual(view.flow_to_bankfull_ratio, 0.5)
+        self.assertEqual(view.qmed_flow_m3s, 150.0)
         self.assertEqual(view.freshness.status, FreshnessStatus.HISTORICAL_REPLAY)
 
-    def test_station_above_danger(self):
-        view = build_station_danger_view(
-            synthetic_station(water_level_m=12.5), now=NOW,
+    def test_station_above_bankfull(self):
+        view = build_station_threshold_view(
+            synthetic_station(flow_m3s=250.0), now=NOW,
         )
-        self.assertEqual(view.status, "above_danger")
-        self.assertEqual(view.margin_m, -0.5)
+        self.assertEqual(view.status, "above_bankfull")
+        self.assertEqual(view.margin_to_bankfull_m3s, -50.0)
 
-    def test_missing_water_level_is_unknown_never_zero(self):
-        view = build_station_danger_view(
-            synthetic_station(water_level_m=None), now=NOW,
+    def test_missing_flow_is_unknown_never_zero(self):
+        view = build_station_threshold_view(
+            synthetic_station(flow_m3s=None), now=NOW,
         )
         self.assertEqual(view.status, "unknown")
-        self.assertIsNone(view.water_level_m)
-        self.assertIsNone(view.margin_m)
+        self.assertIsNone(view.flow_m3s)
+        self.assertIsNone(view.margin_to_bankfull_m3s)
 
-    def test_datum_mismatch_refuses_comparison(self):
-        view = build_station_danger_view(
-            synthetic_station(water_level_datum="mMSL", danger_level_datum="mPWD"),
-            now=NOW,
+    def test_level_only_record_refuses_flow_comparison(self):
+        # A level (m) is never compared against a flow threshold (m3/s).
+        view = build_station_threshold_view(
+            synthetic_station(flow_m3s=None, water_level_m=9.9), now=NOW,
         )
         self.assertEqual(view.status, "unknown")
-        self.assertIsNone(view.margin_m)
-        self.assertTrue(any("Datum mismatch" in w for w in view.warnings))
+        self.assertIsNone(view.margin_to_bankfull_m3s)
+        self.assertTrue(any("Flow missing" in w for w in view.warnings))
 
     def test_sort_most_urgent_first_unknown_last(self):
         views = [
-            build_station_danger_view(synthetic_station(station_id="SYN-A"), now=NOW),
-            build_station_danger_view(
-                synthetic_station(station_id="SYN-B", water_level_m=13.0), now=NOW),
-            build_station_danger_view(
-                synthetic_station(station_id="SYN-C", water_level_m=None), now=NOW),
+            build_station_threshold_view(synthetic_station(station_id="SYN-A"), now=NOW),
+            build_station_threshold_view(
+                synthetic_station(station_id="SYN-B", flow_m3s=300.0), now=NOW),
+            build_station_threshold_view(
+                synthetic_station(station_id="SYN-C", flow_m3s=None), now=NOW),
         ]
-        ordered = [v.station_id for v in sort_station_danger_views(views)]
+        ordered = [v.station_id for v in sort_station_threshold_views(views)]
         self.assertEqual(ordered, ["SYN-B", "SYN-A", "SYN-C"])
 
     def test_rainfall_unavailable_by_default(self):
         view = build_rainfall_view(now=NOW)
         self.assertFalse(view.available)
         self.assertIsNone(view.accumulation_mm)
-        self.assertIn("Earthdata", view.reason)
+        self.assertIn("EA rain gauges", view.reason)
 
     def test_rainfall_synthetic_fixture(self):
         # Synthetic unit-test fixture only.
@@ -208,6 +215,8 @@ class ViewModelTests(unittest.TestCase):
         )
         self.assertFalse(view.available)
         self.assertIsNone(view.probability)
+        self.assertEqual(view.task, "next_water_day_bankfull_exceedance")
+        self.assertEqual(view.station_name, DEFAULT_STATION_NAME)
 
     def test_prediction_ungated_requires_valid_probability(self):
         self.assertFalse(build_prediction_view({"probability": 1.5}, gated=False).available)
@@ -253,7 +262,12 @@ class ViewModelTests(unittest.TestCase):
         self.assertFalse(state.prediction.available)
         self.assertEqual(state.rag.status, "unavailable")
         self.assertTrue(state.blockers)
-        self.assertTrue(all(b.status in ("blocked", "unknown") for b in state.blockers))
+        self.assertTrue(all(
+            b.status in ("available", "restricted", "optional", "pending", "unknown")
+            for b in state.blockers))
+        self.assertEqual(state.default_station_name, "Bewdley")
+        self.assertIn("Montford", state.study_reach)
+        self.assertIn("Haw Bridge", STUDY_REACH)
 
     def test_overall_freshness_is_least_live_claim(self):
         live = synthetic_station(

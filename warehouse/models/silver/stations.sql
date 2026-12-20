@@ -1,6 +1,10 @@
 {{ config(unique_key='station_id') }}
--- Latest snapshot identity per station. Coordinates stay NULL until a
--- verified, provenanced coordinate source is reconciled by station id.
+-- Latest snapshot identity per Severn station. Coordinates enter only
+-- from the provenanced snapshot record itself. Prediction scope is
+-- the non-tidal Montford to Haw Bridge reach: tidal stations (the
+-- Gloucester-Sharpness reach) are flagged out of scope here, and a
+-- station whose tidal status is unknown stays out of scope until
+-- classified.
 with ranked as (
     select
         *,
@@ -17,14 +21,17 @@ select
     station_id,
     station_name,
     river_name,
-    null::text as division,
-    district,
-    upazila,
-    null::text as union_name,
-    null::double precision as latitude,
-    null::double precision as longitude,
-    null::text as coordinate_source_id,
-    null::text as coordinate_evidence,
+    catchment,
+    flood_area_id,
+    flood_area_name,
+    is_tidal,
+    (is_tidal is false) as in_prediction_scope,
+    latitude,
+    longitude,
+    case when latitude is not null then source_id end as coordinate_source_id,
+    case when latitude is not null
+         then 'station snapshot record ' || bronze_record_id::text
+    end as coordinate_evidence,
     null::timestamptz as coordinate_verified_at,
     source_id,
     first_seen_at,
