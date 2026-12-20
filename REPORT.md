@@ -9,8 +9,8 @@ Bridge; tidal Gloucester-Sharpness excluded from prediction.
 
 An end-to-end streaming data-engineering and Hybrid Graph-RAG system
 for evidence-grounded Severn flood intelligence, built on audited
-open data: EA real-time flood monitoring (22 stations, 20 active; 82
-flood areas; Open Government Licence), the EA Hydrology archive
+open data: EA real-time flood monitoring (22 stations, 20 active; 64
+flood areas (exact riverOrSea=River Severn); Open Government Licence), the EA Hydrology archive
 (Bewdley flow 1921–2026, level 1970–2026; OGL), NRFA flow thresholds
 and catchment rainfall (derived values only; raw redistribution
 restricted), and EA Historic Flood Warnings 2006–2026 (OGL) as the

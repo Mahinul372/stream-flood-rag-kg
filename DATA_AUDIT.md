@@ -16,8 +16,8 @@ because Docker is unavailable in the VM.
 
 1. **EA real-time flood monitoring is the live observation source
    (Open Government Licence).** The audit found 22 Severn stations
-   listed, 20 active, Bewdley station reference 2001, and 82 flood
-   areas.
+   listed, 20 active, Bewdley station reference 2001, and 64 flood
+   areas (exact riverOrSea=River Severn).
 2. **EA Hydrology is the historical archive (OGL).** At Bewdley the
    flow record spans 1921–2026 and the level record 1970–2026, which
    supports chronological training/evaluation and historical replay
