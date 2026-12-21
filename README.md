@@ -1,7 +1,7 @@
 # An End-to-End Streaming Data Engineering and Hybrid Graph-RAG Framework for Evidence-Grounded River Flood Intelligence
 
-This project demonstrates how modern **data engineering and artificial
-intelligence work together as one system**: live environmental data is
+This project demonstrates how modern **Data Engineering and Artificial
+Intelligence work together as one system**: live environmental data is
 ingested, validated, streamed, modelled and stored through a production-style
 data pipeline, and that engineered data foundation then powers two AI
 capabilities — machine-learning flood prediction and evidence-grounded
