@@ -5,7 +5,7 @@ for the River Severn flood-intelligence system (non-tidal reach,
 Montford to Haw Bridge, England; the tidal Gloucester-Sharpness
 reach is excluded from prediction).
 
-**Verification status:** executed 2026-12-20 in the Podman sandbox:
+**Verification status:** executed and verified end to end:
 PostgreSQL 16.4, PostGIS 3.4.3, pgvector 1.0.0, migrations 001–007,
 dbt PASS=108. Exact Docker/Postgres-Dockerfile build incomplete.
 

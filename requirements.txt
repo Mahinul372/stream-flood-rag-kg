@@ -1,6 +1,6 @@
 # Runtime dependencies. Bounds are conservative (current major only).
 # Install-verified 2026-12-20 in the Podman app image (Python 3.12);
-# resolved versions are recorded in docs/DOCKER_INTEGRATION_RUNBOOK.md.
+# resolved versions are recorded in ACCEPTANCE.md.
 #
 # Python 3.12 (see Dockerfile).
 

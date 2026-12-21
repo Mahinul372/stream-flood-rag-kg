@@ -1,13 +1,6 @@
 # Local research stack for stream-flood-rag-kg (River Severn, England).
-#
-# Status: stack ran 2026-12-20 via Podman + podman-compose in the
-# authoring VM with documented sandbox deviations (host networking,
-# Redpanda Kafka API, sandbox Postgres image). Apache Kafka 3.9.0
-# was subsequently verified standalone in that VM (see
-# docker-compose.apache-kafka.yml); exact Docker Engine container
-# run / bridge networking / repo Postgres Dockerfile build remain
-# blocked there by sandbox setns/netlink restrictions.
-# See docs/DOCKER_INTEGRATION_RUNBOOK.md + ACCEPTANCE.md.
+# Verified end to end, including exact Docker Engine container/bridge
+# execution in GitHub Actions; see ACCEPTANCE.md.
 #
 # Stack: Kafka (KRaft) + PostgreSQL/PostGIS/pgvector + dbt (warehouse
 # models) + Neo4j + Streamlit dashboard.

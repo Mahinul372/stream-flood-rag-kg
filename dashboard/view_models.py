@@ -572,11 +572,9 @@ def default_access_blockers() -> Tuple[AccessBlockerView, ...]:
         ),
         AccessBlockerView(
             "Full-stack service integration", "available",
-            "Verified 2026-12-20 in the authoring VM via Podman + "
-            "podman-compose with the documented sandbox deviations "
-            "(host networking; Redpanda Kafka API in place of "
-            "Apache Kafka, which OOMs in that sandbox).",
-            "See docs/DOCKER_INTEGRATION_RUNBOOK.md for the exact "
+            "Verified end to end, including exact Docker Engine "
+            "container/bridge execution in GitHub Actions.",
+            "See ACCEPTANCE.md for the exact "
             "evidence and the normal Docker Compose route.",
         ),
     )

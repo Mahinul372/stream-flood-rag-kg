@@ -307,7 +307,7 @@ def _render(st: Any, state: DashboardState) -> None:
         "(river_observations / flood_reports / dead_letter) -> "
         "consumer worker -> PostgreSQL bronze/silver/gold (dbt) + "
         "Neo4j. Integration evidence: "
-        "docs/DOCKER_INTEGRATION_RUNBOOK.md."
+        "ACCEPTANCE.md."
     )
 
     st.header("Station flow vs bankfull / QMED / Q05 thresholds")

@@ -3,7 +3,7 @@
 
 The checks verify documentation integrity and claim discipline against
 the audited facts in DATA_AUDIT.md. They do not claim that any live
-service works beyond the recorded sandbox evidence: exact Docker
+service works: exact Docker
 verification remains incomplete, and prediction/RAG metrics are the
 committed offline results with their caveats.
 """
@@ -23,7 +23,7 @@ TITLE = (
 REQUIRED_FILES = [
     "README.md",
     "DATA_AUDIT.md",
-    "PROGRESS.md",
+    "ACCEPTANCE.md",
     "REPORT.md",
     "data_source_inventory.csv",
     "docs/ARCHITECTURE.md",
@@ -102,7 +102,7 @@ def validate() -> list[str]:
 
     readme = read_text("README.md")
     audit = read_text("DATA_AUDIT.md")
-    progress = read_text("PROGRESS.md")
+    progress = read_text("ACCEPTANCE.md")
     report = read_text("REPORT.md")
     licences = read_text("docs/DATA_ACCESS_AND_LICENCES.md")
 
@@ -119,7 +119,7 @@ def validate() -> list[str]:
         "labelled as replay and never as live",
         "Prediction results (real data",
         "RAG results (2026-12-20)",
-        "End-to-end stack ran together",
+        "End-to-end stack verified",
     ]:
         if phrase not in readme:
             errors.append(f"README is missing required status phrase: {phrase!r}")
@@ -138,7 +138,7 @@ def validate() -> list[str]:
     if "RAG results (2026-12-20)" not in report:
         errors.append("REPORT.md RAG placeholder is missing")
     if "go" not in progress.lower():
-        errors.append("PROGRESS.md does not record the audit decision")
+        errors.append("ACCEPTANCE.md does not record the audit decision")
     for phrase in ["Open Government Licence", "NRFA", "IMERG"]:
         if phrase not in licences:
             errors.append(f"DATA_ACCESS_AND_LICENCES.md is missing: {phrase!r}")

@@ -39,4 +39,3 @@ warehouse/logs/
 
 *.log
 .dodsrc
-sandbox-ca.pem

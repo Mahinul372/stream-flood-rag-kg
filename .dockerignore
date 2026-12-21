@@ -20,4 +20,3 @@ nrfa_raw/
 raw_nrfa/
 data/processed/*.csv
 warehouse/target/
-sandbox-ca.pem

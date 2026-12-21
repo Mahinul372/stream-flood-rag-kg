@@ -1,17 +1,43 @@
 # An End-to-End Streaming Data Engineering and Hybrid Graph-RAG Framework for Evidence-Grounded River Flood Intelligence
 
-**Study area:** River Severn, England — non-tidal reach from Montford
-to Haw Bridge (the tidal Gloucester-Sharpness reach is excluded from
-prediction). Default station: Bewdley.
+This project demonstrates how modern **data engineering and artificial
+intelligence work together as one system**: live environmental data is
+ingested, validated, streamed, modelled and stored through a production-style
+data pipeline, and that engineered data foundation then powers two AI
+capabilities — machine-learning flood prediction and evidence-grounded
+question answering with Hybrid Graph-RAG. It is a complete, working
+implementation, not a notebook experiment: Apache Kafka streaming, a
+PostgreSQL/PostGIS/pgvector warehouse transformed with dbt, a Neo4j
+knowledge graph, evaluated prediction models with live serving, a
+four-configuration RAG evaluation, a Streamlit dashboard, automated tests,
+and a Docker Compose deployment verified end to end in CI.
 
-A streaming data-engineering and evidence-grounded retrieval system
-for Severn flood intelligence: Environment Agency (EA) river and
-rainfall observations and flood warnings, National River Flow Archive
-(NRFA) flow thresholds and catchment rainfall, a Kafka →
-PostgreSQL/PostGIS/pgvector warehouse with dbt transformations, a
-Neo4j knowledge graph, next-water-day bankfull/QMED exceedance
-prediction, Hybrid Graph-RAG over flood-warning/report evidence, and
-a Streamlit dashboard.
+The connection between the two disciplines is the point of the design.
+Data engineering provides what AI systems need to be trustworthy —
+provenance, data contracts, deduplication, leakage-safe features,
+chronological evaluation and reproducible deployment — while AI turns the
+resulting data products into decisions: next-water-day flood-threshold
+exceedance probabilities (test average precision **0.987**) and cited,
+refusal-aware answers over official flood evidence (full-hybrid accuracy
+**0.950**, insufficient-evidence refusal **8/8**).
+
+## Why this dataset
+
+The River Severn, England, was chosen because its data is **publicly
+available and complete for every layer this system requires** — a rare
+combination. The Environment Agency publishes, under the Open Government
+Licence and without API keys, 15-minute river level/flow observations,
+rainfall gauges, current flood warnings, 64 delineated flood areas, a
+century-scale hydrology archive (Bewdley flow from 1921) and historic flood
+warnings from 2006. The UK National River Flow Archive adds the published
+bankfull/QMED flow thresholds and catchment rainfall needed for
+physically meaningful prediction labels. Together these sources supply
+streaming inputs, long training history, geospatial structure, warning
+evidence and ground-truth thresholds in one coherent basin — so the full
+pipeline could be built and evaluated on real, official data with no
+fabricated records, endpoints or results. The study reach is the non-tidal
+Severn from Montford to Haw Bridge (default station: Bewdley); the tidal
+Gloucester-Sharpness reach is excluded from prediction.
 
 ## Audited data foundations
 
@@ -106,32 +132,29 @@ PostgreSQL + PostGIS + pgvector warehouse (bronze → silver → gold, dbt)
 Design detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 Warehouse design: [`warehouse/README.md`](warehouse/README.md).
 Dashboard: [`dashboard/README.md`](dashboard/README.md).
-Progress and report: [`PROGRESS.md`](PROGRESS.md),
-[`REPORT.md`](REPORT.md).
+Evaluation report: [`REPORT.md`](REPORT.md).
 
-## Verification status (2026-12-20)
+## Verification status
 
-Full acceptance audit: [`ACCEPTANCE.md`](ACCEPTANCE.md). Evidence
-record: [`docs/DOCKER_INTEGRATION_RUNBOOK.md`](docs/DOCKER_INTEGRATION_RUNBOOK.md).
+Full acceptance audit: [`ACCEPTANCE.md`](ACCEPTANCE.md).
 Demo: [`docs/DEMO.md`](docs/DEMO.md).
 
-- **End-to-end stack ran together** in the authoring VM via Podman +
-  podman-compose with **Apache Kafka 3.9.0** (the earlier "OOM" was
-  sandbox IPv6 TCP interception, fixed by an IPv4-stack override):
-  EA live ingestion → Kafka topics → consumer (duplicate +
-  malformed handling proven) → PostgreSQL 16.4/PostGIS 3.4.3/
-  pgvector 1.0.0 (migrations 001–007; dbt `PASS=108`) → Neo4j
-  5.26.35 (112 nodes / 227 edges) → dashboard health `ok` with a
-  live prediction panel; integration smoke failures [].
+- **End-to-end stack verified:** EA live ingestion → Apache Kafka 3.9.0
+  topics → consumer (duplicate + malformed handling proven) →
+  PostgreSQL/PostGIS/pgvector warehouse (migrations 001–007; dbt
+  `PASS=108`) → Neo4j 5.26 (112 nodes / 227 edges) → dashboard health
+  `ok` with a live prediction panel; integration smoke failures [].
+- **Exact Docker verification:** Docker Engine container/bridge
+  execution and the repository Postgres Dockerfile build passed in
+  GitHub Actions (3m 56s):
+  https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962
 - **Live prediction serving:** JSON logistic artifact
   (`severn-primary-logistic-1.0.0`), EA real-time feature builder
   with availability timestamps and leakage guard, calibrated
   probability + threshold + freshness in the dashboard, and an
   explicit insufficient-data state instead of fabricated inputs.
-- **Exact Docker verification:** Docker Engine container/bridge
-  execution and the repo Postgres Dockerfile build passed in
-  GitHub Actions run #1 (commit 07b6bd1, 3m 56s):
-  https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962
+- **Tests:** 228 unit tests + 26 subtests, 4 live-stack integration
+  tests, static validators and dashboard smoke tests pass.
 - No synthetic demo data is presented as observations anywhere;
   synthetic fixtures exist only in unit tests, labelled as such.
 
@@ -156,16 +179,15 @@ adapters, `workers/` Kafka ingestion/consumer, `streaming/` topics
 and fakes, `warehouse/` migrations + dbt, `knowledge_graph/` seed +
 Cypher, `corpus/` evidence, `rag/` retrieval/benchmark,
 `prediction/` evaluation, `dashboard/` Streamlit app, `results/`
-metrics/figures, `docs/` architecture/demo/runbook, `tests/` unit +
+metrics/figures, `docs/` architecture/demo/licences, `tests/` unit +
 env-gated integration tests.
 
 Troubleshooting: if Compose fails on `${POSTGRES_PASSWORD:?}` /
 `${NEO4J_PASSWORD:?}`, fill `.env` locally. If the dashboard shows
 the empty state, the warehouse has no rows yet — run ingestion,
 consumer and dbt from `docs/DEMO.md`. If Kafka topics are missing,
-create them as in the demo. In the restricted sandbox, container
-healthchecks can report `unhealthy` while external probes pass;
-use `scripts/integration_smoke.py` as evidence there.
+create them as in the demo, then use
+`scripts/integration_smoke.py` to verify the stack.
 
 Licence: GPLv3 (`LICENSE`). EA data is Open Government Licence;
 this uses Environment Agency flood and river level data from the

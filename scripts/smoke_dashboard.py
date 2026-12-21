@@ -15,7 +15,7 @@ What this verifies, and only this:
    these values are not EA/NRFA data and not model results).
 
 It does NOT verify the live stack; scripts/integration_smoke.py and
-docs/DOCKER_INTEGRATION_RUNBOOK.md carry that evidence.
+ACCEPTANCE.md carry that evidence.
 
 Usage (from the repo root, Streamlit installed)::
 

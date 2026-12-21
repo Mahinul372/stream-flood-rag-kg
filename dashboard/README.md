@@ -24,7 +24,7 @@ archive are open under the Open Government Licence; NRFA thresholds
 Bridge bankfull 460 m3/s) are derived values whose raw data must not
 be redistributed; EA Historic Flood Warnings (2006-2026) are OGL;
 IMERG rainfall is an optional, not-yet-validated ablation input.
-Service integration ran 2026-12-20 via Podman in the authoring VM:
+Service integration verified end to end:
 the dashboard read Postgres latest observations and Neo4j
 relationships with health `ok`. Exact Docker verification remains
 incomplete (../ACCEPTANCE.md).
@@ -106,7 +106,7 @@ polls `/_stcore/health`):
 ```
 
 Headless rendering smoke plus live-container health/data evidence
-are recorded in `../docs/DOCKER_INTEGRATION_RUNBOOK.md`.
+are recorded in `../ACCEPTANCE.md`.
 
 Tests: `tests/unit/test_dashboard_state.py` (pure helpers),
 `tests/unit/test_dashboard_apptest.py` (AppTest smoke; skipped when

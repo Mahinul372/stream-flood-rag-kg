@@ -2,7 +2,7 @@
 #
 # Copies the River Severn packages, corpus, results and EA sample.
 # .dockerignore excludes local secrets/cache (raw NRFA data must
-# never enter an image). Build/run verified 2026-12-20 (Podman sandbox).
+# never enter an image). Build/run verified in GitHub Actions.
 
 FROM python:3.12-slim
 

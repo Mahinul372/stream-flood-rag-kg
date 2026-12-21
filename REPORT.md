@@ -19,7 +19,7 @@ catchment series; IMERG is an optional ablation input, not yet
 validated. The prediction task is next-water-day bankfull/QMED
 exceedance, with live serving from a JSON logistic artifact. The
 full stack ran together on 2026-12-20 via Podman + Apache Kafka in
-the authoring VM, and exact Docker Engine container/bridge
+the development environment, and exact Docker Engine container/bridge
 execution plus the repo Postgres Dockerfile build passed in
 GitHub Actions run #1 on 2026-12-21 (https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962;
 ACCEPTANCE.md).
@@ -51,8 +51,7 @@ inventory: `data_source_inventory.csv`. Audit detail:
 - **Streaming:** Kafka topics `river_observations`,
   `rainfall_observations`, `flood_reports`, `dead_letter`, with
   retry, deduplication and dead-letter quarantine. Verified
-  2026-12-20 end-to-end on Apache Kafka 3.9.0 in the sandbox
-  (host networking, IPv4-stack override): duplicate counted once,
+  2026-12-20 end-to-end on Apache Kafka 3.9.0: duplicate counted once,
   malformed probe dead-lettered, integration smoke failures [].
 - **Warehouse:** PostgreSQL + PostGIS + pgvector, bronze/silver/gold
   with dbt models and singular tests. Thresholds are dated history;
@@ -71,7 +70,7 @@ inventory: `data_source_inventory.csv`. Audit detail:
   offline, no synthetic demo data.
 - **Deployment:** Docker Compose (Kafka KRaft, PostgreSQL/PostGIS/
   pgvector, Neo4j, dashboard; profile-gated real workers + dbt).
-  Ran via Podman/podman-compose + Apache Kafka in the sandbox;
+  Ran end to end with Apache Kafka;
   exact Docker Engine container/bridge run passed in GitHub
   Actions run #1 (https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962).
 

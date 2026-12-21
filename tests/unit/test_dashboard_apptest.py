@@ -8,7 +8,7 @@ snapshot (replayed, never live), and the rainfall/prediction/graph/
 RAG branches against clearly labelled synthetic records.
 
 This verifies dashboard rendering only. Kafka/PostgreSQL/Neo4j/Docker
-integration is unverified here; see docs/DOCKER_INTEGRATION_RUNBOOK.md.
+integration is unverified here; see ACCEPTANCE.md.
 The same checks are runnable standalone via scripts/smoke_dashboard.py.
 """
 
