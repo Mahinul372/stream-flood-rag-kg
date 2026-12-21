@@ -7,7 +7,8 @@ reach is excluded from prediction).
 
 **Verification status:** executed and verified end to end:
 PostgreSQL 16.4, PostGIS 3.4.3, pgvector 1.0.0, migrations 001–007,
-dbt PASS=108. Exact Docker/Postgres-Dockerfile build incomplete.
+dbt PASS=108. Exact Docker/Postgres-Dockerfile build verified in
+GitHub Actions (https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962).
 
 ## Layout
 

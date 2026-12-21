@@ -3,8 +3,7 @@
 
 The checks verify documentation integrity and claim discipline against
 the audited facts in DATA_AUDIT.md. They do not claim that any live
-service works: exact Docker
-verification remains incomplete, and prediction/RAG metrics are the
+service works; prediction/RAG metrics are the
 committed offline results with their caveats.
 """
 

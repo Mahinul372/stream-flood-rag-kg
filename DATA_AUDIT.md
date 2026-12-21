@@ -9,9 +9,10 @@ prediction.
 NRFA flow thresholds and an OGL historic-warning corpus, so the
 streaming, warehouse, prediction and evidence layers can all be built
 on verified sources. Two honest limits stand: raw NRFA data must not
-be redistributed. Full-stack integration ran via Podman in the
-development environment on 2026-12-20; exact Docker
-deployment remains incomplete (ACCEPTANCE.md).
+be redistributed. Full-stack integration is verified end to end,
+including exact Docker Engine container/bridge execution and the
+repository Postgres Dockerfile build in GitHub Actions (https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962;
+ACCEPTANCE.md).
 
 ## Executive summary
 
@@ -39,10 +40,10 @@ deployment remains incomplete (ACCEPTANCE.md).
 6. **Prediction task:** next-water-day bankfull/QMED exceedance at
    non-tidal stations, features restricted to information available
    by issue time, chronological (station-aware) evaluation only.
-7. **Full-stack service integration verified.**
-   Kafka API, PostgreSQL/PostGIS/pgvector, dbt, Neo4j and Streamlit
-   ran together on 2026-12-20 via Podman/host networking/Redpanda;
-   exact Docker/Apache-Kafka verification remains incomplete.
+7. **Full-stack service integration verified.** Apache Kafka,
+   PostgreSQL/PostGIS/pgvector, dbt, Neo4j and Streamlit ran
+   together end to end, and exact Docker Engine container/bridge
+   execution passed in GitHub Actions (https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962).
 
 ## 1. EA real-time flood monitoring
 
@@ -198,13 +199,13 @@ threshold is a fixed 0.5 fallback. See `results/prediction/`.
 45 evidence chunks, 79 structured facts, 112-node/227-edge graph
 seed, 40-question verified benchmark (9 multi-hop,
 8 insufficient-evidence), top-k=5, extractive cited answers.
-Answer accuracy: vector 0.625, vector+SQL 0.725, vector+graph
-0.825, full hybrid 0.925; hybrid precision 0.210, recall 0.738,
-citation correctness 0.385, multi-hop 0.778, mean latency 15.41 ms
-(shared-VM timing, not a serving claim). A generic lexical grounding
-gate now refuses 7 of 8 insufficient-evidence questions in every
-configuration; the remaining unsupported-attribute case still passes
-and is answered wrongly. Historic Flood Warnings aggregates (July
+Final answer accuracy (BM25 vector model, `results/rag/metrics.csv`):
+vector 0.650, vector+SQL 0.750, vector+graph 0.850, full hybrid
+0.950; hybrid precision 0.210, recall 0.738, citation correctness
+0.410, multi-hop 0.778. A generic asked-attribute grounding gate
+refuses 8 of 8 insufficient-evidence questions in every
+configuration and both vector models (semantic MiniLM full hybrid
+0.900, honestly worse, so BM25 remains the default). Historic Flood Warnings aggregates (July
 2026 edition, OGL) cover 1,368 messages across 59 of the 64 current
 River Severn flood-area codes; rows are messages, not events.
 See `results/rag/` and `corpus/`.
