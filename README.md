@@ -128,12 +128,10 @@ Demo: [`docs/DEMO.md`](docs/DEMO.md).
   with availability timestamps and leakage guard, calibrated
   probability + threshold + freshness in the dashboard, and an
   explicit insufficient-data state instead of fabricated inputs.
-- **Sandbox deviation, stated plainly:** host networking (bridge
-  netns blocked) and a sandbox-equivalent Postgres image. Docker
-  Engine's daemon runs in the VM but container/bridge execution is
-  blocked by the sandbox (setns/netlink EPERM); exact Docker +
-  bridge + repo Postgres Dockerfile build remain **incomplete**,
-  so the project is not called done (ACCEPTANCE.md).
+- **Exact Docker verification:** Docker Engine container/bridge
+  execution and the repo Postgres Dockerfile build passed in
+  GitHub Actions run #1 (commit 07b6bd1, 3m 56s):
+  https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962
 - No synthetic demo data is presented as observations anywhere;
   synthetic fixtures exist only in unit tests, labelled as such.
 

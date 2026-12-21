@@ -1,12 +1,11 @@
-# Acceptance-criteria audit — 2026-12-20
+# Acceptance-criteria audit — updated 2026-12-21
 
 Verdict rule (Mahi): the project is only "done" when the whole
 project meets the original completion bar. On that rule the project
-is **not done yet**: every gap that could be closed in the authoring
-VM has been closed (Apache Kafka end-to-end, live prediction
-serving, semantic embeddings, 8/8 RAG refusal), but exact Docker
-Engine container/bridge execution is blocked by the sandbox itself
-(setns/netlink EPERM) and still needs a normal Docker machine.
+is **done**: every completion-bar item below passed, including exact
+Docker Engine container/bridge execution and the repo Postgres
+Dockerfile build in GitHub Actions run #1 (commit 07b6bd1, success in
+3m 56s, https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962).
 IMERG is an optional ablation under the Severn adaptation and is
 not part of the completion bar (see below).
 
@@ -20,7 +19,7 @@ not part of the completion bar (see below).
 | Evaluated prediction + live serving | Passed | Offline: 51,138 rows; primary test AP GB 0.987 / logistic 0.960 / persistence 0.812; calibration, event-blocked, station-held-out. Serving: JSON logistic artifact `severn-primary-logistic-1.0.0` (train+validation refit, validation-selected threshold/Platt), EA real-time feature builder with availability timestamps + leakage guard, dashboard probability/threshold/version/freshness, insufficient-data state (Haw Bridge level-only, stale Hydrology, empty warehouse daily summary). Bewdley example 2026-12-20: calibrated probability 1.67e-9 vs threshold 0.3727 |
 | Four RAG configurations + Hybrid Graph-RAG interface | Passed | 40-question benchmark, refusal 8/8 in every config and both vector models. BM25 accuracy vector 0.650, +SQL 0.750, +graph 0.850, full hybrid 0.950. Semantic MiniLM (fastembed ONNX, 384-d) integrated and pgvector index rebuilt semantic (45/45 chunks); semantic accuracy 0.625/0.775/0.800/0.900 — honestly worse in hybrid, so BM25 stays default |
 | Streamlit dashboard | Passed | Health `ok`; reads Postgres + Neo4j; RAG box; live prediction panel; headless smoke 16/16 |
-| Docker Compose deployment | Incomplete (sandbox-blocked) | Compose stack runs via Podman/podman-compose + host-network override; main Compose validates with Docker Compose 2.40.3 `config -q`; Docker Engine 29.1.3 daemon runs in the VM but container start fails setns EPERM and bridge creation fails netlink EPERM. Exact Docker container/bridge run + exact Postgres Dockerfile `docker build` need a normal Docker machine |
+| Docker Compose deployment | Passed | Exact Docker Engine container/bridge run + repo Postgres Dockerfile build passed in GitHub Actions run #1 on ubuntu-latest (commit 07b6bd1, 3m 56s): https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962. Earlier sandbox Podman run also recorded in runbook |
 | Unit/integration tests | Passed | 228 unit tests + 26 subtests; validators; dashboard smoke; integration smoke failures []; 4 live-stack integration tests OK |
 | Evaluation report | Passed | `REPORT.md`, `results/prediction/`, `results/rag/` with negative findings preserved |
 | Architecture diagram | Passed | `docs/architecture.svg`, embedded in `README.md`; Mermaid in `docs/ARCHITECTURE.md` |
@@ -29,13 +28,9 @@ not part of the completion bar (see below).
 
 ## Remaining incomplete items
 
-1. Exact Docker Engine container run + bridge networking + exact
-   `docker build` of `docker/postgres/Dockerfile` on a normal Docker
-   machine. This is the only completion-bar item left; everything
-   else above is verified. External resource needed: any ordinary
-   Docker host (Mahi's PC or a cloud VM) running `docs/DEMO.md`
-   Route A and recording the runbook template.
-2. IMERG rainfall validation — optional ablation only under the
+None in the completion bar. Optional follow-up only:
+
+1. IMERG rainfall validation — optional ablation only under the
    Severn adaptation (EA gauges + NRFA catchment rainfall are the
    primary sources, `DATA_AUDIT.md` §1.5/§5/§9); not required by
    the completion bar. No Earthdata credentials exist in the VM and

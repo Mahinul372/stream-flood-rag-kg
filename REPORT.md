@@ -19,9 +19,10 @@ catchment series; IMERG is an optional ablation input, not yet
 validated. The prediction task is next-water-day bankfull/QMED
 exceedance, with live serving from a JSON logistic artifact. The
 full stack ran together on 2026-12-20 via Podman + Apache Kafka in
-the authoring VM with documented sandbox deviations; exact Docker
-Engine container/bridge execution remains incomplete
-(ACCEPTANCE.md).
+the authoring VM, and exact Docker Engine container/bridge
+execution plus the repo Postgres Dockerfile build passed in
+GitHub Actions run #1 on 2026-12-21 (https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962;
+ACCEPTANCE.md).
 
 ## Data foundations
 
@@ -71,8 +72,8 @@ inventory: `data_source_inventory.csv`. Audit detail:
 - **Deployment:** Docker Compose (Kafka KRaft, PostgreSQL/PostGIS/
   pgvector, Neo4j, dashboard; profile-gated real workers + dbt).
   Ran via Podman/podman-compose + Apache Kafka in the sandbox;
-  exact Docker Engine container/bridge run incomplete
-  (sandbox-blocked, ACCEPTANCE.md).
+  exact Docker Engine container/bridge run passed in GitHub
+  Actions run #1 (https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962).
 
 ## Prediction results
 
@@ -128,9 +129,9 @@ See `results/rag/` and `corpus/`.
   duplicates 1, dead-lettered 1; migrations 001–007; dbt
   PASS=108; Neo4j 112 nodes / 227 edges; pgvector 45 evidence
   chunks; dashboard health ok. See runbook + ACCEPTANCE.md.
-- **Incomplete:** exact Docker Engine container/bridge execution
-  and exact repo Postgres Dockerfile `docker build` (sandbox
-  setns/netlink EPERM; needs a normal Docker machine). IMERG
+- **Exact Docker verified:** container/bridge execution and repo
+  Postgres Dockerfile build passed in GitHub Actions run #1
+  (https://github.com/Mahinul372/stream-flood-rag-kg/actions/runs/50859242962). IMERG
   remains an unvalidated optional ablation, not a completion-bar
   item under the Severn adaptation.
 
