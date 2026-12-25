@@ -1,7 +1,7 @@
 # An End-to-End Streaming Data Engineering and Hybrid Graph-RAG Framework for Evidence-Grounded River Flood Intelligence
 
-This project demonstrates how modern **Data Engineering and Artificial
-Intelligence work together as one system**: live environmental data is
+This project demonstrates how modern **data engineering and artificial
+intelligence work together as one system**: live environmental data is
 ingested, validated, streamed, modelled and stored through a production-style
 data pipeline, and that engineered data foundation then powers two AI
 capabilities — machine-learning flood prediction and evidence-grounded
@@ -17,9 +17,10 @@ Data engineering provides what AI systems need to be trustworthy —
 provenance, data contracts, deduplication, leakage-safe features,
 chronological evaluation and reproducible deployment — while AI turns the
 resulting data products into decisions: next-water-day flood-threshold
-exceedance probabilities (test average precision **0.987**) and cited,
-refusal-aware answers over official flood evidence (full-hybrid accuracy
-**0.950**, insufficient-evidence refusal **8/8**).
+exceedance probabilities (test average precision **0.987**; **0.882** on
+days starting below threshold) and cited, refusal-aware evidence
+retrieval (full-hybrid key-phrase coverage **0.950**, citation
+correctness **0.410**).
 
 ## Why this dataset
 
@@ -90,14 +91,29 @@ held Haw Bridge collapses (gradient boosting AP 0.068, below
 persistence 0.905). QMED validation had zero positives, so its
 threshold is a fixed 0.5 fallback. See `results/prediction/`.
 
+**Leakage control:** chronological split (train <2015-10-01,
+validation 2015–2019, test ≥2019-10-01) with a 14-day embargo;
+features use only complete water days available by the 09:00 UTC issue
+time, thresholds are chosen on validation only, and rainfall features
+require `available_at <= issue time`. Because AP 0.987 includes days
+already above threshold, the harder subset starting below threshold
+(6,261 test days, 46 positives) gives AP gradient boosting **0.882**,
+logistic 0.792, persistence 0.247.
+
 **RAG results (2026-12-20):** 21-document official corpus manifest,
 45 evidence chunks, 79 structured facts, 112-node/227-edge graph
 seed, 40-question verified benchmark (9 multi-hop,
 8 insufficient-evidence), top-k=5, extractive cited answers.
-Answer accuracy (BM25 vector model): vector 0.650, vector+SQL
-0.750, vector+graph 0.850, full hybrid 0.950; multi-hop 0.778.
-A generic asked-attribute grounding gate refuses 8 of 8
-insufficient-evidence questions in every configuration. Semantic
+No language model writes answers: the system returns up to five cited
+excerpts, scored by **key-phrase coverage** — whether the expected key
+phrases appear anywhere in them. BM25 coverage: vector 0.650,
+vector+SQL 0.750, vector+graph 0.850, full hybrid **0.950**, with
+citation correctness **0.410** and multi-hop 0.778. The benchmark runs
+**in-memory retrieval** over the corpus/graph seed; it does not test
+the Neo4j or pgvector serving path. Hand-written grounding rules
+refuse 8 of 8 insufficient-evidence questions, but those rules were
+refined against this same benchmark, so 8/8 is not an independent
+generalisation test. Semantic
 MiniLM embeddings (fastembed ONNX, 384-d) are integrated, the
 pgvector index is rebuilt semantic (45/45 chunks), and the same
 benchmark gives 0.625/0.775/0.800/0.900 — honestly worse in the

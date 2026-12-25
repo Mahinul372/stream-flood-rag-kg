@@ -103,10 +103,13 @@ threshold is a fixed 0.5 fallback. See `results/prediction/`.
 45 evidence chunks, 79 structured facts, 112-node/227-edge graph
 seed, 40-question verified benchmark (9 multi-hop,
 8 insufficient-evidence), top-k=5, extractive cited answers.
-Answer accuracy (BM25 vector model): vector 0.650, vector+SQL
+Key-phrase coverage (BM25; extractive excerpts, no language model): vector 0.650, vector+SQL
 0.750, vector+graph 0.850, full hybrid 0.950; multi-hop 0.778.
-A generic asked-attribute grounding gate refuses 8 of 8
-insufficient-evidence questions in every configuration. Semantic
+Citation correctness for the full hybrid is 0.410. The benchmark uses
+in-memory retrieval and does not test Neo4j/pgvector serving.
+Hand-written grounding rules refuse 8 of 8 insufficient-evidence
+questions, but were refined against this same benchmark, so that is
+not an independent generalisation test. Semantic
 MiniLM embeddings (fastembed ONNX, 384-d) are integrated, the
 pgvector index is rebuilt semantic (45/45 chunks), and the same
 benchmark gives 0.625/0.775/0.800/0.900 — honestly worse in the
@@ -125,7 +128,8 @@ See `results/rag/` and `corpus/`.
 - Dashboard rendering verified headlessly (`scripts/smoke_dashboard.py`).
 - **Live-stack evidence 2026-12-20:** ingestion sent river 6 /
   rainfall 1 / malformed probe 1; consumer received 8, inserted 6,
-  duplicates 1, dead-lettered 1; migrations 001–007; dbt
+  duplicates 1 (first run; the later Apache Kafka rerun inserted 5
+  with 2 duplicates because one event was already stored), dead-lettered 1; migrations 001–007; dbt
   PASS=108; Neo4j 112 nodes / 227 edges; pgvector 45 evidence
   chunks; dashboard health ok. See runbook + ACCEPTANCE.md.
 - **Exact Docker verified:** container/bridge execution and repo

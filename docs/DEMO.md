@@ -43,7 +43,7 @@ warnings; on 2026-12-20 there were no Severn warnings):
 - ingestion JSON: `river_observations` 6 (5 stations + 1 duplicate),
   `rainfall_observations` 1, `malformed_probe` 1, `flush_remaining` 0.
 - consumer JSON: migrations 001–007, `received` 8, `inserted` 6,
-  `duplicates` 1, `dead_lettered` 1, `neo4j_nodes` 112,
+  `duplicates` 1, `dead_lettered` 1 (first run; reruns insert fewer as duplicates grow), `neo4j_nodes` 112,
   `neo4j_edges` 227.
 - dbt: `PASS=108 WARN=0 ERROR=0 SKIP=0 TOTAL=108`.
 

@@ -199,12 +199,15 @@ threshold is a fixed 0.5 fallback. See `results/prediction/`.
 45 evidence chunks, 79 structured facts, 112-node/227-edge graph
 seed, 40-question verified benchmark (9 multi-hop,
 8 insufficient-evidence), top-k=5, extractive cited answers.
-Final answer accuracy (BM25 vector model, `results/rag/metrics.csv`):
+Final key-phrase coverage (BM25, extractive excerpts, no language model; `results/rag/metrics.csv`):
 vector 0.650, vector+SQL 0.750, vector+graph 0.850, full hybrid
 0.950; hybrid precision 0.210, recall 0.738, citation correctness
 0.410, multi-hop 0.778. A generic asked-attribute grounding gate
 refuses 8 of 8 insufficient-evidence questions in every
-configuration and both vector models (semantic MiniLM full hybrid
+configuration and both vector models — but the hand-written rules were
+refined against this same benchmark, so 8/8 is not an independent
+generalisation test. The benchmark uses in-memory retrieval and does
+not test Neo4j/pgvector serving (semantic MiniLM full hybrid
 0.900, honestly worse, so BM25 remains the default). Historic Flood Warnings aggregates (July
 2026 edition, OGL) cover 1,368 messages across 59 of the 64 current
 River Severn flood-area codes; rows are messages, not events.

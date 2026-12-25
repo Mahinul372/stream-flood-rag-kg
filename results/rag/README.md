@@ -1,8 +1,8 @@
 # River Severn RAG benchmark results
 
-40 verified questions (9 multi-hop, 8 insufficient-evidence), top-k=5, extractive cited answers, key-phrase scoring. Two vector models on identical SQL/graph/composer: sparse BM25 (lexical baseline) and local semantic embeddings (sentence-transformers/all-MiniLM-L6-v2 via fastembed/ONNX, 384-d, raw cosine). Chart shows the BM25 baseline.
+40 verified questions (9 multi-hop, 8 insufficient-evidence), top-k=5, extractive cited excerpts (no language model), key-phrase coverage scoring. In-memory retrieval; does not test Neo4j/pgvector serving. Refusal rules are hand-written and were refined against this benchmark, so refusal 8/8 is not an independent generalisation test. Two vector models on identical SQL/graph/composer: sparse BM25 (lexical baseline) and local semantic embeddings (sentence-transformers/all-MiniLM-L6-v2 via fastembed/ONNX, 384-d, raw cosine). Chart shows the BM25 baseline.
 
-| Vector | Config | Precision | Recall | Citation correctness | Answer accuracy | Answerable accuracy | Refusal accuracy | Multi-hop accuracy | Mean latency (ms) |
+| Vector | Config | Precision | Recall | Citation correctness | Key-phrase coverage | Answerable coverage | Refusal accuracy | Multi-hop accuracy | Mean latency (ms) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | bm25 | A vector | 0.085 | 0.425 | 0.285 | 0.650 | 0.562 | 1.000 | 0.000 | 0.62 |
 | bm25 | B vector+SQL | 0.110 | 0.537 | 0.310 | 0.750 | 0.688 | 1.000 | 0.000 | 4.51 |

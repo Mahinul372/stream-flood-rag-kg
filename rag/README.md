@@ -41,13 +41,13 @@ python3 scripts/load_pgvector_evidence.py  # semantic pgvector index (384-d)
 
 Measured results, chart, sample cited answers, and limitations are in
 `../results/rag/README.md` / `metrics.json`. Headline (2026-12-20):
-BM25 full hybrid 0.950 answer accuracy, semantic full hybrid 0.900 —
+BM25 full hybrid 0.950 key-phrase coverage (citation correctness 0.410), semantic full hybrid 0.900 —
 semantic embeddings do **not** beat BM25 on this small benchmark
 (better only in B vector+SQL, 0.775 vs 0.750; raw MiniLM cosines merge
 against SQL/graph scores without calibration tuning and can displace
 structured/graph gold evidence). The grounding gate now refuses 8 of 8
 insufficient-evidence questions in every configuration under both
-vector models, with answerable accuracy unchanged by the
+vector models, with answerable coverage unchanged by the
 asked-attribute check. The pgvector evidence index
 (`gold.evidence_chunks`, 45 chunks) holds the same MiniLM embeddings;
 `--embedder hashing` on the loader restores the lexical fallback,

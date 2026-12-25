@@ -76,7 +76,7 @@ provenanced records only. Vector, vector+SQL, vector+KG and Hybrid
 Graph-RAG configurations are compared on one fixed question set;
 uncited or weakly grounded answers are suppressed as
 insufficient evidence. On the 40-question benchmark, full
-hybrid accuracy is 0.950; see `REPORT.md`.
+hybrid key-phrase coverage is 0.950 (citation correctness 0.410; in-memory benchmark); see `REPORT.md`.
 
 ## Honesty rules
 
