@@ -449,7 +449,7 @@ def _render(st: Any, state: DashboardState) -> None:
             f"vector {_acc.get('A_vector')}, vector+SQL "
             f"{_acc.get('B_vector_sql')}, vector+graph "
             f"{_acc.get('C_vector_graph')}, full hybrid "
-            f"{_acc.get('D_full_hybrid')} answer accuracy. Vector "
+            f"{_acc.get('D_full_hybrid')} key-phrase coverage. Vector "
             "retrieval is sparse BM25 (lexical), not semantic "
             "embeddings; see results/rag/README.md.")
     except Exception as exc:

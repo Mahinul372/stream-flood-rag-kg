@@ -14,9 +14,10 @@ flood areas (exact riverOrSea=River Severn); Open Government Licence), the EA Hy
 (Bewdley flow 1921–2026, level 1970–2026; OGL), NRFA flow thresholds
 and catchment rainfall (derived values only; raw redistribution
 restricted), and EA Historic Flood Warnings 2006–2026 (OGL) as the
-evidence corpus. Rainfall features come from EA gauges and NRFA
-catchment series; IMERG is an optional ablation input, not yet
-validated. The prediction task is next-water-day bankfull/QMED
+evidence corpus. Rainfall from EA gauges and NRFA catchment series is
+ingested and stored, but is **not yet used by the prediction model**
+(flow/level, upstream, seasonality and station features only); IMERG
+is an optional ablation input, not yet validated. The prediction task is next-water-day bankfull/QMED
 exceedance, with live serving from a JSON logistic artifact. The
 full stack ran together on 2026-12-20 via Podman + Apache Kafka in
 the development environment, and exact Docker Engine container/bridge
@@ -31,8 +32,8 @@ ACCEPTANCE.md).
 | EA real-time flood monitoring | 22 Severn stations, 20 active; Bewdley ref 2001; 64 flood areas (exact riverOrSea=River Severn; 85 names contain Severn including tidal estuary) | OGL, attribution | Live/delayed observations, warning state |
 | EA Hydrology archive | Bewdley flow 1921–2026; level 1970–2026 | OGL, attribution | Training/evaluation history, replay |
 | NRFA thresholds | Bewdley bankfull 420, QMED 341.471, Q05 207 m³/s; Haw Bridge bankfull 460 m³/s | Raw redistribution restricted | Dated label thresholds (`threshold_history`) |
-| NRFA catchment rainfall | Catchment series for Severn gauges | Raw redistribution restricted | Antecedent rainfall features |
-| EA rain gauges | Gauge accumulations | OGL, attribution | Antecedent rainfall features |
+| NRFA catchment rainfall | Catchment series for Severn gauges | Raw redistribution restricted | Ingested/stored; not yet a model feature |
+| EA rain gauges | Gauge accumulations | OGL, attribution | Ingested/stored; not yet a model feature |
 | EA Historic Flood Warnings | 2006–2026, 64 flood areas (exact riverOrSea=River Severn; 85 names contain Severn including tidal estuary) | OGL, attribution | Graph/RAG evidence corpus |
 | NASA GPM IMERG | Satellite rainfall | Open with citation; Earthdata access | Optional ablation only, not yet validated |
 
@@ -55,8 +56,8 @@ inventory: `data_source_inventory.csv`. Audit detail:
   malformed probe dead-lettered, integration smoke failures [].
 - **Warehouse:** PostgreSQL + PostGIS + pgvector, bronze/silver/gold
   with dbt models and singular tests. Thresholds are dated history;
-  missing stays NULL; gold feature views enforce rainfall
-  availability and next-water-day label rules; tidal stations are
+  missing stays NULL; gold feature views enforce
+  next-water-day label rules; tidal stations are
   flagged out of prediction scope.
 - **Knowledge graph + RAG:** Neo4j graph over stations, flood areas,
   warnings/reports and thresholds; vector/SQL/graph/Hybrid Graph-RAG

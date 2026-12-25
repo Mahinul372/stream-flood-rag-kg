@@ -84,7 +84,7 @@ def chart_svg(rows: list[dict]) -> str:
                 f'font-family="sans-serif" font-size="10">{value:.2f}</text>')
         parts.append(
             f'<text x="{gx+group_w/2:.1f}" y="{top+plot_h+20}" text-anchor="middle" '
-            f'font-family="sans-serif" font-size="12">{metric.replace("_", " ")}</text>')
+            f'font-family="sans-serif" font-size="12">{"key-phrase coverage" if metric == "answer_accuracy" else metric.replace("_", " ")}</text>')
     legend_x = left
     for row in rows:
         parts.append(f'<rect x="{legend_x}" y="{height-32}" width="14" height="14" '
@@ -302,13 +302,17 @@ def main() -> None:
         f"{len(items)} verified questions "
         f"({payload['multi_hop_items']} multi-hop, "
         f"{payload['insufficient_evidence_items']} insufficient-evidence), "
-        f"top-k={TOP_K}, extractive cited answers, key-phrase scoring. "
+        f"top-k={TOP_K}, extractive cited excerpts (no language model), "
+        "key-phrase coverage scoring. In-memory retrieval; does not test "
+        "Neo4j/pgvector serving. Refusal rules are hand-written and were "
+        "refined against this benchmark, so refusal 8/8 is not an "
+        "independent generalisation test. "
         "Two vector models on identical SQL/graph/composer: sparse BM25 "
         "(lexical baseline) and local semantic embeddings "
         f"({DEFAULT_SEMANTIC_MODEL} via fastembed/ONNX, 384-d, raw "
         "cosine). Chart shows the BM25 baseline.",
         "",
-        "| Vector | Config | Precision | Recall | Citation correctness | Answer accuracy | Answerable accuracy | Refusal accuracy | Multi-hop accuracy | Mean latency (ms) |",
+        "| Vector | Config | Precision | Recall | Citation correctness | Key-phrase coverage | Answerable coverage | Refusal accuracy | Multi-hop accuracy | Mean latency (ms) |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in all_rows:

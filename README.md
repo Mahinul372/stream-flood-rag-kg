@@ -94,11 +94,13 @@ threshold is a fixed 0.5 fallback. See `results/prediction/`.
 **Leakage control:** chronological split (train <2015-10-01,
 validation 2015–2019, test ≥2019-10-01) with a 14-day embargo;
 features use only complete water days available by the 09:00 UTC issue
-time, thresholds are chosen on validation only, and rainfall features
-require `available_at <= issue time`. Because AP 0.987 includes days
+time and thresholds are chosen on validation only. The model uses
+flow/level, upstream, seasonality and station features only; rainfall
+is ingested and stored but is not yet a model feature. Because AP 0.987 includes days
 already above threshold, the harder subset starting below threshold
 (6,261 test days, 46 positives) gives AP gradient boosting **0.882**,
-logistic 0.792, persistence 0.247.
+logistic 0.792, persistence 0.247 (`scripts/below_threshold_ap.py`,
+`results/prediction/below_threshold_ap.csv`).
 
 **RAG results (2026-12-20):** 21-document official corpus manifest,
 45 evidence chunks, 79 structured facts, 112-node/227-edge graph

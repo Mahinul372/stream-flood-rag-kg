@@ -1,0 +1,7 @@
+subset,model,n,positives,average_precision
+all_test,gradient_boosting,6509,229,0.9869
+starts_below_threshold,gradient_boosting,6261,46,0.8819
+all_test,logistic,6509,229,0.9603
+starts_below_threshold,logistic,6261,46,0.7918
+all_test,persistence,6509,229,0.8121
+starts_below_threshold,persistence,6261,46,0.2465

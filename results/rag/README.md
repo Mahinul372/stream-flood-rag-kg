@@ -5,13 +5,13 @@
 | Vector | Config | Precision | Recall | Citation correctness | Key-phrase coverage | Answerable coverage | Refusal accuracy | Multi-hop accuracy | Mean latency (ms) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | bm25 | A vector | 0.085 | 0.425 | 0.285 | 0.650 | 0.562 | 1.000 | 0.000 | 0.62 |
-| bm25 | B vector+SQL | 0.110 | 0.537 | 0.310 | 0.750 | 0.688 | 1.000 | 0.000 | 4.51 |
-| bm25 | C vector+graph | 0.190 | 0.637 | 0.390 | 0.850 | 0.812 | 1.000 | 0.778 | 5.18 |
-| bm25 | D full hybrid | 0.210 | 0.738 | 0.410 | 0.950 | 0.938 | 1.000 | 0.778 | 9.09 |
-| semantic | A vector | 0.085 | 0.425 | 0.285 | 0.625 | 0.531 | 1.000 | 0.000 | 13.80 |
-| semantic | B vector+SQL | 0.115 | 0.550 | 0.315 | 0.775 | 0.719 | 1.000 | 0.222 | 15.62 |
-| semantic | C vector+graph | 0.185 | 0.613 | 0.385 | 0.800 | 0.750 | 1.000 | 0.778 | 19.65 |
-| semantic | D full hybrid | 0.205 | 0.713 | 0.405 | 0.900 | 0.875 | 1.000 | 0.778 | 32.79 |
+| bm25 | B vector+SQL | 0.110 | 0.537 | 0.310 | 0.750 | 0.688 | 1.000 | 0.000 | 4.79 |
+| bm25 | C vector+graph | 0.190 | 0.637 | 0.390 | 0.850 | 0.812 | 1.000 | 0.778 | 5.08 |
+| bm25 | D full hybrid | 0.210 | 0.738 | 0.410 | 0.950 | 0.938 | 1.000 | 0.778 | 9.69 |
+| semantic | A vector | 0.085 | 0.425 | 0.285 | 0.625 | 0.531 | 1.000 | 0.000 | 10.56 |
+| semantic | B vector+SQL | 0.115 | 0.550 | 0.315 | 0.775 | 0.719 | 1.000 | 0.222 | 19.33 |
+| semantic | C vector+graph | 0.185 | 0.613 | 0.385 | 0.800 | 0.750 | 1.000 | 0.778 | 18.18 |
+| semantic | D full hybrid | 0.205 | 0.713 | 0.405 | 0.900 | 0.875 | 1.000 | 0.778 | 24.48 |
 
 ![Benchmark chart](chart.svg)
 

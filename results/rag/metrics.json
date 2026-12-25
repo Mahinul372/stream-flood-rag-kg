@@ -31,7 +31,7 @@
       "answerable_accuracy": 0.5625,
       "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.0,
-      "mean_latency_ms": 0.622,
+      "mean_latency_ms": 0.619,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 0.9231,
@@ -57,7 +57,7 @@
       "answerable_accuracy": 0.6875,
       "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.0,
-      "mean_latency_ms": 4.509,
+      "mean_latency_ms": 4.792,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 1.0,
@@ -83,7 +83,7 @@
       "answerable_accuracy": 0.8125,
       "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.7778,
-      "mean_latency_ms": 5.184,
+      "mean_latency_ms": 5.085,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 0.9231,
@@ -109,7 +109,7 @@
       "answerable_accuracy": 0.9375,
       "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.7778,
-      "mean_latency_ms": 9.092,
+      "mean_latency_ms": 9.689,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 1.0,
@@ -137,7 +137,7 @@
       "answerable_accuracy": 0.5312,
       "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.0,
-      "mean_latency_ms": 13.804,
+      "mean_latency_ms": 10.556,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 0.8462,
@@ -163,7 +163,7 @@
       "answerable_accuracy": 0.7188,
       "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.2222,
-      "mean_latency_ms": 15.62,
+      "mean_latency_ms": 19.33,
       "by_question_type": {
         "comparison": 1.0,
         "factual": 0.9231,
@@ -189,7 +189,7 @@
       "answerable_accuracy": 0.75,
       "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.7778,
-      "mean_latency_ms": 19.648,
+      "mean_latency_ms": 18.184,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 0.7692,
@@ -215,7 +215,7 @@
       "answerable_accuracy": 0.875,
       "refusal_accuracy": 1.0,
       "multi_hop_accuracy": 0.7778,
-      "mean_latency_ms": 32.787,
+      "mean_latency_ms": 24.485,
       "by_question_type": {
         "comparison": 0.0,
         "factual": 0.8462,
